@@ -98,7 +98,7 @@ class SubPostListAjaxSubscriber implements SubscriberInterface {
 
 		$parent_post_id = (int)$_REQUEST['parent_id'];
 
-		$wp_list_table = new SubPostListTable($parent_post_id, $this->repository);
+		$wp_list_table = new SubPostListTable($parent_post_id, $this->repository, $this->form_field_parser);
 		$wp_list_table->ajax_response();
 
 	}
