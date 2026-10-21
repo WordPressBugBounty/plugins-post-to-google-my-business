@@ -548,3 +548,20 @@
 			border-radius: 3px;
 			float:right;
 		}
+
+.pgmb-calendar-event-content {
+	overflow: hidden;
+}
+
+.pgmb-calendar-event-content .fc-event-time {
+	white-space: nowrap;
+}
+
+.pgmb-calendar-event-content .fc-event-title {
+	overflow: hidden;
+}
+
+.pgmb-calendar-svg,
+.pgmb-calendar-event-content .dashicons {
+	vertical-align: middle;
+}

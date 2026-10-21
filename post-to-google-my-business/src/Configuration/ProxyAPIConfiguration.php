@@ -8,7 +8,6 @@ use PGMB\ApiCache\GroupCacheRepository;
 use PGMB\ApiCache\LocationCacheRepository;
 use PGMB\DependencyInjection\Container;
 use PGMB\DependencyInjection\ContainerConfigurationInterface;
-use PGMB\Premium\API\GMBCookieAPI;
 class ProxyAPIConfiguration implements ContainerConfigurationInterface {
     public function modify( Container $container ) {
         //		$container['api_token'] = get_option('mbp_api_token');

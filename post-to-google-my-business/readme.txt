@@ -3,8 +3,8 @@ Contributors: koen12344, valdemirmaran, freemius
 Donate link: https://digitaldistortion.dev/?utm_source=repository&utm_medium=link&utm_campaign=donate
 Tags: google my business, google business profile, gmb, local seo, google places
 Requires at least: 4.9.0
-Tested up to: 7.0
-Stable tag: 3.4.4
+Tested up to: 7.1
+Stable tag: 3.5.4
 Requires PHP: 7.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -114,6 +114,14 @@ with image accessibility. To further debug the issue, you can use a service like
 6. Auto-post template settings
 
 == Changelog ==
+
+= 3.5.4 =
+* Tested on WordPress 7.1
+* Update: JS dependencies (FullCalendar 6 > 7, Block Editor assets)
+
+> **Premium**
+>
+> * Fix: Product creation
 
 = 3.4.4 =
 * Fix: Pagination not working in metabox

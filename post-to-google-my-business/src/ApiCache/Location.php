@@ -56,4 +56,8 @@ class Location {
 	public function get_languageCode(){
 		return $this->language_code;
 	}
+
+	public function get_storefront_address(){
+		return $this->storefront_address;
+	}
 }

@@ -4,159 +4,32 @@
 
 namespace Composer\Autoload;
 
-class ComposerStaticInita87de9499de11227354974805c9fdf58
+class ComposerStaticInitbc88a43bd4654f755f075069a64c6456
 {
     public static $prefixLengthsPsr4 = array (
-        'T' => 
-        array (
-            'TypistTech\\WPAdminNotices\\' => 26,
-        ),
-        'R' => 
-        array (
-            'Rarst\\WordPress\\DateTime\\' => 25,
-        ),
         'P' => 
         array (
             'PGMB\\' => 5,
         ),
-        'M' => 
-        array (
-            'Mustache\\' => 9,
-        ),
-        'H' => 
-        array (
-            'Html2Text\\' => 10,
-        ),
-        'F' => 
-        array (
-            'Firebase\\JWT\\' => 13,
-        ),
-        'C' => 
-        array (
-            'Cron\\' => 5,
-        ),
     );
 
     public static $prefixDirsPsr4 = array (
-        'TypistTech\\WPAdminNotices\\' => 
-        array (
-            0 => __DIR__ . '/..' . '/typisttech/wp-admin-notices/src',
-        ),
-        'Rarst\\WordPress\\DateTime\\' => 
-        array (
-            0 => __DIR__ . '/..' . '/rarst/wpdatetime/src',
-        ),
         'PGMB\\' => 
         array (
             0 => __DIR__ . '/../..' . '/src',
         ),
-        'Mustache\\' => 
-        array (
-            0 => __DIR__ . '/..' . '/mustache/mustache/src',
-        ),
-        'Html2Text\\' => 
-        array (
-            0 => __DIR__ . '/..' . '/html2text/html2text/src',
-        ),
-        'Firebase\\JWT\\' => 
-        array (
-            0 => __DIR__ . '/..' . '/firebase/php-jwt/src',
-        ),
-        'Cron\\' => 
-        array (
-            0 => __DIR__ . '/..' . '/dragonmantank/cron-expression/src/Cron',
-        ),
     );
 
     public static $classMap = array (
-        'ComposerAutoloaderInit75fec7b725f3a12c8a6cd4a42a4e7b49' => __DIR__ . '/../..' . '/vendor-prefixed/composer/autoload_real.php',
+        'ComposerAutoloaderInit6a5eb08f6cf790f0d4c1609e5a721a3a' => __DIR__ . '/../..' . '/vendor-prefixed/composer/autoload_real.php',
+        'ComposerAutoloaderInita0d97139d2bfa713b961ccf79c359687' => __DIR__ . '/../..' . '/vendor-prefixed/koen12344/gbp-product-api/vendor/composer/autoload_real.php',
         'Composer\\InstalledVersions' => __DIR__ . '/..' . '/composer/InstalledVersions.php',
-        'Cron\\AbstractField' => __DIR__ . '/..' . '/dragonmantank/cron-expression/src/Cron/AbstractField.php',
-        'Cron\\CronExpression' => __DIR__ . '/..' . '/dragonmantank/cron-expression/src/Cron/CronExpression.php',
-        'Cron\\DayOfMonthField' => __DIR__ . '/..' . '/dragonmantank/cron-expression/src/Cron/DayOfMonthField.php',
-        'Cron\\DayOfWeekField' => __DIR__ . '/..' . '/dragonmantank/cron-expression/src/Cron/DayOfWeekField.php',
-        'Cron\\FieldFactory' => __DIR__ . '/..' . '/dragonmantank/cron-expression/src/Cron/FieldFactory.php',
-        'Cron\\FieldInterface' => __DIR__ . '/..' . '/dragonmantank/cron-expression/src/Cron/FieldInterface.php',
-        'Cron\\HoursField' => __DIR__ . '/..' . '/dragonmantank/cron-expression/src/Cron/HoursField.php',
-        'Cron\\MinutesField' => __DIR__ . '/..' . '/dragonmantank/cron-expression/src/Cron/MinutesField.php',
-        'Cron\\MonthField' => __DIR__ . '/..' . '/dragonmantank/cron-expression/src/Cron/MonthField.php',
-        'Cron\\YearField' => __DIR__ . '/..' . '/dragonmantank/cron-expression/src/Cron/YearField.php',
-        'Firebase\\JWT\\BeforeValidException' => __DIR__ . '/..' . '/firebase/php-jwt/src/BeforeValidException.php',
-        'Firebase\\JWT\\CachedKeySet' => __DIR__ . '/..' . '/firebase/php-jwt/src/CachedKeySet.php',
-        'Firebase\\JWT\\ExpiredException' => __DIR__ . '/..' . '/firebase/php-jwt/src/ExpiredException.php',
-        'Firebase\\JWT\\JWK' => __DIR__ . '/..' . '/firebase/php-jwt/src/JWK.php',
-        'Firebase\\JWT\\JWT' => __DIR__ . '/..' . '/firebase/php-jwt/src/JWT.php',
-        'Firebase\\JWT\\JWTExceptionWithPayloadInterface' => __DIR__ . '/..' . '/firebase/php-jwt/src/JWTExceptionWithPayloadInterface.php',
-        'Firebase\\JWT\\Key' => __DIR__ . '/..' . '/firebase/php-jwt/src/Key.php',
-        'Firebase\\JWT\\SignatureInvalidException' => __DIR__ . '/..' . '/firebase/php-jwt/src/SignatureInvalidException.php',
-        'Html2Text\\Html2Text' => __DIR__ . '/..' . '/html2text/html2text/src/Html2Text.php',
-        'Mustache\\Cache' => __DIR__ . '/..' . '/mustache/mustache/src/Cache.php',
-        'Mustache\\Cache\\AbstractCache' => __DIR__ . '/..' . '/mustache/mustache/src/Cache/AbstractCache.php',
-        'Mustache\\Cache\\FilesystemCache' => __DIR__ . '/..' . '/mustache/mustache/src/Cache/FilesystemCache.php',
-        'Mustache\\Cache\\NoopCache' => __DIR__ . '/..' . '/mustache/mustache/src/Cache/NoopCache.php',
-        'Mustache\\Compiler' => __DIR__ . '/..' . '/mustache/mustache/src/Compiler.php',
-        'Mustache\\Context' => __DIR__ . '/..' . '/mustache/mustache/src/Context.php',
-        'Mustache\\Engine' => __DIR__ . '/..' . '/mustache/mustache/src/Engine.php',
-        'Mustache\\Exception' => __DIR__ . '/..' . '/mustache/mustache/src/Exception.php',
-        'Mustache\\Exception\\InvalidArgumentException' => __DIR__ . '/..' . '/mustache/mustache/src/Exception/InvalidArgumentException.php',
-        'Mustache\\Exception\\LogicException' => __DIR__ . '/..' . '/mustache/mustache/src/Exception/LogicException.php',
-        'Mustache\\Exception\\RuntimeException' => __DIR__ . '/..' . '/mustache/mustache/src/Exception/RuntimeException.php',
-        'Mustache\\Exception\\SyntaxException' => __DIR__ . '/..' . '/mustache/mustache/src/Exception/SyntaxException.php',
-        'Mustache\\Exception\\UnknownFilterException' => __DIR__ . '/..' . '/mustache/mustache/src/Exception/UnknownFilterException.php',
-        'Mustache\\Exception\\UnknownHelperException' => __DIR__ . '/..' . '/mustache/mustache/src/Exception/UnknownHelperException.php',
-        'Mustache\\Exception\\UnknownTemplateException' => __DIR__ . '/..' . '/mustache/mustache/src/Exception/UnknownTemplateException.php',
-        'Mustache\\HelperCollection' => __DIR__ . '/..' . '/mustache/mustache/src/HelperCollection.php',
-        'Mustache\\LambdaHelper' => __DIR__ . '/..' . '/mustache/mustache/src/LambdaHelper.php',
-        'Mustache\\Loader' => __DIR__ . '/..' . '/mustache/mustache/src/Loader.php',
-        'Mustache\\Loader\\ArrayLoader' => __DIR__ . '/..' . '/mustache/mustache/src/Loader/ArrayLoader.php',
-        'Mustache\\Loader\\CascadingLoader' => __DIR__ . '/..' . '/mustache/mustache/src/Loader/CascadingLoader.php',
-        'Mustache\\Loader\\FilesystemLoader' => __DIR__ . '/..' . '/mustache/mustache/src/Loader/FilesystemLoader.php',
-        'Mustache\\Loader\\InlineLoader' => __DIR__ . '/..' . '/mustache/mustache/src/Loader/InlineLoader.php',
-        'Mustache\\Loader\\MutableLoader' => __DIR__ . '/..' . '/mustache/mustache/src/Loader/MutableLoader.php',
-        'Mustache\\Loader\\ProductionFilesystemLoader' => __DIR__ . '/..' . '/mustache/mustache/src/Loader/ProductionFilesystemLoader.php',
-        'Mustache\\Loader\\StringLoader' => __DIR__ . '/..' . '/mustache/mustache/src/Loader/StringLoader.php',
-        'Mustache\\Logger' => __DIR__ . '/..' . '/mustache/mustache/src/Logger.php',
-        'Mustache\\Logger\\AbstractLogger' => __DIR__ . '/..' . '/mustache/mustache/src/Logger/AbstractLogger.php',
-        'Mustache\\Logger\\StreamLogger' => __DIR__ . '/..' . '/mustache/mustache/src/Logger/StreamLogger.php',
-        'Mustache\\Parser' => __DIR__ . '/..' . '/mustache/mustache/src/Parser.php',
-        'Mustache\\RenderedString' => __DIR__ . '/..' . '/mustache/mustache/src/RenderedString.php',
-        'Mustache\\Source' => __DIR__ . '/..' . '/mustache/mustache/src/Source.php',
-        'Mustache\\Source\\FilesystemSource' => __DIR__ . '/..' . '/mustache/mustache/src/Source/FilesystemSource.php',
-        'Mustache\\Template' => __DIR__ . '/..' . '/mustache/mustache/src/Template.php',
-        'Mustache\\Tokenizer' => __DIR__ . '/..' . '/mustache/mustache/src/Tokenizer.php',
         'Mustache_Cache' => __DIR__ . '/../..' . '/vendor-prefixed/mustache/mustache/src/compat.php',
-        'Mustache_Cache_AbstractCache' => __DIR__ . '/..' . '/mustache/mustache/src/compat.php',
-        'Mustache_Cache_FilesystemCache' => __DIR__ . '/..' . '/mustache/mustache/src/compat.php',
-        'Mustache_Cache_NoopCache' => __DIR__ . '/..' . '/mustache/mustache/src/compat.php',
-        'Mustache_Compiler' => __DIR__ . '/..' . '/mustache/mustache/src/compat.php',
-        'Mustache_Context' => __DIR__ . '/..' . '/mustache/mustache/src/compat.php',
-        'Mustache_Engine' => __DIR__ . '/..' . '/mustache/mustache/src/compat.php',
         'Mustache_Exception' => __DIR__ . '/../..' . '/vendor-prefixed/mustache/mustache/src/compat.php',
-        'Mustache_Exception_InvalidArgumentException' => __DIR__ . '/..' . '/mustache/mustache/src/compat.php',
-        'Mustache_Exception_LogicException' => __DIR__ . '/..' . '/mustache/mustache/src/compat.php',
-        'Mustache_Exception_RuntimeException' => __DIR__ . '/..' . '/mustache/mustache/src/compat.php',
-        'Mustache_Exception_SyntaxException' => __DIR__ . '/..' . '/mustache/mustache/src/compat.php',
-        'Mustache_Exception_UnknownFilterException' => __DIR__ . '/..' . '/mustache/mustache/src/compat.php',
-        'Mustache_Exception_UnknownHelperException' => __DIR__ . '/..' . '/mustache/mustache/src/compat.php',
-        'Mustache_Exception_UnknownTemplateException' => __DIR__ . '/..' . '/mustache/mustache/src/compat.php',
-        'Mustache_HelperCollection' => __DIR__ . '/..' . '/mustache/mustache/src/compat.php',
-        'Mustache_LambdaHelper' => __DIR__ . '/..' . '/mustache/mustache/src/compat.php',
         'Mustache_Loader' => __DIR__ . '/../..' . '/vendor-prefixed/mustache/mustache/src/compat.php',
-        'Mustache_Loader_ArrayLoader' => __DIR__ . '/..' . '/mustache/mustache/src/compat.php',
-        'Mustache_Loader_CascadingLoader' => __DIR__ . '/..' . '/mustache/mustache/src/compat.php',
-        'Mustache_Loader_FilesystemLoader' => __DIR__ . '/..' . '/mustache/mustache/src/compat.php',
-        'Mustache_Loader_InlineLoader' => __DIR__ . '/..' . '/mustache/mustache/src/compat.php',
         'Mustache_Loader_MutableLoader' => __DIR__ . '/../..' . '/vendor-prefixed/mustache/mustache/src/compat.php',
-        'Mustache_Loader_ProductionFilesystemLoader' => __DIR__ . '/..' . '/mustache/mustache/src/compat.php',
-        'Mustache_Loader_StringLoader' => __DIR__ . '/..' . '/mustache/mustache/src/compat.php',
         'Mustache_Logger' => __DIR__ . '/../..' . '/vendor-prefixed/mustache/mustache/src/compat.php',
-        'Mustache_Logger_AbstractLogger' => __DIR__ . '/..' . '/mustache/mustache/src/compat.php',
-        'Mustache_Logger_StreamLogger' => __DIR__ . '/..' . '/mustache/mustache/src/compat.php',
-        'Mustache_Parser' => __DIR__ . '/..' . '/mustache/mustache/src/compat.php',
         'Mustache_Source' => __DIR__ . '/../..' . '/vendor-prefixed/mustache/mustache/src/compat.php',
-        'Mustache_Source_FilesystemSource' => __DIR__ . '/..' . '/mustache/mustache/src/compat.php',
-        'Mustache_Template' => __DIR__ . '/..' . '/mustache/mustache/src/compat.php',
-        'Mustache_Tokenizer' => __DIR__ . '/..' . '/mustache/mustache/src/compat.php',
         'PGMB\\API\\APIInterface' => __DIR__ . '/../..' . '/src/API/APIInterface.php',
         'PGMB\\API\\CachedGoogleMyBusiness' => __DIR__ . '/../..' . '/src/API/CachedGoogleMyBusiness.php',
         'PGMB\\API\\GoogleAPIError' => __DIR__ . '/../..' . '/src/API/GoogleAPIError.php',
@@ -262,6 +135,7 @@ class ComposerStaticInita87de9499de11227354974805c9fdf58
         'PGMB\\Premium\\BackgroundProcessing\\ProductPublishProcess' => __DIR__ . '/../..' . '/src/Premium/BackgroundProcessing/ProductPublishProcess.php',
         'PGMB\\Premium\\Components\\MultiAccountBusinessSelector' => __DIR__ . '/../..' . '/src/Premium/Components/MultiAccountBusinessSelector.php',
         'PGMB\\Premium\\Components\\PremiumPostEditor' => __DIR__ . '/../..' . '/src/Premium/Components/PremiumPostEditor.php',
+        'PGMB\\Premium\\CookieStorage' => __DIR__ . '/../..' . '/src/Premium/CookieStorage.php',
         'PGMB\\Premium\\Google\\Product' => __DIR__ . '/../..' . '/src/Premium/Google/Product.php',
         'PGMB\\Premium\\Metabox\\AutopostTemplateMetabox' => __DIR__ . '/../..' . '/src/Premium/Metabox/AutopostTemplateMetabox.php',
         'PGMB\\Premium\\Mustache\\Context\\PremiumCustomMetaContext' => __DIR__ . '/../..' . '/src/Premium/Mustache/Context/PremiumCustomMetaContext.php',
@@ -315,8 +189,9 @@ class ComposerStaticInita87de9499de11227354974805c9fdf58
         'PGMB\\Util\\DateTimeCompat' => __DIR__ . '/../..' . '/src/Util/DateTimeCompat.php',
         'PGMB\\Util\\MbString' => __DIR__ . '/../..' . '/src/Util/MbString.php',
         'PGMB\\Util\\UTF16CodeUnitsUtil' => __DIR__ . '/../..' . '/src/Util/UTF16CodeUnitsUtil.php',
-        'PGMB\\Vendor\\Composer\\Autoload\\ClassLoader' => __DIR__ . '/../..' . '/vendor-prefixed/composer/ClassLoader.php',
-        'PGMB\\Vendor\\Composer\\Autoload\\ComposerStaticInit75fec7b725f3a12c8a6cd4a42a4e7b49' => __DIR__ . '/../..' . '/vendor-prefixed/composer/autoload_static.php',
+        'PGMB\\Vendor\\Composer\\Autoload\\ClassLoader' => __DIR__ . '/../..' . '/vendor-prefixed/koen12344/gbp-product-api/vendor/composer/ClassLoader.php',
+        'PGMB\\Vendor\\Composer\\Autoload\\ComposerStaticInit6a5eb08f6cf790f0d4c1609e5a721a3a' => __DIR__ . '/../..' . '/vendor-prefixed/composer/autoload_static.php',
+        'PGMB\\Vendor\\Composer\\Autoload\\ComposerStaticInita0d97139d2bfa713b961ccf79c359687' => __DIR__ . '/../..' . '/vendor-prefixed/koen12344/gbp-product-api/vendor/composer/autoload_static.php',
         'PGMB\\Vendor\\Composer\\InstalledVersions' => __DIR__ . '/../..' . '/vendor-prefixed/composer/InstalledVersions.php',
         'PGMB\\Vendor\\Cron\\AbstractField' => __DIR__ . '/../..' . '/vendor-prefixed/dragonmantank/cron-expression/src/Cron/AbstractField.php',
         'PGMB\\Vendor\\Cron\\CronExpression' => __DIR__ . '/../..' . '/vendor-prefixed/dragonmantank/cron-expression/src/Cron/CronExpression.php',
@@ -362,21 +237,36 @@ class ComposerStaticInita87de9499de11227354974805c9fdf58
         'PGMB\\Vendor\\Html2Text\\SpanTest' => __DIR__ . '/../..' . '/vendor-prefixed/html2text/html2text/test/SpanTest.php',
         'PGMB\\Vendor\\Html2Text\\StrToUpperTest' => __DIR__ . '/../..' . '/vendor-prefixed/html2text/html2text/test/StrToUpperTest.php',
         'PGMB\\Vendor\\Html2Text\\TableTest' => __DIR__ . '/../..' . '/vendor-prefixed/html2text/html2text/test/TableTest.php',
+        'PGMB\\Vendor\\Koen12344\\GbpProductApi\\API' => __DIR__ . '/../..' . '/vendor-prefixed/koen12344/gbp-product-api/src/API.php',
+        'PGMB\\Vendor\\Koen12344\\GbpProductApi\\CookieStorageInterface' => __DIR__ . '/../..' . '/vendor-prefixed/koen12344/gbp-product-api/src/CookieStorageInterface.php',
+        'PGMB\\Vendor\\Koen12344\\GbpProductApi\\Data\\Account' => __DIR__ . '/../..' . '/vendor-prefixed/koen12344/gbp-product-api/src/Data/Account.php',
+        'PGMB\\Vendor\\Koen12344\\GbpProductApi\\Data\\Group' => __DIR__ . '/../..' . '/vendor-prefixed/koen12344/gbp-product-api/src/Data/Group.php',
+        'PGMB\\Vendor\\Koen12344\\GbpProductApi\\Data\\Location' => __DIR__ . '/../..' . '/vendor-prefixed/koen12344/gbp-product-api/src/Data/Location.php',
+        'PGMB\\Vendor\\Koen12344\\GbpProductApi\\Data\\Product' => __DIR__ . '/../..' . '/vendor-prefixed/koen12344/gbp-product-api/src/Data/Product.php',
+        'PGMB\\Vendor\\Koen12344\\GbpProductApi\\Exceptions\\CookiesExpiredException' => __DIR__ . '/../..' . '/vendor-prefixed/koen12344/gbp-product-api/src/Exceptions/CookiesExpiredException.php',
+        'PGMB\\Vendor\\Koen12344\\GbpProductApi\\Exceptions\\MerchantCenterException' => __DIR__ . '/../..' . '/vendor-prefixed/koen12344/gbp-product-api/src/Exceptions/MerchantCenterException.php',
+        'PGMB\\Vendor\\Koen12344\\GbpProductApi\\Exceptions\\RateLimitException' => __DIR__ . '/../..' . '/vendor-prefixed/koen12344/gbp-product-api/src/Exceptions/RateLimitException.php',
+        'PGMB\\Vendor\\Koen12344\\GbpProductApi\\Exceptions\\UnknownEntityException' => __DIR__ . '/../..' . '/vendor-prefixed/koen12344/gbp-product-api/src/Exceptions/UnknownEntityException.php',
+        'PGMB\\Vendor\\Koen12344\\GbpProductApi\\Translator' => __DIR__ . '/../..' . '/vendor-prefixed/koen12344/gbp-product-api/src/Translator.php',
         'PGMB\\Vendor\\Mustache\\Cache' => __DIR__ . '/../..' . '/vendor-prefixed/mustache/mustache/src/Cache.php',
         'PGMB\\Vendor\\Mustache\\Cache\\AbstractCache' => __DIR__ . '/../..' . '/vendor-prefixed/mustache/mustache/src/Cache/AbstractCache.php',
         'PGMB\\Vendor\\Mustache\\Cache\\FilesystemCache' => __DIR__ . '/../..' . '/vendor-prefixed/mustache/mustache/src/Cache/FilesystemCache.php',
         'PGMB\\Vendor\\Mustache\\Cache\\NoopCache' => __DIR__ . '/../..' . '/vendor-prefixed/mustache/mustache/src/Cache/NoopCache.php',
+        'PGMB\\Vendor\\Mustache\\CompileOptions' => __DIR__ . '/../..' . '/vendor-prefixed/mustache/mustache/src/CompileOptions.php',
         'PGMB\\Vendor\\Mustache\\Compiler' => __DIR__ . '/../..' . '/vendor-prefixed/mustache/mustache/src/Compiler.php',
         'PGMB\\Vendor\\Mustache\\Context' => __DIR__ . '/../..' . '/vendor-prefixed/mustache/mustache/src/Context.php',
         'PGMB\\Vendor\\Mustache\\Engine' => __DIR__ . '/../..' . '/vendor-prefixed/mustache/mustache/src/Engine.php',
         'PGMB\\Vendor\\Mustache\\Exception' => __DIR__ . '/../..' . '/vendor-prefixed/mustache/mustache/src/Exception.php',
         'PGMB\\Vendor\\Mustache\\Exception\\InvalidArgumentException' => __DIR__ . '/../..' . '/vendor-prefixed/mustache/mustache/src/Exception/InvalidArgumentException.php',
         'PGMB\\Vendor\\Mustache\\Exception\\LogicException' => __DIR__ . '/../..' . '/vendor-prefixed/mustache/mustache/src/Exception/LogicException.php',
+        'PGMB\\Vendor\\Mustache\\Exception\\RenderingException' => __DIR__ . '/../..' . '/vendor-prefixed/mustache/mustache/src/Exception/RenderingException.php',
         'PGMB\\Vendor\\Mustache\\Exception\\RuntimeException' => __DIR__ . '/../..' . '/vendor-prefixed/mustache/mustache/src/Exception/RuntimeException.php',
         'PGMB\\Vendor\\Mustache\\Exception\\SyntaxException' => __DIR__ . '/../..' . '/vendor-prefixed/mustache/mustache/src/Exception/SyntaxException.php',
+        'PGMB\\Vendor\\Mustache\\Exception\\UnknownBlockException' => __DIR__ . '/../..' . '/vendor-prefixed/mustache/mustache/src/Exception/UnknownBlockException.php',
         'PGMB\\Vendor\\Mustache\\Exception\\UnknownFilterException' => __DIR__ . '/../..' . '/vendor-prefixed/mustache/mustache/src/Exception/UnknownFilterException.php',
         'PGMB\\Vendor\\Mustache\\Exception\\UnknownHelperException' => __DIR__ . '/../..' . '/vendor-prefixed/mustache/mustache/src/Exception/UnknownHelperException.php',
         'PGMB\\Vendor\\Mustache\\Exception\\UnknownTemplateException' => __DIR__ . '/../..' . '/vendor-prefixed/mustache/mustache/src/Exception/UnknownTemplateException.php',
+        'PGMB\\Vendor\\Mustache\\Exception\\UnknownVariableException' => __DIR__ . '/../..' . '/vendor-prefixed/mustache/mustache/src/Exception/UnknownVariableException.php',
         'PGMB\\Vendor\\Mustache\\HelperCollection' => __DIR__ . '/../..' . '/vendor-prefixed/mustache/mustache/src/HelperCollection.php',
         'PGMB\\Vendor\\Mustache\\LambdaHelper' => __DIR__ . '/../..' . '/vendor-prefixed/mustache/mustache/src/LambdaHelper.php',
         'PGMB\\Vendor\\Mustache\\Loader' => __DIR__ . '/../..' . '/vendor-prefixed/mustache/mustache/src/Loader.php',
@@ -424,11 +314,14 @@ class ComposerStaticInita87de9499de11227354974805c9fdf58
         'PGMB_Vendor_Mustache_Engine' => __DIR__ . '/../..' . '/vendor-prefixed/mustache/mustache/src/compat.php',
         'PGMB_Vendor_Mustache_Exception_InvalidArgumentException' => __DIR__ . '/../..' . '/vendor-prefixed/mustache/mustache/src/compat.php',
         'PGMB_Vendor_Mustache_Exception_LogicException' => __DIR__ . '/../..' . '/vendor-prefixed/mustache/mustache/src/compat.php',
+        'PGMB_Vendor_Mustache_Exception_RenderingException' => __DIR__ . '/../..' . '/vendor-prefixed/mustache/mustache/src/compat.php',
         'PGMB_Vendor_Mustache_Exception_RuntimeException' => __DIR__ . '/../..' . '/vendor-prefixed/mustache/mustache/src/compat.php',
         'PGMB_Vendor_Mustache_Exception_SyntaxException' => __DIR__ . '/../..' . '/vendor-prefixed/mustache/mustache/src/compat.php',
+        'PGMB_Vendor_Mustache_Exception_UnknownBlockException' => __DIR__ . '/../..' . '/vendor-prefixed/mustache/mustache/src/compat.php',
         'PGMB_Vendor_Mustache_Exception_UnknownFilterException' => __DIR__ . '/../..' . '/vendor-prefixed/mustache/mustache/src/compat.php',
         'PGMB_Vendor_Mustache_Exception_UnknownHelperException' => __DIR__ . '/../..' . '/vendor-prefixed/mustache/mustache/src/compat.php',
         'PGMB_Vendor_Mustache_Exception_UnknownTemplateException' => __DIR__ . '/../..' . '/vendor-prefixed/mustache/mustache/src/compat.php',
+        'PGMB_Vendor_Mustache_Exception_UnknownVariableException' => __DIR__ . '/../..' . '/vendor-prefixed/mustache/mustache/src/compat.php',
         'PGMB_Vendor_Mustache_HelperCollection' => __DIR__ . '/../..' . '/vendor-prefixed/mustache/mustache/src/compat.php',
         'PGMB_Vendor_Mustache_LambdaHelper' => __DIR__ . '/../..' . '/vendor-prefixed/mustache/mustache/src/compat.php',
         'PGMB_Vendor_Mustache_Loader_ArrayLoader' => __DIR__ . '/../..' . '/vendor-prefixed/mustache/mustache/src/compat.php',
@@ -445,34 +338,19 @@ class ComposerStaticInita87de9499de11227354974805c9fdf58
         'PGMB_Vendor_Mustache_Tokenizer' => __DIR__ . '/../..' . '/vendor-prefixed/mustache/mustache/src/compat.php',
         'PGMB_Vendor_WP_Async_Request' => __DIR__ . '/../..' . '/vendor-prefixed/deliciousbrains/wp-background-processing/classes/wp-async-request.php',
         'PGMB_Vendor_WP_Background_Process' => __DIR__ . '/../..' . '/vendor-prefixed/deliciousbrains/wp-background-processing/classes/wp-background-process.php',
-        'Rarst\\WordPress\\DateTime\\WpDateTime' => __DIR__ . '/..' . '/rarst/wpdatetime/src/WpDateTime.php',
-        'Rarst\\WordPress\\DateTime\\WpDateTimeImmutable' => __DIR__ . '/..' . '/rarst/wpdatetime/src/WpDateTimeImmutable.php',
-        'Rarst\\WordPress\\DateTime\\WpDateTimeInterface' => __DIR__ . '/..' . '/rarst/wpdatetime/src/WpDateTimeInterface.php',
-        'Rarst\\WordPress\\DateTime\\WpDateTimeTrait' => __DIR__ . '/..' . '/rarst/wpdatetime/src/WpDateTimeTrait.php',
-        'Rarst\\WordPress\\DateTime\\WpDateTimeZone' => __DIR__ . '/..' . '/rarst/wpdatetime/src/WpDateTimeZone.php',
         'Test_Batch_Data' => __DIR__ . '/../..' . '/vendor-prefixed/deliciousbrains/wp-background-processing/tests/fixtures/Test_Batch_Data.php',
         'Test_Is_Multisite' => __DIR__ . '/../..' . '/vendor-prefixed/deliciousbrains/wp-background-processing/tests/phpunit/tests/Test_Is_Multisite.php',
         'Test_Setup' => __DIR__ . '/../..' . '/vendor-prefixed/deliciousbrains/wp-background-processing/tests/Test_Setup.php',
         'Test_WPBP_Multisite' => __DIR__ . '/../..' . '/vendor-prefixed/deliciousbrains/wp-background-processing/tests/phpunit/tests/Test_WPBP_Multisite.php',
         'Test_WP_Background_Process' => __DIR__ . '/../..' . '/vendor-prefixed/deliciousbrains/wp-background-processing/tests/Test_WP_Background_Process.php',
-        'TypistTech\\WPAdminNotices\\AbstractNotice' => __DIR__ . '/..' . '/typisttech/wp-admin-notices/src/AbstractNotice.php',
-        'TypistTech\\WPAdminNotices\\Factory' => __DIR__ . '/..' . '/typisttech/wp-admin-notices/src/Factory.php',
-        'TypistTech\\WPAdminNotices\\Notice' => __DIR__ . '/..' . '/typisttech/wp-admin-notices/src/Notice.php',
-        'TypistTech\\WPAdminNotices\\NoticeInterface' => __DIR__ . '/..' . '/typisttech/wp-admin-notices/src/NoticeInterface.php',
-        'TypistTech\\WPAdminNotices\\Notifier' => __DIR__ . '/..' . '/typisttech/wp-admin-notices/src/Notifier.php',
-        'TypistTech\\WPAdminNotices\\StickyNotice' => __DIR__ . '/..' . '/typisttech/wp-admin-notices/src/StickyNotice.php',
-        'TypistTech\\WPAdminNotices\\Store' => __DIR__ . '/..' . '/typisttech/wp-admin-notices/src/Store.php',
-        'TypistTech\\WPAdminNotices\\StoreInterface' => __DIR__ . '/..' . '/typisttech/wp-admin-notices/src/StoreInterface.php',
-        'WP_Async_Request' => __DIR__ . '/..' . '/deliciousbrains/wp-background-processing/classes/wp-async-request.php',
-        'WP_Background_Process' => __DIR__ . '/..' . '/deliciousbrains/wp-background-processing/classes/wp-background-process.php',
     );
 
     public static function getInitializer(ClassLoader $loader)
     {
         return \Closure::bind(function () use ($loader) {
-            $loader->prefixLengthsPsr4 = ComposerStaticInita87de9499de11227354974805c9fdf58::$prefixLengthsPsr4;
-            $loader->prefixDirsPsr4 = ComposerStaticInita87de9499de11227354974805c9fdf58::$prefixDirsPsr4;
-            $loader->classMap = ComposerStaticInita87de9499de11227354974805c9fdf58::$classMap;
+            $loader->prefixLengthsPsr4 = ComposerStaticInitbc88a43bd4654f755f075069a64c6456::$prefixLengthsPsr4;
+            $loader->prefixDirsPsr4 = ComposerStaticInitbc88a43bd4654f755f075069a64c6456::$prefixDirsPsr4;
+            $loader->classMap = ComposerStaticInitbc88a43bd4654f755f075069a64c6456::$classMap;
 
         }, null, ClassLoader::class);
     }

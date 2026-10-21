@@ -26,6 +26,10 @@
     {
       "type": "vcs",
       "url": "https://github.com/koen12344/multisite-background-processing"
+    },
+    {
+      "type": "vcs",
+      "url": "https://github.com/koen12344/gbp-product-api.git"
     }
   ],
   "require": {
@@ -40,7 +44,8 @@
     "dragonmantank/cron-expression": "1.2",
     "firebase/php-jwt": "^6",
     "typisttech/wp-admin-notices": "^0.3.0",
-    "mustache/mustache": "^3.0"
+    "mustache/mustache": "^3.0",
+    "koen12344/gbp-product-api": "^0.0.1"
   },
   "scripts": {
     "download-strauss": [
@@ -65,18 +70,24 @@
       "namespace_prefix": "PGMB\\Vendor\\",
       "classmap_prefix": "PGMB_Vendor_",
       "constant_prefix": "PGMB_Vendor_",
+      "exclude_from_copy": {
+        "packages": [
+          "freemius/wordpress-sdk"
+        ],
+        "namespaces": [],
+        "file_patterns": []
+      },
       "exclude_from_prefix": {
         "packages": [
           "freemius/wordpress-sdk"
         ],
-        "namespaces": [
-        ],
+        "namespaces": [],
         "file_patterns": [
           "/^psr.*$/"
         ]
       },
-      "delete_vendor_packages": false
+      "delete_vendor_packages": true
     }
   },
-  "version": "3.4.4"
+  "version": "3.5.4"
 }

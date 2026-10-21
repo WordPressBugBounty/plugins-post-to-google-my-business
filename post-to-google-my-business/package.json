@@ -1,6 +1,6 @@
 {
   "name": "post-to-google-my-business",
-  "version": "3.4.4",
+  "version": "3.5.4",
   "description": "=== Post to Google My Business ===\r Contributors: koen12344, tycoon12344, freemius\r Donate link: https://tycoonmedia.net/?utm_source=repository&utm_medium=link&utm_campaign=donate\r Tags: google my business, google, business, posts, post, local search, google my business posts, google places, google plus, google+\r Requires at least: 4.6\r Tested up to: 5.2.2\r Stable tag: 2.1.10\r Requires PHP: 5.3.0\r License: GPLv2 or later\r License URI: https://www.gnu.org/licenses/gpl-2.0.html",
   "main": "Gruntfile.js",
   "directories": {
@@ -25,31 +25,30 @@
   "license": "ISC",
   "homepage": "https://bitbucket.org/koen12344/post-to-google-my-business#readme",
   "devDependencies": {
-    "@wordpress/scripts": "^27.9.0",
+    "@wordpress/scripts": "^36.1.0",
     "grunt": "^1.6.1",
     "grunt-wp-i18n": "^1.0.3",
     "grunt-wp-readme-to-markdown": "^2.1.0"
   },
   "dependencies": {
-    "@fullcalendar/core": "^6.1.13",
-    "@fullcalendar/daygrid": "^6.1.13",
-    "@fullcalendar/timegrid": "^6.1.13",
-    "@wordpress/api-fetch": "^7.40.0",
-    "@wordpress/components": "^28.0.0",
-    "@wordpress/compose": "^7.0.0",
-    "@wordpress/data": "^10.0.0",
-    "@wordpress/date": "^5.41.0",
-    "@wordpress/edit-post": "^8.0.0",
-    "@wordpress/editor": "^14.0.0",
-    "@wordpress/element": "^6.0.0",
-    "@wordpress/hooks": "^4.0.0",
-    "@wordpress/i18n": "^5.0.0",
-    "@wordpress/icons": "^10.0.0",
-    "@wordpress/plugins": "^7.0.0",
-    "@wordpress/url": "^4.41.0",
+    "@wordpress/api-fetch": "^7.57.0",
+    "@wordpress/components": "^42.0.0",
+    "@wordpress/compose": "^8.10.0",
+    "@wordpress/data": "^10.57.0",
+    "@wordpress/date": "^5.57.0",
+    "@wordpress/edit-post": "^8.57.0",
+    "@wordpress/editor": "^15.2.0",
+    "@wordpress/element": "^9.0.0",
+    "@wordpress/hooks": "^4.57.0",
+    "@wordpress/i18n": "^6.30.0",
+    "@wordpress/icons": "^18.0.0",
+    "@wordpress/plugins": "^7.57.0",
+    "@wordpress/url": "^4.57.0",
+    "fullcalendar": "^7.1.2",
     "jquery": "^3.7.1",
     "jquery-ui": "^1.13.3",
     "jquery-ui-bundle": "^1.12.1-migrate",
-    "jquery-ui-timepicker-addon": "^1.6.3"
+    "jquery-ui-timepicker-addon": "^1.6.3",
+    "temporal-polyfill": "^1.0.6"
   }
 }

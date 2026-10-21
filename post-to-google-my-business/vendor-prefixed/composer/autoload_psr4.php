@@ -9,6 +9,7 @@ return array(
     'PGMB\\Vendor\\TypistTech\\WPAdminNotices\\' => array($vendorDir . '/typisttech/wp-admin-notices/src'),
     'PGMB\\Vendor\\Rarst\\WordPress\\DateTime\\' => array($vendorDir . '/rarst/wpdatetime/src'),
     'PGMB\\Vendor\\Mustache\\' => array($vendorDir . '/mustache/mustache/src'),
+    'PGMB\\Vendor\\Koen12344\\GbpProductApi\\' => array($vendorDir . '/koen12344/gbp-product-api/src'),
     'PGMB\\Vendor\\Html2Text\\' => array($vendorDir . '/html2text/html2text/src'),
     'PGMB\\Vendor\\Firebase\\JWT\\' => array($vendorDir . '/firebase/php-jwt/src'),
 );

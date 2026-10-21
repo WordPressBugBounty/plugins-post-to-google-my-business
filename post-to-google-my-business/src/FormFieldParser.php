@@ -22,6 +22,7 @@ use PGMB\Util\DateTimeCompat;
 use PGMB\Util\UTF16CodeUnitsUtil;
 use PGMB\Vendor\Cron\CronExpression;
 use PGMB\Vendor\Html2Text\Html2Text;
+use PGMB\Vendor\Koen12344\GbpProductApi\Data\Product;
 use PGMB\Vendor\Mustache\Engine as MustacheEngine;
 class FormFieldParser {
     const GBP_IMAGE_WIDTH = 1200;

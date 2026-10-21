@@ -29,10 +29,14 @@ class DashboardPage extends AbstractPage implements EnqueuesScriptsInterface, Aj
 		wp_enqueue_script(
 			'pgmb-dashboard',
 			$this->plugin_url . 'js/dashboard.js',
-			['jquery'],
+			['jquery', 'wp-i18n'],
 			$this->plugin_version,
 			true
 		);
+        wp_enqueue_style(
+                'pgmb-settings-page',
+                $this->plugin_url . 'js/dashboard.css'
+        );
 		wp_localize_script('pgmb-dashboard', 'pgmb_dashboard_data',[
 			'calendar_timezone' => WpDateTimeZone::getWpTimezone()->getName(),
             'nonce'             => wp_create_nonce('dashboard_nonce'),

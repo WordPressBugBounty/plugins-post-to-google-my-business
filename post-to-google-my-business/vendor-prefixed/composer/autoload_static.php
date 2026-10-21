@@ -4,7 +4,7 @@
 
 namespace PGMB\Vendor\Composer\Autoload;
 
-class ComposerStaticInit75fec7b725f3a12c8a6cd4a42a4e7b49
+class ComposerStaticInit6a5eb08f6cf790f0d4c1609e5a721a3a
 {
     public static $prefixLengthsPsr4 = array (
         'P' =>
@@ -12,6 +12,7 @@ class ComposerStaticInit75fec7b725f3a12c8a6cd4a42a4e7b49
             'PGMB\\Vendor\\TypistTech\\WPAdminNotices\\' => 38,
             'PGMB\\Vendor\\Rarst\\WordPress\\DateTime\\' => 37,
             'PGMB\\Vendor\\Mustache\\' => 21,
+            'PGMB\\Vendor\\Koen12344\\GbpProductApi\\' => 36,
             'PGMB\\Vendor\\Html2Text\\' => 22,
             'PGMB\\Vendor\\Firebase\\JWT\\' => 25,
         ),
@@ -29,6 +30,10 @@ class ComposerStaticInit75fec7b725f3a12c8a6cd4a42a4e7b49
         'PGMB\\Vendor\\Mustache\\' =>
         array (
             0 => __DIR__ . '/..' . '/mustache/mustache/src',
+        ),
+        'PGMB\\Vendor\\Koen12344\\GbpProductApi\\' =>
+        array (
+            0 => __DIR__ . '/..' . '/koen12344/gbp-product-api/src',
         ),
         'PGMB\\Vendor\\Html2Text\\' =>
         array (
@@ -57,21 +62,36 @@ class ComposerStaticInit75fec7b725f3a12c8a6cd4a42a4e7b49
         'PGMB\\Vendor\\Firebase\\JWT\\Key' => __DIR__ . '/..' . '/firebase/php-jwt/src/Key.php',
         'PGMB\\Vendor\\Firebase\\JWT\\SignatureInvalidException' => __DIR__ . '/..' . '/firebase/php-jwt/src/SignatureInvalidException.php',
         'PGMB\\Vendor\\Html2Text\\Html2Text' => __DIR__ . '/..' . '/html2text/html2text/src/Html2Text.php',
+        'PGMB\\Vendor\\Koen12344\\GbpProductApi\\API' => __DIR__ . '/..' . '/koen12344/gbp-product-api/src/API.php',
+        'PGMB\\Vendor\\Koen12344\\GbpProductApi\\CookieStorageInterface' => __DIR__ . '/..' . '/koen12344/gbp-product-api/src/CookieStorageInterface.php',
+        'PGMB\\Vendor\\Koen12344\\GbpProductApi\\Data\\Account' => __DIR__ . '/..' . '/koen12344/gbp-product-api/src/Data/Account.php',
+        'PGMB\\Vendor\\Koen12344\\GbpProductApi\\Data\\Group' => __DIR__ . '/..' . '/koen12344/gbp-product-api/src/Data/Group.php',
+        'PGMB\\Vendor\\Koen12344\\GbpProductApi\\Data\\Location' => __DIR__ . '/..' . '/koen12344/gbp-product-api/src/Data/Location.php',
+        'PGMB\\Vendor\\Koen12344\\GbpProductApi\\Data\\Product' => __DIR__ . '/..' . '/koen12344/gbp-product-api/src/Data/Product.php',
+        'PGMB\\Vendor\\Koen12344\\GbpProductApi\\Exceptions\\CookiesExpiredException' => __DIR__ . '/..' . '/koen12344/gbp-product-api/src/Exceptions/CookiesExpiredException.php',
+        'PGMB\\Vendor\\Koen12344\\GbpProductApi\\Exceptions\\MerchantCenterException' => __DIR__ . '/..' . '/koen12344/gbp-product-api/src/Exceptions/MerchantCenterException.php',
+        'PGMB\\Vendor\\Koen12344\\GbpProductApi\\Exceptions\\RateLimitException' => __DIR__ . '/..' . '/koen12344/gbp-product-api/src/Exceptions/RateLimitException.php',
+        'PGMB\\Vendor\\Koen12344\\GbpProductApi\\Exceptions\\UnknownEntityException' => __DIR__ . '/..' . '/koen12344/gbp-product-api/src/Exceptions/UnknownEntityException.php',
+        'PGMB\\Vendor\\Koen12344\\GbpProductApi\\Translator' => __DIR__ . '/..' . '/koen12344/gbp-product-api/src/Translator.php',
         'PGMB\\Vendor\\Mustache\\Cache' => __DIR__ . '/..' . '/mustache/mustache/src/Cache.php',
         'PGMB\\Vendor\\Mustache\\Cache\\AbstractCache' => __DIR__ . '/..' . '/mustache/mustache/src/Cache/AbstractCache.php',
         'PGMB\\Vendor\\Mustache\\Cache\\FilesystemCache' => __DIR__ . '/..' . '/mustache/mustache/src/Cache/FilesystemCache.php',
         'PGMB\\Vendor\\Mustache\\Cache\\NoopCache' => __DIR__ . '/..' . '/mustache/mustache/src/Cache/NoopCache.php',
+        'PGMB\\Vendor\\Mustache\\CompileOptions' => __DIR__ . '/..' . '/mustache/mustache/src/CompileOptions.php',
         'PGMB\\Vendor\\Mustache\\Compiler' => __DIR__ . '/..' . '/mustache/mustache/src/Compiler.php',
         'PGMB\\Vendor\\Mustache\\Context' => __DIR__ . '/..' . '/mustache/mustache/src/Context.php',
         'PGMB\\Vendor\\Mustache\\Engine' => __DIR__ . '/..' . '/mustache/mustache/src/Engine.php',
         'PGMB\\Vendor\\Mustache\\Exception' => __DIR__ . '/..' . '/mustache/mustache/src/Exception.php',
         'PGMB\\Vendor\\Mustache\\Exception\\InvalidArgumentException' => __DIR__ . '/..' . '/mustache/mustache/src/Exception/InvalidArgumentException.php',
         'PGMB\\Vendor\\Mustache\\Exception\\LogicException' => __DIR__ . '/..' . '/mustache/mustache/src/Exception/LogicException.php',
+        'PGMB\\Vendor\\Mustache\\Exception\\RenderingException' => __DIR__ . '/..' . '/mustache/mustache/src/Exception/RenderingException.php',
         'PGMB\\Vendor\\Mustache\\Exception\\RuntimeException' => __DIR__ . '/..' . '/mustache/mustache/src/Exception/RuntimeException.php',
         'PGMB\\Vendor\\Mustache\\Exception\\SyntaxException' => __DIR__ . '/..' . '/mustache/mustache/src/Exception/SyntaxException.php',
+        'PGMB\\Vendor\\Mustache\\Exception\\UnknownBlockException' => __DIR__ . '/..' . '/mustache/mustache/src/Exception/UnknownBlockException.php',
         'PGMB\\Vendor\\Mustache\\Exception\\UnknownFilterException' => __DIR__ . '/..' . '/mustache/mustache/src/Exception/UnknownFilterException.php',
         'PGMB\\Vendor\\Mustache\\Exception\\UnknownHelperException' => __DIR__ . '/..' . '/mustache/mustache/src/Exception/UnknownHelperException.php',
         'PGMB\\Vendor\\Mustache\\Exception\\UnknownTemplateException' => __DIR__ . '/..' . '/mustache/mustache/src/Exception/UnknownTemplateException.php',
+        'PGMB\\Vendor\\Mustache\\Exception\\UnknownVariableException' => __DIR__ . '/..' . '/mustache/mustache/src/Exception/UnknownVariableException.php',
         'PGMB\\Vendor\\Mustache\\HelperCollection' => __DIR__ . '/..' . '/mustache/mustache/src/HelperCollection.php',
         'PGMB\\Vendor\\Mustache\\LambdaHelper' => __DIR__ . '/..' . '/mustache/mustache/src/LambdaHelper.php',
         'PGMB\\Vendor\\Mustache\\Loader' => __DIR__ . '/..' . '/mustache/mustache/src/Loader.php',
@@ -112,11 +132,14 @@ class ComposerStaticInit75fec7b725f3a12c8a6cd4a42a4e7b49
         'PGMB_Vendor_Mustache_Engine' => __DIR__ . '/..' . '/mustache/mustache/src/compat.php',
         'PGMB_Vendor_Mustache_Exception_InvalidArgumentException' => __DIR__ . '/..' . '/mustache/mustache/src/compat.php',
         'PGMB_Vendor_Mustache_Exception_LogicException' => __DIR__ . '/..' . '/mustache/mustache/src/compat.php',
+        'PGMB_Vendor_Mustache_Exception_RenderingException' => __DIR__ . '/..' . '/mustache/mustache/src/compat.php',
         'PGMB_Vendor_Mustache_Exception_RuntimeException' => __DIR__ . '/..' . '/mustache/mustache/src/compat.php',
         'PGMB_Vendor_Mustache_Exception_SyntaxException' => __DIR__ . '/..' . '/mustache/mustache/src/compat.php',
+        'PGMB_Vendor_Mustache_Exception_UnknownBlockException' => __DIR__ . '/..' . '/mustache/mustache/src/compat.php',
         'PGMB_Vendor_Mustache_Exception_UnknownFilterException' => __DIR__ . '/..' . '/mustache/mustache/src/compat.php',
         'PGMB_Vendor_Mustache_Exception_UnknownHelperException' => __DIR__ . '/..' . '/mustache/mustache/src/compat.php',
         'PGMB_Vendor_Mustache_Exception_UnknownTemplateException' => __DIR__ . '/..' . '/mustache/mustache/src/compat.php',
+        'PGMB_Vendor_Mustache_Exception_UnknownVariableException' => __DIR__ . '/..' . '/mustache/mustache/src/compat.php',
         'PGMB_Vendor_Mustache_HelperCollection' => __DIR__ . '/..' . '/mustache/mustache/src/compat.php',
         'PGMB_Vendor_Mustache_LambdaHelper' => __DIR__ . '/..' . '/mustache/mustache/src/compat.php',
         'PGMB_Vendor_Mustache_Loader_ArrayLoader' => __DIR__ . '/..' . '/mustache/mustache/src/compat.php',
@@ -138,9 +161,9 @@ class ComposerStaticInit75fec7b725f3a12c8a6cd4a42a4e7b49
     public static function getInitializer(ClassLoader $loader)
     {
         return \Closure::bind(function () use ($loader) {
-            $loader->prefixLengthsPsr4 = ComposerStaticInit75fec7b725f3a12c8a6cd4a42a4e7b49::$prefixLengthsPsr4;
-            $loader->prefixDirsPsr4 = ComposerStaticInit75fec7b725f3a12c8a6cd4a42a4e7b49::$prefixDirsPsr4;
-            $loader->classMap = ComposerStaticInit75fec7b725f3a12c8a6cd4a42a4e7b49::$classMap;
+            $loader->prefixLengthsPsr4 = ComposerStaticInit6a5eb08f6cf790f0d4c1609e5a721a3a::$prefixLengthsPsr4;
+            $loader->prefixDirsPsr4 = ComposerStaticInit6a5eb08f6cf790f0d4c1609e5a721a3a::$prefixDirsPsr4;
+            $loader->classMap = ComposerStaticInit6a5eb08f6cf790f0d4c1609e5a721a3a::$classMap;
 
         }, null, ClassLoader::class);
     }
