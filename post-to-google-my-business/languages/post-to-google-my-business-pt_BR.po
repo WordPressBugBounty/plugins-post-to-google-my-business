@@ -7,13 +7,14 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-04-11 00:29-0300\n"
-"PO-Revision-Date: 2026-04-11 00:51-0300\n"
+"POT-Creation-Date: 2026-10-21 23:12-0300\n"
+"PO-Revision-Date: 2026-10-21 23:21-0300\n"
 "Language: pt_BR\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
-"X-Generator: Poedit 3.9\n"
+"X-Generator: Poedit 3.10\n"
 "X-Poedit-Basepath: ..\n"
 "X-Poedit-Flags-xgettext: --add-comments=translators:\n"
+"X-Domain: post-to-google-my-business\n"
 "X-Poedit-WPHeader: post-to-google-my-business.php\n"
 "X-Poedit-SourceCharset: UTF-8\n"
 "X-Poedit-KeywordsList: __;_e;_n:1,2;_x:1,2c;_ex:1,2c;_nx:4c,1,2;esc_attr__;esc_attr_e;esc_attr_x:1,2c;esc_html__;esc_html_e;esc_html_x:1,2c;_n_noop:1,2;_nx_noop:3c,1,2;__ngettext_noop:1,2\n"
@@ -23,6 +24,31 @@ msgstr ""
 "X-Poedit-SearchPathExcluded-2: vendor-prefixed/dragonmantank/cron-expression/tests\n"
 "X-Poedit-SearchPathExcluded-3: vendor-prefixed/html2text/html2text/test\n"
 "X-Poedit-SearchPathExcluded-4: vendor-prefixed/rarst/wpdatetime/tests\n"
+
+#. Plugin Name of the plugin/theme
+#: post-to-google-my-business.php:4
+msgid "Post to Google My Business (Google Business Profile) (Premium)"
+msgstr "Post to Google My Business (Perfil de Empresas do Google) (Premium)"
+
+#. Plugin URI of the plugin/theme
+#: post-to-google-my-business.php:5
+msgid "https://digitaldistortion.dev"
+msgstr "https://digitaldistortion.dev"
+
+#. Description of the plugin/theme
+#: post-to-google-my-business.php:6
+msgid "(Auto-)post and manage Google Business Profile posts from the WordPress dashboard"
+msgstr "Publique e gerencie automaticamente as publicações do Perfil do Google Business (GBP) a partir do painel do WordPress"
+
+#. Author of the plugin/theme
+#: post-to-google-my-business.php:7
+msgid "Koen Reus"
+msgstr "Koen Reus"
+
+#. Author URI of the plugin/theme
+#: post-to-google-my-business.php:10
+msgid "https://koenreus.com"
+msgstr "https://koenreus.com"
 
 #: js_src/admin/components/BusinessSelector.js:559
 #: js_src/admin/components/BusinessSelector.js:568
@@ -406,18 +432,18 @@ msgstr "Ver preços &amp; comprar agora &raquo;"
 msgid "Auto-post templates"
 msgstr "Modelos de publicação automática"
 
-#: src/Admin/DashboardPage.php:57
+#: src/Admin/DashboardPage.php:61
 msgid "Post to Google My Business Dashboard"
 msgstr "Painel de publicações do Post to Google My Business"
 
 #. translators: %s renders a red notification bullet with the amount of notifications in the plugin
-#: src/Admin/DashboardPage.php:62
+#: src/Admin/DashboardPage.php:66
 #, php-format
 msgid "Dashboard %s"
 msgstr "Painel %s"
 
-#: src/Admin/DashboardPage.php:87
-#: src/Admin/DashboardPage.php:102
+#: src/Admin/DashboardPage.php:91
+#: src/Admin/DashboardPage.php:106
 msgid "Dismiss this notice."
 msgstr "Dispensar esse aviso."
 
@@ -471,7 +497,7 @@ msgid "Failed to create/update post: %s"
 msgstr "Falha ao criar/atualizar post: %s"
 
 #: src/BackgroundProcessing/PostPublishProcess.php:229
-#: src/Premium/BackgroundProcessing/ProductPublishProcess.php:142
+#: src/Premium/BackgroundProcessing/ProductPublishProcess.php:178
 msgid "Go to post"
 msgstr "Ir para o post"
 
@@ -669,60 +695,60 @@ msgctxt "%s = human-readable time difference"
 msgid "%s ago"
 msgstr "%s atrás"
 
-#: src/FormFieldParser.php:348
+#: src/FormFieldParser.php:349
 msgid "Products are not supported in the free version of the plugin. Please choose a different post type in your template."
 msgstr "Os produtos não são suportados na versão gratuita do plugin. Escolher um tipo de post diferente em seus modelos."
 
-#: src/FormFieldParser.php:438
+#: src/FormFieldParser.php:439
 msgid "Could not detect image. Image is required for products!"
 msgstr "Não foi possível detectar a imagem. É necessário incluir uma imagem dos produtos!"
 
-#: src/FormFieldParser.php:570
+#: src/FormFieldParser.php:574
 msgid "Original image file not found"
 msgstr "Arquivo de imagem original não encontrado"
 
 #. translators: %s is image url
-#: src/FormFieldParser.php:613
-#: src/FormFieldParser.php:782
+#: src/FormFieldParser.php:617
+#: src/FormFieldParser.php:786
 #, php-format
 msgid "Could not detect post image file size. Make sure the image file/url is accessible remotely. Url: %s"
 msgstr "Não foi possível detectar o tamanho do arquivo de imagem do post. Certifique-se de que o arquivo/URL da imagem esteja acessível remotamente. URL: %s"
 
 #. translators: %1$dx%2$dpx is the size of the failed image (width x height), %3$s is image url
-#: src/FormFieldParser.php:793
+#: src/FormFieldParser.php:797
 #, php-format
 msgid "Post image must be at least 250x250px. Selected image is %1$dx%2$dpx. Url: %3$s"
 msgstr "A imagem do post deve ter pelo menos 250x250px. A imagem selecionada tem %1$dx%2$dpx. URL: %3$s"
 
 #. translators: %1$s is formatted image size, %2$s is image URL
-#: src/FormFieldParser.php:798
+#: src/FormFieldParser.php:802
 #, php-format
 msgid "Post image file too small, must be at least 10 KB. Selected image is %1$s. Url: %2$s"
 msgstr "Arquivo da imagem do post muito pequeno, deve ter pelo menos 10 KB. A imagem selecionada tem %1$s. URL: %2$s"
 
 #. translators: %1$s is formatted image size, %2$s is image URL
-#: src/FormFieldParser.php:801
+#: src/FormFieldParser.php:805
 #, php-format
 msgid "Post image file too big, must be 5 MB at most. Selected image is %1$s. Url: %2$s"
 msgstr "Arquivo da imagem do post muito grande, deve ter 5 MB no máximo. A imagem selecionada tem %1$s. URL: %2$s"
 
-#: src/FormFieldParser.php:809
+#: src/FormFieldParser.php:813
 msgid "Tried to convert WebP image but imagecreatefromwebp is not available"
 msgstr "Tentei converter a imagem WebP, mas a imagem criada a partir do WebP não está disponível"
 
-#: src/FormFieldParser.php:838
+#: src/FormFieldParser.php:842
 msgid "Failed to create image from AVIF using imagecreatefromavif"
 msgstr "Falha ao criar imagem em AVIF usando o imagecreatefromavif"
 
-#: src/FormFieldParser.php:862
+#: src/FormFieldParser.php:866
 msgid "Tried to convert AVIF image but neither imagecreatefromavif nor Imagick is available"
 msgstr "Tentativa de converter a imagem AVIF, mas nem o imagecreatefromavif nem o Imagick estão disponíveis"
 
-#: src/FormFieldParser.php:894
+#: src/FormFieldParser.php:898
 msgid "AVIF image conversion failed: "
 msgstr "Falha na conversão da imagem AVIF: "
 
-#: src/FormFieldParser.php:981
+#: src/FormFieldParser.php:985
 msgid "Could not parse post locations"
 msgstr "Não foi possível analisar os locais das publicações"
 
@@ -1002,25 +1028,29 @@ msgstr "Produtos"
 msgid "Alert"
 msgstr "Alerta"
 
-#: src/Premium/API/GMBCookieAPI.php:125
+#: src/Premium/API/GMBCookieAPI.php:135
+#: src/Premium/BackgroundProcessing/ProductPublishProcess.php:88
 msgid "Could not match backend ID to frontend ID. Try updating the cookie settings"
 msgstr "Não foi possível corresponder o ID do painel ao ID da interface. Tente atualizar as configurações de cookies"
 
-#: src/Premium/API/GMBCookieAPI.php:287
+#: src/Premium/API/GMBCookieAPI.php:297
+#: vendor-prefixed/koen12344/gbp-product-api/src/API.php:335
 msgid "Could not find account data. Cookie settings may be outdated. Try updating the cookie settings"
 msgstr "Não foi possível encontrar os dados da conta. As configurações de cookies podem estar desatualizadas. Tente atualizar as configurações de cookies"
 
 #. translators: %s represents JSON last error message
-#: src/Premium/API/GMBCookieAPI.php:293
+#. translators: %s is error message
+#: src/Premium/API/GMBCookieAPI.php:303
+#: vendor-prefixed/koen12344/gbp-product-api/src/API.php:341
 #, php-format
 msgid "Could not parse account data JSON: %s."
 msgstr "Não foi possível analisar os dados da conta JSON: %s."
 
-#: src/Premium/API/GMBCookieAPI.php:312
+#: src/Premium/API/GMBCookieAPI.php:322
 msgid "Could not detect \"at\" code. Cookie settings may be outdated. Try updating the cookie settings"
 msgstr "Não foi possível detectar o código \"at\". As configurações de cookies podem estar desatualizadas. Tente atualizar as configurações de cookies"
 
-#: src/Premium/API/GMBCookieAPI.php:326
+#: src/Premium/API/GMBCookieAPI.php:336
 msgid "Could not detect Google account. Double check the cookie values."
 msgstr "Não foi possível detectar a conta do Google. Verifique novamente os valores dos cookies."
 
@@ -1097,36 +1127,32 @@ msgstr "Ver contas do Google adicionadas por outros usuários"
 msgid "Google locations could not be loaded at time of saving. Please check the location selector for details. The location selection in your auto-post template has not been updated, and previous setting has been retained."
 msgstr "Não foi possível carregar os locais do Google no momento do salvamento. Verifique o seletor de local para mais detalhes. A seleção de local no seu modelo de publicação automática não foi atualizada e a configuração anterior foi mantida."
 
-#: src/Premium/BackgroundProcessing/ProductPublishProcess.php:51
+#: src/Premium/BackgroundProcessing/ProductPublishProcess.php:52
 msgid "Invalid user key"
 msgstr "Chave de usuário inválida"
 
-#: src/Premium/BackgroundProcessing/ProductPublishProcess.php:58
+#: src/Premium/BackgroundProcessing/ProductPublishProcess.php:59
 msgid "No cookies set for product creation"
 msgstr "Nenhum cookie definido para criação de produtos"
 
-#: src/Premium/BackgroundProcessing/ProductPublishProcess.php:108
-msgid "Image is required for Product"
-msgstr "A imagem é obrigatória para Produto"
-
-#: src/Premium/BackgroundProcessing/ProductPublishProcess.php:132
+#: src/Premium/BackgroundProcessing/ProductPublishProcess.php:168
 msgid "Published"
 msgstr "Publicado"
 
 #. translators: %s represents error message
-#: src/Premium/BackgroundProcessing/ProductPublishProcess.php:136
+#: src/Premium/BackgroundProcessing/ProductPublishProcess.php:172
 #, php-format
 msgid "Failed to create/update product: %s"
 msgstr "Falha ao criar/atualizar produto: %s"
 
 #. translators: %s represents error message
-#: src/Premium/BackgroundProcessing/ProductPublishProcess.php:146
+#: src/Premium/BackgroundProcessing/ProductPublishProcess.php:182
 #, php-format
 msgid "There recently has been an issue publishing a product to one of your GMB locations: %s."
 msgstr "Recentemente, ocorreu um problema ao publicar um produto em um de seus locais do GMB: %s."
 
 #. translators: %s represents error message
-#: src/Premium/BackgroundProcessing/ProductPublishProcess.php:161
+#: src/Premium/BackgroundProcessing/ProductPublishProcess.php:197
 #, php-format
 msgid "Failed to delete product from GMB: %s"
 msgstr "Falha ao excluir produto do GMB: %s"
@@ -1176,28 +1202,33 @@ msgid "Invalid account ID"
 msgstr "ID de conta inválido"
 
 #. translators: %s represents error message
-#: src/Premium/Components/MultiAccountBusinessSelector.php:210
+#: src/Premium/Components/MultiAccountBusinessSelector.php:215
 #, php-format
 msgid "Could not connect to the Google account: %s"
 msgstr "Não foi possível conectar à conta do Google: %s"
 
 #: src/Premium/Google/Product.php:26
+#: vendor-prefixed/koen12344/gbp-product-api/src/Data/Product.php:42
 msgid "Product name can't be empty"
 msgstr "O nome do produto não pode estar vazio"
 
 #: src/Premium/Google/Product.php:30
+#: vendor-prefixed/koen12344/gbp-product-api/src/Data/Product.php:55
 msgid "Invalid product price"
 msgstr "Preço do produto inválido"
 
 #: src/Premium/Google/Product.php:34
+#: vendor-prefixed/koen12344/gbp-product-api/src/Data/Product.php:71
 msgid "Product category can't be empty"
 msgstr "A categoria do produto não pode estar vazia"
 
 #: src/Premium/Google/Product.php:88
+#: vendor-prefixed/koen12344/gbp-product-api/src/Data/Product.php:120
 msgid "Max price is not a number"
 msgstr "O preço máximo não é um número"
 
 #: src/Premium/Google/Product.php:95
+#: vendor-prefixed/koen12344/gbp-product-api/src/Data/Product.php:136
 msgid "No image, image is required for Products"
 msgstr "Nenhuma imagem, a imagem é necessária para Produtos"
 
@@ -2541,25 +2572,33 @@ msgstr "A cada minuto"
 msgid "Every %d Minutes"
 msgstr "A cada %d minutos"
 
-#. Plugin Name of the plugin/theme
-msgid "Post to Google My Business (Google Business Profile) (Premium)"
-msgstr "Post to Google My Business (Perfil de Empresas do Google) (Premium)"
+#: vendor-prefixed/koen12344/gbp-product-api/src/API.php:349
+msgid "Missing one of the account data fields"
+msgstr "Um dos campos de dados da conta está ausente"
 
-#. Plugin URI of the plugin/theme
-msgid "https://digitaldistortion.dev"
-msgstr "https://digitaldistortion.dev"
+#: vendor-prefixed/koen12344/gbp-product-api/src/API.php:493
+msgid "The cookies have expired, please update the cookie settings (did you forget to close the incognito window?)"
+msgstr "Os cookies expiraram. Atualize as configurações de cookies (você esqueceu de fechar a janela de navegação anônima?)."
 
-#. Description of the plugin/theme
-msgid "(Auto-)post and manage Google Business Profile posts from the WordPress dashboard"
-msgstr "Publique e gerencie automaticamente as publicações do Perfil do Google Business (GBP) a partir do painel do WordPress"
+#: vendor-prefixed/koen12344/gbp-product-api/src/API.php:495
+msgid "Sending too many requests to GBP"
+msgstr "Muitas solicitações enviadas ao GBP"
 
-#. Author of the plugin/theme
-msgid "Koen Reus"
-msgstr "Koen Reus"
+#: vendor-prefixed/koen12344/gbp-product-api/src/API.php:497
+msgid "Can not publish to locations that are connected to Merchant Center"
+msgstr "Não é possível publicar em locais conectados ao Merchant Center"
 
-#. Author URI of the plugin/theme
-msgid "https://koenreus.com"
-msgstr "https://koenreus.com"
+#: vendor-prefixed/koen12344/gbp-product-api/src/API.php:499
+msgid "Tried to perform an action on an item that no longer exists on GBP"
+msgstr "Não foi possível realizar uma ação em um item que não existe mais no GBP"
+
+#: vendor-prefixed/koen12344/gbp-product-api/src/API.php:616
+#: vendor-prefixed/koen12344/gbp-product-api/src/API.php:693
+msgid "Did not receive image URL"
+msgstr "Não foi recebido o URL da imagem"
+
+#~ msgid "Image is required for Product"
+#~ msgstr "A imagem é obrigatória para Produto"
 
 #~ msgid "Wondering how your Google My Business post is performing?"
 #~ msgstr "Quer saber como está o desempenho de sua publicação no Google My Business?"

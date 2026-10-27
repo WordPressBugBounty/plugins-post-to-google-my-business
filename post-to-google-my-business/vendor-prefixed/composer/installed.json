@@ -222,10 +222,7 @@
             "autoload": {
                 "psr-4": {
                     "PGMB\\Vendor\\Mustache\\": "src/"
-                },
-                "classmap": [
-                    "src/compat.php"
-                ]
+                }
             },
             "notification-url": "https://packagist.org/downloads/",
             "license": [

@@ -5,7 +5,7 @@ Plugin Name: Post to Google My Business (Google Business Profile)
 Plugin URI: https://digitaldistortion.dev
 Description: (Auto-)post and manage Google Business Profile posts from the WordPress dashboard
 Author: Koen Reus
-Version: 3.5.4
+Version: 3.5.5
 Author URI: https://koenreus.com
 Text Domain: post-to-google-my-business
 */

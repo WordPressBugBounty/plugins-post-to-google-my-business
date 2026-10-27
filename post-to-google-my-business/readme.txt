@@ -4,7 +4,7 @@ Donate link: https://digitaldistortion.dev/?utm_source=repository&utm_medium=lin
 Tags: google my business, google business profile, gmb, local seo, google places
 Requires at least: 4.9.0
 Tested up to: 7.1
-Stable tag: 3.5.4
+Stable tag: 3.5.5
 Requires PHP: 7.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -114,6 +114,14 @@ with image accessibility. To further debug the issue, you can use a service like
 6. Auto-post template settings
 
 == Changelog ==
+
+= 3.5.5 =
+* Fix: Mustache library conflict with WP-Cli
+* Updated: Pt-br translations by Valdemir Maran
+
+> **Premium**
+>
+> * Fix: Evergreen content potentially attempting to publish deleted or private posts in consecutive loop run
 
 = 3.5.4 =
 * Tested on WordPress 7.1

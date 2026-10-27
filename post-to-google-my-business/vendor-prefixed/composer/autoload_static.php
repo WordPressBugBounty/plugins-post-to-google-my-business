@@ -4,7 +4,7 @@
 
 namespace PGMB\Vendor\Composer\Autoload;
 
-class ComposerStaticInit6a5eb08f6cf790f0d4c1609e5a721a3a
+class ComposerStaticInit610b119b23fade7039f1b70476c66546
 {
     public static $prefixLengthsPsr4 = array (
         'P' =>
@@ -47,12 +47,6 @@ class ComposerStaticInit6a5eb08f6cf790f0d4c1609e5a721a3a
 
     public static $classMap = array (
         'PGMB\\Vendor\\Composer\\InstalledVersions' => __DIR__ . '/..' . '/composer/InstalledVersions.php',
-        'Mustache_Cache' => __DIR__ . '/..' . '/mustache/mustache/src/compat.php',
-        'Mustache_Exception' => __DIR__ . '/..' . '/mustache/mustache/src/compat.php',
-        'Mustache_Loader' => __DIR__ . '/..' . '/mustache/mustache/src/compat.php',
-        'Mustache_Loader_MutableLoader' => __DIR__ . '/..' . '/mustache/mustache/src/compat.php',
-        'Mustache_Logger' => __DIR__ . '/..' . '/mustache/mustache/src/compat.php',
-        'Mustache_Source' => __DIR__ . '/..' . '/mustache/mustache/src/compat.php',
         'PGMB\\Vendor\\Firebase\\JWT\\BeforeValidException' => __DIR__ . '/..' . '/firebase/php-jwt/src/BeforeValidException.php',
         'PGMB\\Vendor\\Firebase\\JWT\\CachedKeySet' => __DIR__ . '/..' . '/firebase/php-jwt/src/CachedKeySet.php',
         'PGMB\\Vendor\\Firebase\\JWT\\ExpiredException' => __DIR__ . '/..' . '/firebase/php-jwt/src/ExpiredException.php',
@@ -124,36 +118,6 @@ class ComposerStaticInit6a5eb08f6cf790f0d4c1609e5a721a3a
         'PGMB\\Vendor\\TypistTech\\WPAdminNotices\\StickyNotice' => __DIR__ . '/..' . '/typisttech/wp-admin-notices/src/StickyNotice.php',
         'PGMB\\Vendor\\TypistTech\\WPAdminNotices\\Store' => __DIR__ . '/..' . '/typisttech/wp-admin-notices/src/Store.php',
         'PGMB\\Vendor\\TypistTech\\WPAdminNotices\\StoreInterface' => __DIR__ . '/..' . '/typisttech/wp-admin-notices/src/StoreInterface.php',
-        'PGMB_Vendor_Mustache_Cache_AbstractCache' => __DIR__ . '/..' . '/mustache/mustache/src/compat.php',
-        'PGMB_Vendor_Mustache_Cache_FilesystemCache' => __DIR__ . '/..' . '/mustache/mustache/src/compat.php',
-        'PGMB_Vendor_Mustache_Cache_NoopCache' => __DIR__ . '/..' . '/mustache/mustache/src/compat.php',
-        'PGMB_Vendor_Mustache_Compiler' => __DIR__ . '/..' . '/mustache/mustache/src/compat.php',
-        'PGMB_Vendor_Mustache_Context' => __DIR__ . '/..' . '/mustache/mustache/src/compat.php',
-        'PGMB_Vendor_Mustache_Engine' => __DIR__ . '/..' . '/mustache/mustache/src/compat.php',
-        'PGMB_Vendor_Mustache_Exception_InvalidArgumentException' => __DIR__ . '/..' . '/mustache/mustache/src/compat.php',
-        'PGMB_Vendor_Mustache_Exception_LogicException' => __DIR__ . '/..' . '/mustache/mustache/src/compat.php',
-        'PGMB_Vendor_Mustache_Exception_RenderingException' => __DIR__ . '/..' . '/mustache/mustache/src/compat.php',
-        'PGMB_Vendor_Mustache_Exception_RuntimeException' => __DIR__ . '/..' . '/mustache/mustache/src/compat.php',
-        'PGMB_Vendor_Mustache_Exception_SyntaxException' => __DIR__ . '/..' . '/mustache/mustache/src/compat.php',
-        'PGMB_Vendor_Mustache_Exception_UnknownBlockException' => __DIR__ . '/..' . '/mustache/mustache/src/compat.php',
-        'PGMB_Vendor_Mustache_Exception_UnknownFilterException' => __DIR__ . '/..' . '/mustache/mustache/src/compat.php',
-        'PGMB_Vendor_Mustache_Exception_UnknownHelperException' => __DIR__ . '/..' . '/mustache/mustache/src/compat.php',
-        'PGMB_Vendor_Mustache_Exception_UnknownTemplateException' => __DIR__ . '/..' . '/mustache/mustache/src/compat.php',
-        'PGMB_Vendor_Mustache_Exception_UnknownVariableException' => __DIR__ . '/..' . '/mustache/mustache/src/compat.php',
-        'PGMB_Vendor_Mustache_HelperCollection' => __DIR__ . '/..' . '/mustache/mustache/src/compat.php',
-        'PGMB_Vendor_Mustache_LambdaHelper' => __DIR__ . '/..' . '/mustache/mustache/src/compat.php',
-        'PGMB_Vendor_Mustache_Loader_ArrayLoader' => __DIR__ . '/..' . '/mustache/mustache/src/compat.php',
-        'PGMB_Vendor_Mustache_Loader_CascadingLoader' => __DIR__ . '/..' . '/mustache/mustache/src/compat.php',
-        'PGMB_Vendor_Mustache_Loader_FilesystemLoader' => __DIR__ . '/..' . '/mustache/mustache/src/compat.php',
-        'PGMB_Vendor_Mustache_Loader_InlineLoader' => __DIR__ . '/..' . '/mustache/mustache/src/compat.php',
-        'PGMB_Vendor_Mustache_Loader_ProductionFilesystemLoader' => __DIR__ . '/..' . '/mustache/mustache/src/compat.php',
-        'PGMB_Vendor_Mustache_Loader_StringLoader' => __DIR__ . '/..' . '/mustache/mustache/src/compat.php',
-        'PGMB_Vendor_Mustache_Logger_AbstractLogger' => __DIR__ . '/..' . '/mustache/mustache/src/compat.php',
-        'PGMB_Vendor_Mustache_Logger_StreamLogger' => __DIR__ . '/..' . '/mustache/mustache/src/compat.php',
-        'PGMB_Vendor_Mustache_Parser' => __DIR__ . '/..' . '/mustache/mustache/src/compat.php',
-        'PGMB_Vendor_Mustache_Source_FilesystemSource' => __DIR__ . '/..' . '/mustache/mustache/src/compat.php',
-        'PGMB_Vendor_Mustache_Template' => __DIR__ . '/..' . '/mustache/mustache/src/compat.php',
-        'PGMB_Vendor_Mustache_Tokenizer' => __DIR__ . '/..' . '/mustache/mustache/src/compat.php',
         'PGMB_Vendor_WP_Async_Request' => __DIR__ . '/..' . '/deliciousbrains/wp-background-processing/classes/wp-async-request.php',
         'PGMB_Vendor_WP_Background_Process' => __DIR__ . '/..' . '/deliciousbrains/wp-background-processing/classes/wp-background-process.php',
     );
@@ -161,9 +125,9 @@ class ComposerStaticInit6a5eb08f6cf790f0d4c1609e5a721a3a
     public static function getInitializer(ClassLoader $loader)
     {
         return \Closure::bind(function () use ($loader) {
-            $loader->prefixLengthsPsr4 = ComposerStaticInit6a5eb08f6cf790f0d4c1609e5a721a3a::$prefixLengthsPsr4;
-            $loader->prefixDirsPsr4 = ComposerStaticInit6a5eb08f6cf790f0d4c1609e5a721a3a::$prefixDirsPsr4;
-            $loader->classMap = ComposerStaticInit6a5eb08f6cf790f0d4c1609e5a721a3a::$classMap;
+            $loader->prefixLengthsPsr4 = ComposerStaticInit610b119b23fade7039f1b70476c66546::$prefixLengthsPsr4;
+            $loader->prefixDirsPsr4 = ComposerStaticInit610b119b23fade7039f1b70476c66546::$prefixDirsPsr4;
+            $loader->classMap = ComposerStaticInit610b119b23fade7039f1b70476c66546::$classMap;
 
         }, null, ClassLoader::class);
     }

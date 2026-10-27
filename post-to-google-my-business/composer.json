@@ -75,7 +75,9 @@
           "freemius/wordpress-sdk"
         ],
         "namespaces": [],
-        "file_patterns": []
+        "file_patterns": [
+          "#mustache[\\\\/]mustache[\\\\/]src[\\\\/]compat\\.php$#"
+        ]
       },
       "exclude_from_prefix": {
         "packages": [
@@ -86,8 +88,15 @@
           "/^psr.*$/"
         ]
       },
+      "override_autoload": {
+        "mustache/mustache": {
+          "psr-4": {
+            "Mustache\\": "src/"
+          }
+        }
+      },
       "delete_vendor_packages": true
     }
   },
-  "version": "3.5.4"
+  "version": "3.5.5"
 }
