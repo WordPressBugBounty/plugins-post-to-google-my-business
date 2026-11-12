@@ -5,13 +5,6 @@
 namespace {
 
 }
-namespace Composer\Autoload {
-    if(!function_exists('\\Composer\\Autoload\\includeFile')){
-        function includeFile(...$args) {
-            return \PGMB\Vendor\Composer\Autoload\includeFile(...func_get_args());
-        }
-    }
-}
 
 
 namespace PGMB\Vendor {
@@ -629,28 +622,6 @@ namespace PGMB\Vendor {
     'isabstract' => false,
     'namespace' => 'Koen12344\\GbpProductApi',
     'extends' => 'PGMB\\Vendor\\Koen12344\\GbpProductApi\\Translator',
-    'implements' => 
-    array (
-    ),
-  ),
-  'Composer\\Autoload\\ClassLoader' => 
-  array (
-    'type' => 'class',
-    'classname' => 'ClassLoader',
-    'isabstract' => false,
-    'namespace' => 'Composer\\Autoload',
-    'extends' => 'PGMB\\Vendor\\Composer\\Autoload\\ClassLoader',
-    'implements' => 
-    array (
-    ),
-  ),
-  'Composer\\Autoload\\ComposerStaticInita0d97139d2bfa713b961ccf79c359687' => 
-  array (
-    'type' => 'class',
-    'classname' => 'ComposerStaticInita0d97139d2bfa713b961ccf79c359687',
-    'isabstract' => false,
-    'namespace' => 'Composer\\Autoload',
-    'extends' => 'PGMB\\Vendor\\Composer\\Autoload\\ComposerStaticInita0d97139d2bfa713b961ccf79c359687',
     'implements' => 
     array (
     ),

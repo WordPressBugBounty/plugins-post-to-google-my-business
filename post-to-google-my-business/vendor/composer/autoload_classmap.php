@@ -6,8 +6,7 @@ $vendorDir = dirname(dirname(__FILE__));
 $baseDir = dirname($vendorDir);
 
 return array(
-    'ComposerAutoloaderInit610b119b23fade7039f1b70476c66546' => $baseDir . '/vendor-prefixed/composer/autoload_real.php',
-    'ComposerAutoloaderInita0d97139d2bfa713b961ccf79c359687' => $baseDir . '/vendor-prefixed/koen12344/gbp-product-api/vendor/composer/autoload_real.php',
+    'ComposerAutoloaderInitc313457da05cefa2415c8c873ab4062a' => $baseDir . '/vendor-prefixed/composer/autoload_real.php',
     'Composer\\InstalledVersions' => $vendorDir . '/composer/InstalledVersions.php',
     'PGMB\\API\\APIInterface' => $baseDir . '/src/API/APIInterface.php',
     'PGMB\\API\\CachedGoogleMyBusiness' => $baseDir . '/src/API/CachedGoogleMyBusiness.php',
@@ -109,7 +108,6 @@ return array(
     'PGMB\\PostTypes\\SubPost' => $baseDir . '/src/PostTypes/SubPost.php',
     'PGMB\\PostTypes\\SubPostDefinition' => $baseDir . '/src/PostTypes/SubPostDefinition.php',
     'PGMB\\PostTypes\\SubPostRepository' => $baseDir . '/src/PostTypes/SubPostRepository.php',
-    'PGMB\\Premium\\API\\GMBCookieAPI' => $baseDir . '/src/Premium/API/GMBCookieAPI.php',
     'PGMB\\Premium\\Admin\\PremiumAdminPage' => $baseDir . '/src/Premium/Admin/PremiumAdminPage.php',
     'PGMB\\Premium\\BackgroundProcessing\\ProductPublishProcess' => $baseDir . '/src/Premium/BackgroundProcessing/ProductPublishProcess.php',
     'PGMB\\Premium\\Components\\MultiAccountBusinessSelector' => $baseDir . '/src/Premium/Components/MultiAccountBusinessSelector.php',
@@ -168,9 +166,8 @@ return array(
     'PGMB\\Util\\DateTimeCompat' => $baseDir . '/src/Util/DateTimeCompat.php',
     'PGMB\\Util\\MbString' => $baseDir . '/src/Util/MbString.php',
     'PGMB\\Util\\UTF16CodeUnitsUtil' => $baseDir . '/src/Util/UTF16CodeUnitsUtil.php',
-    'PGMB\\Vendor\\Composer\\Autoload\\ClassLoader' => $baseDir . '/vendor-prefixed/koen12344/gbp-product-api/vendor/composer/ClassLoader.php',
-    'PGMB\\Vendor\\Composer\\Autoload\\ComposerStaticInit610b119b23fade7039f1b70476c66546' => $baseDir . '/vendor-prefixed/composer/autoload_static.php',
-    'PGMB\\Vendor\\Composer\\Autoload\\ComposerStaticInita0d97139d2bfa713b961ccf79c359687' => $baseDir . '/vendor-prefixed/koen12344/gbp-product-api/vendor/composer/autoload_static.php',
+    'PGMB\\Vendor\\Composer\\Autoload\\ClassLoader' => $baseDir . '/vendor-prefixed/composer/ClassLoader.php',
+    'PGMB\\Vendor\\Composer\\Autoload\\ComposerStaticInitc313457da05cefa2415c8c873ab4062a' => $baseDir . '/vendor-prefixed/composer/autoload_static.php',
     'PGMB\\Vendor\\Composer\\InstalledVersions' => $baseDir . '/vendor-prefixed/composer/InstalledVersions.php',
     'PGMB\\Vendor\\Cron\\AbstractField' => $baseDir . '/vendor-prefixed/dragonmantank/cron-expression/src/Cron/AbstractField.php',
     'PGMB\\Vendor\\Cron\\CronExpression' => $baseDir . '/vendor-prefixed/dragonmantank/cron-expression/src/Cron/CronExpression.php',

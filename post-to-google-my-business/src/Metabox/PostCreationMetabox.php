@@ -304,9 +304,9 @@ class PostCreationMetabox implements JSMetaboxInterface, AjaxCallbackInterface {
     public function ajax_load_post() {
         check_ajax_referer( 'mbp_post_nonce', 'mbp_post_nonce' );
         $post_id = (int) $_POST['mbp_post_id'];
-        if ( !current_user_can( 'edit_posts', $post_id ) ) {
+        if ( !current_user_can( 'edit_post', $post_id ) ) {
             wp_send_json( array(
-                'error' => __( 'You do not have permission to edit posts', 'post-to-google-my-business' ),
+                'error' => __( 'You do not have permission to edit this post', 'post-to-google-my-business' ),
             ) );
         }
         $form_fields = get_post_meta( $post_id, 'mbp_form_fields', true );
@@ -330,7 +330,7 @@ class PostCreationMetabox implements JSMetaboxInterface, AjaxCallbackInterface {
     public function ajax_delete_post() {
         check_ajax_referer( 'mbp_post_nonce', 'mbp_post_nonce' );
         $post_id = (int) $_POST['mbp_post_id'];
-        if ( !current_user_can( 'delete_posts', $post_id ) ) {
+        if ( !current_user_can( 'delete_post', $post_id ) ) {
             wp_send_json( array(
                 'error' => __( 'You do not have permission to delete posts', 'post-to-google-my-business' ),
             ) );

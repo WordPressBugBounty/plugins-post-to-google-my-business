@@ -57,6 +57,7 @@ class FormFieldParser {
                 case 'mbp_selected_location':
                     $this->sanitize_location( $value );
                     break;
+                //	This was intentionally commented out because sanitizing as URL will break the ability to use {{dynamic.tags}} in the URL fields
                 //				case 'mbp_post_attachment':
                 //				case 'mbp_button_url':
                 //				case 'mbp_offer_redeemlink':
@@ -278,7 +279,7 @@ class FormFieldParser {
             if ( $image_id && wp_attachment_is_image( $image_id ) ) {
                 $url = $this->validate_wp_image_size( $image_id );
             } else {
-                $url = $this->validate_external_image_size( $custom_image_url );
+                $url = $this->validate_external_image_props( $custom_image_url );
             }
             return new \PGMB\Google\MediaItem($this->form_fields['mbp_attachment_type'], $url);
             // If "Fetch image from content" is enabled
@@ -486,63 +487,36 @@ class FormFieldParser {
         return @filesize( $path );
     }
 
-    /**
-     * Try to determine file size by getting content-length from headers (not always available)
-     *
-     * @param $url
-     *
-     * @return bool|int
-     */
-    public function get_file_size_from_headers( $url ) {
-        $headers = wp_get_http_headers( $url );
-        if ( !$headers || !isset( $headers['content-length'] ) ) {
-            return false;
-        }
-        return intval( $headers['content-length'] );
-    }
-
-    /**
-     * Try to determine the file size by downloading the file
-     *
-     * @param $url
-     *
-     * @return bool|false|int
-     */
-    public function get_file_size_from_download( $url ) {
-        if ( !function_exists( 'download_url' ) ) {
-            require_once ABSPATH . 'wp-admin/includes/file.php';
-        }
-        $filepath = download_url( $url );
-        if ( is_wp_error( $filepath ) ) {
-            return false;
-        }
-        $file_size = filesize( $filepath );
-        unlink( $filepath );
-        return $file_size;
-    }
-
     public function get_local_file_size( $path, $url ) {
         $image_file_size = $this->get_file_size_from_path( $path );
         if ( $image_file_size ) {
             return $image_file_size;
         }
-        $image_file_size = $this->get_remote_file_size( $url );
+        list( $width, $height, $image_file_size ) = $this->get_props_from_external_image( $url );
         if ( $image_file_size ) {
             return $image_file_size;
         }
         return false;
     }
 
-    public function get_remote_file_size( $url ) {
-        $image_file_size = $this->get_file_size_from_headers( $url );
-        if ( $image_file_size ) {
-            return $image_file_size;
+    public function get_props_from_external_image( $url ) {
+        $response = wp_safe_remote_get( $url, [
+            'timeout'             => 5,
+            'redirection'         => 3,
+            'limit_response_size' => 5 * MB_IN_BYTES + 1,
+        ] );
+        if ( is_wp_error( $response ) || wp_remote_retrieve_response_code( $response ) !== 200 ) {
+            throw new InvalidArgumentException(sprintf( __( 'Could not download externally hosted image. Url: %s', 'post-to-google-my-business' ), esc_url( $url ) ));
         }
-        $image_file_size = $this->get_file_size_from_download( $url );
-        if ( $image_file_size ) {
-            return $image_file_size;
+        $body = wp_remote_retrieve_body( $response );
+        $image_file_size = strlen( $body );
+        $dimensions = @getimagesizefromstring( $body );
+        if ( $dimensions === false ) {
+            /* translators: %s is image url */
+            throw new InvalidArgumentException(sprintf( __( 'Could not detect external image width/height. Make sure the image file/url is accessible remotely. Url: %s', 'post-to-google-my-business' ), esc_url( $url ) ));
         }
-        return false;
+        list( $width, $height ) = $dimensions;
+        return [$width, $height, $image_file_size];
     }
 
     /**
@@ -550,13 +524,8 @@ class FormFieldParser {
      *
      * @param string $url - URL of the image
      */
-    public function validate_external_image_size( $url ) {
-        list( $width, $height ) = getimagesize( $url );
-        $image_file_size = $this->get_remote_file_size( $url );
-        if ( !$image_file_size ) {
-            /* translators: %s is image url */
-            throw new InvalidArgumentException(sprintf( __( 'Could not detect post image file size. Make sure the image file/url is accessible remotely. Url: %s', 'post-to-google-my-business' ), esc_url( $url ) ));
-        }
+    public function validate_external_image_props( $url ) {
+        list( $width, $height, $image_file_size ) = $this->get_props_from_external_image( $url );
         $this->validate_image_props(
             $url,
             $image_file_size,
@@ -581,10 +550,10 @@ class FormFieldParser {
                 esc_url( $url )
             ));
         }
-        if ( $image_file_size < 10240 ) {
+        if ( $image_file_size < 10 * KB_IN_BYTES ) {
             /* translators: %1$s is formatted image size, %2$s is image URL */
             throw new InvalidArgumentException(sprintf( __( 'Post image file too small, must be at least 10 KB. Selected image is %1$s. Url: %2$s', 'post-to-google-my-business' ), size_format( $image_file_size ), esc_url( $url ) ));
-        } elseif ( $image_file_size > 5242880 ) {
+        } elseif ( $image_file_size > 5 * MB_IN_BYTES ) {
             /* translators: %1$s is formatted image size, %2$s is image URL */
             throw new InvalidArgumentException(sprintf( __( 'Post image file too big, must be 5 MB at most. Selected image is %1$s. Url: %2$s', 'post-to-google-my-business' ), size_format( $image_file_size ), esc_url( $url ) ));
         }

@@ -77,7 +77,7 @@ class PreviewPostRoute implements RouteInterface {
 	}
 
 	public function validate( WP_REST_Request $request ): bool {
-		return current_user_can('edit_posts', $request->get_param('post_id'));
+		return current_user_can('edit_post', $request->get_param('post_id'));
 	}
 
 	public function get_methods(): array {

@@ -45,7 +45,7 @@
     "firebase/php-jwt": "^6",
     "typisttech/wp-admin-notices": "^0.3.0",
     "mustache/mustache": "^3.0",
-    "koen12344/gbp-product-api": "^0.0.1"
+    "koen12344/gbp-product-api": "^1.0.1"
   },
   "scripts": {
     "download-strauss": [
@@ -98,5 +98,5 @@
       "delete_vendor_packages": true
     }
   },
-  "version": "3.5.5"
+  "version": "3.5.7"
 }

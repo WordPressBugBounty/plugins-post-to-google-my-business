@@ -194,20 +194,24 @@
         },
         {
             "name": "koen12344/gbp-product-api",
-            "version": "v0.0.1",
-            "version_normalized": "0.0.1.0",
+            "version": "v1.0.1",
+            "version_normalized": "1.0.1.0",
             "source": {
                 "type": "git",
                 "url": "git@github.com:koen12344/gbp-product-api.git",
-                "reference": "20e7e5a7ee40f1bf76244402f329a332309e228d"
+                "reference": "f647fd134103b6c79b072dd560acbcbba7e333af"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/koen12344/gbp-product-api/zipball/20e7e5a7ee40f1bf76244402f329a332309e228d",
-                "reference": "20e7e5a7ee40f1bf76244402f329a332309e228d",
+                "url": "https://api.github.com/repos/koen12344/gbp-product-api/zipball/f647fd134103b6c79b072dd560acbcbba7e333af",
+                "reference": "f647fd134103b6c79b072dd560acbcbba7e333af",
                 "shasum": ""
             },
-            "time": "2026-10-19T15:04:02+00:00",
+            "require": {
+                "ext-json": "*",
+                "php": "^7.4|^8.0"
+            },
+            "time": "2026-10-28T16:12:38+00:00",
             "type": "library",
             "installation-source": "dist",
             "autoload": [],
@@ -219,7 +223,7 @@
             ],
             "description": "Cookie-based product API for Google Business Profile",
             "support": {
-                "source": "https://github.com/koen12344/gbp-product-api/tree/v0.0.1",
+                "source": "https://github.com/koen12344/gbp-product-api/tree/v1.0.1",
                 "issues": "https://github.com/koen12344/gbp-product-api/issues"
             },
             "install-path": "../koen12344/gbp-product-api"

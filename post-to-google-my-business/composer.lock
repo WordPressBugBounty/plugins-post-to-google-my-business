@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "2856e70d417a3f034c83cb1721c99633",
+    "content-hash": "6938901af5cded687bede981c741ef1e",
     "packages": [
         {
             "name": "deliciousbrains/wp-background-processing",
@@ -204,17 +204,21 @@
         },
         {
             "name": "koen12344/gbp-product-api",
-            "version": "v0.0.1",
+            "version": "v1.0.1",
             "source": {
                 "type": "git",
                 "url": "git@github.com:koen12344/gbp-product-api.git",
-                "reference": "20e7e5a7ee40f1bf76244402f329a332309e228d"
+                "reference": "f647fd134103b6c79b072dd560acbcbba7e333af"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/koen12344/gbp-product-api/zipball/20e7e5a7ee40f1bf76244402f329a332309e228d",
-                "reference": "20e7e5a7ee40f1bf76244402f329a332309e228d",
+                "url": "https://api.github.com/repos/koen12344/gbp-product-api/zipball/f647fd134103b6c79b072dd560acbcbba7e333af",
+                "reference": "f647fd134103b6c79b072dd560acbcbba7e333af",
                 "shasum": ""
+            },
+            "require": {
+                "ext-json": "*",
+                "php": "^7.4|^8.0"
             },
             "type": "library",
             "autoload": {
@@ -230,10 +234,10 @@
             ],
             "description": "Cookie-based product API for Google Business Profile",
             "support": {
-                "source": "https://github.com/koen12344/gbp-product-api/tree/v0.0.1",
+                "source": "https://github.com/koen12344/gbp-product-api/tree/v1.0.1",
                 "issues": "https://github.com/koen12344/gbp-product-api/issues"
             },
-            "time": "2026-10-19T15:04:02+00:00"
+            "time": "2026-10-28T16:12:38+00:00"
         },
         {
             "name": "mustache/mustache",
@@ -946,16 +950,16 @@
         },
         {
             "name": "phpstan/phpdoc-parser",
-            "version": "2.3.8",
+            "version": "2.4.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/phpstan/phpdoc-parser.git",
-                "reference": "ec4293f7caf9936acce286b589ccb84faf1aa88d"
+                "reference": "e3647094ed8f0f1f67393d812b793a5143e25af3"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/phpstan/phpdoc-parser/zipball/ec4293f7caf9936acce286b589ccb84faf1aa88d",
-                "reference": "ec4293f7caf9936acce286b589ccb84faf1aa88d",
+                "url": "https://api.github.com/repos/phpstan/phpdoc-parser/zipball/e3647094ed8f0f1f67393d812b793a5143e25af3",
+                "reference": "e3647094ed8f0f1f67393d812b793a5143e25af3",
                 "shasum": ""
             },
             "require": {
@@ -987,9 +991,9 @@
             "description": "PHPDoc parser with support for nullable, intersection and generic types",
             "support": {
                 "issues": "https://github.com/phpstan/phpdoc-parser/issues",
-                "source": "https://github.com/phpstan/phpdoc-parser/tree/2.3.8"
+                "source": "https://github.com/phpstan/phpdoc-parser/tree/2.4.0"
             },
-            "time": "2026-10-26T20:24:50+00:00"
+            "time": "2026-10-28T20:28:58+00:00"
         },
         {
             "name": "phpunit/php-code-coverage",

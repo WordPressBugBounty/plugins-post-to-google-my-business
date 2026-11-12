@@ -2,14 +2,14 @@
 # This file is distributed under the same license as the Post to Google My Business (Google Business Profile) plugin.
 msgid ""
 msgstr ""
-"Project-Id-Version: Post to Google My Business (Google Business Profile) 3.5.5\n"
+"Project-Id-Version: Post to Google My Business (Google Business Profile) 3.5.7\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/post-to-google-my-business\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-10-27T15:58:07+00:00\n"
+"POT-Creation-Date: 2026-11-12T15:42:57+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: post-to-google-my-business\n"
@@ -618,44 +618,54 @@ msgctxt "%s = human-readable time difference"
 msgid "%s ago"
 msgstr ""
 
-#: src/FormFieldParser.php:349
+#: src/FormFieldParser.php:350
 msgid "Products are not supported in the free version of the plugin. Please choose a different post type in your template."
 msgstr ""
 
-#: src/FormFieldParser.php:439
+#: src/FormFieldParser.php:440
 msgid "Could not detect image. Image is required for products!"
 msgstr ""
 
-#: src/FormFieldParser.php:574
+#: src/FormFieldParser.php:575
 msgid "Original image file not found"
 msgstr ""
 
 #. translators: %s is image url
-#: src/FormFieldParser.php:617
-#: src/FormFieldParser.php:786
+#: src/FormFieldParser.php:618
 #, php-format
 msgid "Could not detect post image file size. Make sure the image file/url is accessible remotely. Url: %s"
 msgstr ""
 
+#: src/FormFieldParser.php:735
+#, php-format
+msgid "Could not download externally hosted image. Url: %s"
+msgstr ""
+
+#. translators: %s is image url
+#: src/FormFieldParser.php:744
+#, php-format
+msgid "Could not detect external image width/height. Make sure the image file/url is accessible remotely. Url: %s"
+msgstr ""
+
 #. translators: %1$dx%2$dpx is the size of the failed image (width x height), %3$s is image url
-#: src/FormFieldParser.php:797
+#: src/FormFieldParser.php:772
 #, php-format
 msgid "Post image must be at least 250x250px. Selected image is %1$dx%2$dpx. Url: %3$s"
 msgstr ""
 
 #. translators: %1$s is formatted image size, %2$s is image URL
-#: src/FormFieldParser.php:802
+#: src/FormFieldParser.php:777
 #, php-format
 msgid "Post image file too small, must be at least 10 KB. Selected image is %1$s. Url: %2$s"
 msgstr ""
 
 #. translators: %1$s is formatted image size, %2$s is image URL
-#: src/FormFieldParser.php:805
+#: src/FormFieldParser.php:780
 #, php-format
 msgid "Post image file too big, must be 5 MB at most. Selected image is %1$s. Url: %2$s"
 msgstr ""
 
-#: src/FormFieldParser.php:985
+#: src/FormFieldParser.php:960
 msgid "Could not parse post locations"
 msgstr ""
 
@@ -804,7 +814,7 @@ msgid "Auto-post template successfully updated"
 msgstr ""
 
 #: src/Metabox/PostCreationMetabox.php:376
-msgid "You do not have permission to edit posts"
+msgid "You do not have permission to edit this post"
 msgstr ""
 
 #: src/Metabox/PostCreationMetabox.php:394
@@ -1015,35 +1025,16 @@ msgstr ""
 msgid "See Google accounts added by other users"
 msgstr ""
 
-#: src/Premium/API/GMBCookieAPI.php:135
-#: src/Premium/BackgroundProcessing/ProductPublishProcess.php:88
-msgid "Could not match backend ID to frontend ID. Try updating the cookie settings"
-msgstr ""
-
-#: src/Premium/API/GMBCookieAPI.php:297
-msgid "Could not find account data. Cookie settings may be outdated. Try updating the cookie settings"
-msgstr ""
-
-#. translators: %s represents JSON last error message
-#: src/Premium/API/GMBCookieAPI.php:303
-#, php-format
-msgid "Could not parse account data JSON: %s."
-msgstr ""
-
-#: src/Premium/API/GMBCookieAPI.php:322
-msgid "Could not detect \"at\" code. Cookie settings may be outdated. Try updating the cookie settings"
-msgstr ""
-
-#: src/Premium/API/GMBCookieAPI.php:336
-msgid "Could not detect Google account. Double check the cookie values."
-msgstr ""
-
 #: src/Premium/BackgroundProcessing/ProductPublishProcess.php:52
 msgid "Invalid user key"
 msgstr ""
 
 #: src/Premium/BackgroundProcessing/ProductPublishProcess.php:59
 msgid "No cookies set for product creation"
+msgstr ""
+
+#: src/Premium/BackgroundProcessing/ProductPublishProcess.php:88
+msgid "Could not match backend ID to frontend ID. Try updating the cookie settings"
 msgstr ""
 
 #: src/Premium/BackgroundProcessing/ProductPublishProcess.php:168
@@ -1322,23 +1313,23 @@ msgstr ""
 msgid "Changed evergreen status of %d items."
 msgstr ""
 
-#: src/Premium/Subscribers/PremiumEvergreenScheduleSubscriber.php:153
+#: src/Premium/Subscribers/PremiumEvergreenScheduleSubscriber.php:159
 msgid "Evergreen content is currently: "
 msgstr ""
 
-#: src/Premium/Subscribers/PremiumEvergreenScheduleSubscriber.php:156
+#: src/Premium/Subscribers/PremiumEvergreenScheduleSubscriber.php:162
 msgid "disabled."
 msgstr ""
 
-#: src/Premium/Subscribers/PremiumEvergreenScheduleSubscriber.php:162
+#: src/Premium/Subscribers/PremiumEvergreenScheduleSubscriber.php:168
 msgid "halted. Error: Could not find the scheduled event."
 msgstr ""
 
-#: src/Premium/Subscribers/PremiumEvergreenScheduleSubscriber.php:168
+#: src/Premium/Subscribers/PremiumEvergreenScheduleSubscriber.php:174
 msgid "enabled."
 msgstr ""
 
-#: src/Premium/Subscribers/PremiumEvergreenScheduleSubscriber.php:169
+#: src/Premium/Subscribers/PremiumEvergreenScheduleSubscriber.php:175
 msgid " Next item will be published at: "
 msgstr ""
 

@@ -4,7 +4,7 @@
 
 namespace Composer\Autoload;
 
-class ComposerStaticInitddbfcbda2e45f0aa471eb528c53a2dc5
+class ComposerStaticInit68739fab8250e21025dfab6933735892
 {
     public static $prefixLengthsPsr4 = array (
         'P' => 
@@ -21,8 +21,7 @@ class ComposerStaticInitddbfcbda2e45f0aa471eb528c53a2dc5
     );
 
     public static $classMap = array (
-        'ComposerAutoloaderInit610b119b23fade7039f1b70476c66546' => __DIR__ . '/../..' . '/vendor-prefixed/composer/autoload_real.php',
-        'ComposerAutoloaderInita0d97139d2bfa713b961ccf79c359687' => __DIR__ . '/../..' . '/vendor-prefixed/koen12344/gbp-product-api/vendor/composer/autoload_real.php',
+        'ComposerAutoloaderInitc313457da05cefa2415c8c873ab4062a' => __DIR__ . '/../..' . '/vendor-prefixed/composer/autoload_real.php',
         'Composer\\InstalledVersions' => __DIR__ . '/..' . '/composer/InstalledVersions.php',
         'PGMB\\API\\APIInterface' => __DIR__ . '/../..' . '/src/API/APIInterface.php',
         'PGMB\\API\\CachedGoogleMyBusiness' => __DIR__ . '/../..' . '/src/API/CachedGoogleMyBusiness.php',
@@ -124,7 +123,6 @@ class ComposerStaticInitddbfcbda2e45f0aa471eb528c53a2dc5
         'PGMB\\PostTypes\\SubPost' => __DIR__ . '/../..' . '/src/PostTypes/SubPost.php',
         'PGMB\\PostTypes\\SubPostDefinition' => __DIR__ . '/../..' . '/src/PostTypes/SubPostDefinition.php',
         'PGMB\\PostTypes\\SubPostRepository' => __DIR__ . '/../..' . '/src/PostTypes/SubPostRepository.php',
-        'PGMB\\Premium\\API\\GMBCookieAPI' => __DIR__ . '/../..' . '/src/Premium/API/GMBCookieAPI.php',
         'PGMB\\Premium\\Admin\\PremiumAdminPage' => __DIR__ . '/../..' . '/src/Premium/Admin/PremiumAdminPage.php',
         'PGMB\\Premium\\BackgroundProcessing\\ProductPublishProcess' => __DIR__ . '/../..' . '/src/Premium/BackgroundProcessing/ProductPublishProcess.php',
         'PGMB\\Premium\\Components\\MultiAccountBusinessSelector' => __DIR__ . '/../..' . '/src/Premium/Components/MultiAccountBusinessSelector.php',
@@ -183,9 +181,8 @@ class ComposerStaticInitddbfcbda2e45f0aa471eb528c53a2dc5
         'PGMB\\Util\\DateTimeCompat' => __DIR__ . '/../..' . '/src/Util/DateTimeCompat.php',
         'PGMB\\Util\\MbString' => __DIR__ . '/../..' . '/src/Util/MbString.php',
         'PGMB\\Util\\UTF16CodeUnitsUtil' => __DIR__ . '/../..' . '/src/Util/UTF16CodeUnitsUtil.php',
-        'PGMB\\Vendor\\Composer\\Autoload\\ClassLoader' => __DIR__ . '/../..' . '/vendor-prefixed/koen12344/gbp-product-api/vendor/composer/ClassLoader.php',
-        'PGMB\\Vendor\\Composer\\Autoload\\ComposerStaticInit610b119b23fade7039f1b70476c66546' => __DIR__ . '/../..' . '/vendor-prefixed/composer/autoload_static.php',
-        'PGMB\\Vendor\\Composer\\Autoload\\ComposerStaticInita0d97139d2bfa713b961ccf79c359687' => __DIR__ . '/../..' . '/vendor-prefixed/koen12344/gbp-product-api/vendor/composer/autoload_static.php',
+        'PGMB\\Vendor\\Composer\\Autoload\\ClassLoader' => __DIR__ . '/../..' . '/vendor-prefixed/composer/ClassLoader.php',
+        'PGMB\\Vendor\\Composer\\Autoload\\ComposerStaticInitc313457da05cefa2415c8c873ab4062a' => __DIR__ . '/../..' . '/vendor-prefixed/composer/autoload_static.php',
         'PGMB\\Vendor\\Composer\\InstalledVersions' => __DIR__ . '/../..' . '/vendor-prefixed/composer/InstalledVersions.php',
         'PGMB\\Vendor\\Cron\\AbstractField' => __DIR__ . '/../..' . '/vendor-prefixed/dragonmantank/cron-expression/src/Cron/AbstractField.php',
         'PGMB\\Vendor\\Cron\\CronExpression' => __DIR__ . '/../..' . '/vendor-prefixed/dragonmantank/cron-expression/src/Cron/CronExpression.php',
@@ -312,9 +309,9 @@ class ComposerStaticInitddbfcbda2e45f0aa471eb528c53a2dc5
     public static function getInitializer(ClassLoader $loader)
     {
         return \Closure::bind(function () use ($loader) {
-            $loader->prefixLengthsPsr4 = ComposerStaticInitddbfcbda2e45f0aa471eb528c53a2dc5::$prefixLengthsPsr4;
-            $loader->prefixDirsPsr4 = ComposerStaticInitddbfcbda2e45f0aa471eb528c53a2dc5::$prefixDirsPsr4;
-            $loader->classMap = ComposerStaticInitddbfcbda2e45f0aa471eb528c53a2dc5::$classMap;
+            $loader->prefixLengthsPsr4 = ComposerStaticInit68739fab8250e21025dfab6933735892::$prefixLengthsPsr4;
+            $loader->prefixDirsPsr4 = ComposerStaticInit68739fab8250e21025dfab6933735892::$prefixDirsPsr4;
+            $loader->classMap = ComposerStaticInit68739fab8250e21025dfab6933735892::$classMap;
 
         }, null, ClassLoader::class);
     }

@@ -1,8 +1,8 @@
 <?php return array (
   'root' => 
   array (
-    'pretty_version' => '3.5.5',
-    'version' => '3.5.5.0',
+    'pretty_version' => '3.5.7',
+    'version' => '3.5.7.0',
     'type' => 'library',
     'install_path' => __DIR__ . '/../',
     'aliases' => 
@@ -52,14 +52,14 @@
     ),
     'koen12344/gbp-product-api' => 
     array (
-      'pretty_version' => 'v0.0.1',
-      'version' => '0.0.1.0',
+      'pretty_version' => 'v1.0.1',
+      'version' => '1.0.1.0',
       'type' => 'library',
       'install_path' => __DIR__ . '/../koen12344/gbp-product-api',
       'aliases' => 
       array (
       ),
-      'reference' => '20e7e5a7ee40f1bf76244402f329a332309e228d',
+      'reference' => 'f647fd134103b6c79b072dd560acbcbba7e333af',
       'dev_requirement' => false,
     ),
     'mustache/mustache' => 
