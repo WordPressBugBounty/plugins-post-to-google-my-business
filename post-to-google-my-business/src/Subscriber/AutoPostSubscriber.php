@@ -28,6 +28,8 @@ class AutoPostSubscriber extends PostSubmitBoxSubscriber implements EventManager
 
     private $posts_created_in_session = [];
 
+    private $rest_requests = [];
+
     private $rest_enabled = true;
 
     private $internal_enabled = true;
@@ -54,9 +56,11 @@ class AutoPostSubscriber extends PostSubmitBoxSubscriber implements EventManager
 
     public static function get_subscribed_hooks() {
         return [
-            'init'                   => 'init',
-            'save_post'              => ['handle_autopost_on_post_save', 50, 3],
-            'transition_post_status' => ['publish_scheduled_autopost', 10, 3],
+            'init'                          => 'init',
+            'rest_request_before_callbacks' => ['begin_rest_request', 10, 3],
+            'rest_request_after_callbacks'  => ['finish_rest_request', 10, 3],
+            'save_post'                     => ['handle_autopost_on_post_save', 50, 3],
+            'transition_post_status'        => ['publish_scheduled_autopost', 10, 3],
         ];
     }
 
@@ -102,9 +106,76 @@ class AutoPostSubscriber extends PostSubmitBoxSubscriber implements EventManager
         if ( wp_is_post_revision( $post->ID ) || wp_is_post_autosave( $post->ID ) ) {
             return;
         }
+        // The standard controller remains authoritative, even when auto-post is unchecked.
+        $this->record_rest_post( $post->ID, true );
         if ( $this->should_create_autopost( $post->ID ) ) {
             $this->dispatch_autopost( $post );
         }
+    }
+
+    /** Collect saves separately for each callback, including nested REST dispatches. */
+    public function begin_rest_request( $response, $handler, WP_REST_Request $request ) {
+        $this->rest_requests[] = [
+            'request' => $request,
+            'posts'   => [],
+            'editor'  => $this->created_through_block_editor,
+        ];
+        $this->created_through_block_editor = false;
+        return $response;
+    }
+
+    private function record_rest_post( $post_id, $handled = false ) {
+        $index = count( $this->rest_requests ) - 1;
+        if ( $index < 0 ) {
+            return;
+        }
+        $blog_id = get_current_blog_id();
+        $previous = $this->rest_requests[$index]['posts'][$blog_id][$post_id] ?? false;
+        $this->rest_requests[$index]['posts'][$blog_id][$post_id] = $handled || $previous;
+    }
+
+    /** Fallback for endpoints that insert posts without the standard REST controller. */
+    public function finish_rest_request( $response, $handler, WP_REST_Request $request ) {
+        $index = count( $this->rest_requests ) - 1;
+        if ( $index < 0 || $this->rest_requests[$index]['request'] !== $request ) {
+            return $response;
+        }
+        $context = array_pop( $this->rest_requests );
+        $normalized = rest_ensure_response( $response );
+        try {
+            if ( is_wp_error( $normalized ) || $normalized->get_status() < 200 || $normalized->get_status() >= 300 ) {
+                return $response;
+            }
+            // These candidates are REST requests, never internal/editor submissions.
+            $this->created_through_block_editor = false;
+            foreach ( $context['posts'] as $blog_id => $posts ) {
+                $switched = get_current_blog_id() != $blog_id;
+                if ( $switched ) {
+                    switch_to_blog( $blog_id );
+                }
+                try {
+                    foreach ( $posts as $post_id => $handled ) {
+                        if ( $handled ) {
+                            continue;
+                        }
+                        $post = get_post( $post_id );
+                        if ( !$post || !in_array( $post->post_type, $this->enabled_post_types ) ) {
+                            continue;
+                        }
+                        if ( $this->should_create_autopost( $post_id ) ) {
+                            $this->dispatch_autopost( $post );
+                        }
+                    }
+                } finally {
+                    if ( $switched ) {
+                        restore_current_blog();
+                    }
+                }
+            }
+        } finally {
+            $this->created_through_block_editor = $context['editor'];
+        }
+        return $response;
     }
 
     /**
@@ -139,7 +210,11 @@ class AutoPostSubscriber extends PostSubmitBoxSubscriber implements EventManager
         //			'id' => $post_id,
         //			'rest'  => defined('XMLRPC_REQUEST'),
         //		];
-        if ( defined( 'DOING_AUTOSAVE' ) && DOING_AUTOSAVE || !in_array( $post->post_type, $this->enabled_post_types ) || get_transient( $lock_transient_name ) || defined( 'REST_REQUEST' ) && REST_REQUEST || wp_is_post_revision( $post_id ) || wp_is_post_autosave( $post_id ) ) {
+        if ( defined( 'DOING_AUTOSAVE' ) && DOING_AUTOSAVE || !in_array( $post->post_type, $this->enabled_post_types ) || get_transient( $lock_transient_name ) || wp_is_post_revision( $post_id ) || wp_is_post_autosave( $post_id ) ) {
+            return;
+        }
+        if ( defined( 'REST_REQUEST' ) && REST_REQUEST ) {
+            $this->record_rest_post( $post_id );
             return;
         }
         if ( $this->should_create_autopost( $post_id ) ) {
@@ -150,6 +225,9 @@ class AutoPostSubscriber extends PostSubmitBoxSubscriber implements EventManager
 
     public function dispatch_autopost( $post ) {
         $lock_transient_name = "pgmb_auto_post_lock_{$post->ID}";
+        if ( get_transient( $lock_transient_name ) ) {
+            return false;
+        }
         if ( $post->post_status === 'publish' ) {
             set_transient( $lock_transient_name, true, 20 );
             return $this->auto_post_factory->create_autopost( $post->ID );

@@ -7,8 +7,8 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-10-21 23:12-0300\n"
-"PO-Revision-Date: 2026-10-21 23:21-0300\n"
+"POT-Creation-Date: 2026-11-12 21:36-0300\n"
+"PO-Revision-Date: 2026-11-12 21:40-0300\n"
 "Language: pt_BR\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
 "X-Generator: Poedit 3.10\n"
@@ -695,60 +695,70 @@ msgctxt "%s = human-readable time difference"
 msgid "%s ago"
 msgstr "%s atrás"
 
-#: src/FormFieldParser.php:349
+#: src/FormFieldParser.php:350
 msgid "Products are not supported in the free version of the plugin. Please choose a different post type in your template."
 msgstr "Os produtos não são suportados na versão gratuita do plugin. Escolher um tipo de post diferente em seus modelos."
 
-#: src/FormFieldParser.php:439
+#: src/FormFieldParser.php:440
 msgid "Could not detect image. Image is required for products!"
 msgstr "Não foi possível detectar a imagem. É necessário incluir uma imagem dos produtos!"
 
-#: src/FormFieldParser.php:574
+#: src/FormFieldParser.php:575
 msgid "Original image file not found"
 msgstr "Arquivo de imagem original não encontrado"
 
 #. translators: %s is image url
-#: src/FormFieldParser.php:617
-#: src/FormFieldParser.php:786
+#: src/FormFieldParser.php:618
 #, php-format
 msgid "Could not detect post image file size. Make sure the image file/url is accessible remotely. Url: %s"
 msgstr "Não foi possível detectar o tamanho do arquivo de imagem do post. Certifique-se de que o arquivo/URL da imagem esteja acessível remotamente. URL: %s"
 
+#: src/FormFieldParser.php:735
+#, php-format
+msgid "Could not download externally hosted image. Url: %s"
+msgstr "Não foi possível baixar a imagem hospedada externamente. URL: %s"
+
+#. translators: %s is image url
+#: src/FormFieldParser.php:744
+#, php-format
+msgid "Could not detect external image width/height. Make sure the image file/url is accessible remotely. Url: %s"
+msgstr "Não foi possível detectar a largura/altura da imagem externa. Verifique se o arquivo de imagem ou o URL estão acessíveis remotamente. URL: %s"
+
 #. translators: %1$dx%2$dpx is the size of the failed image (width x height), %3$s is image url
-#: src/FormFieldParser.php:797
+#: src/FormFieldParser.php:772
 #, php-format
 msgid "Post image must be at least 250x250px. Selected image is %1$dx%2$dpx. Url: %3$s"
 msgstr "A imagem do post deve ter pelo menos 250x250px. A imagem selecionada tem %1$dx%2$dpx. URL: %3$s"
 
 #. translators: %1$s is formatted image size, %2$s is image URL
-#: src/FormFieldParser.php:802
+#: src/FormFieldParser.php:777
 #, php-format
 msgid "Post image file too small, must be at least 10 KB. Selected image is %1$s. Url: %2$s"
 msgstr "Arquivo da imagem do post muito pequeno, deve ter pelo menos 10 KB. A imagem selecionada tem %1$s. URL: %2$s"
 
 #. translators: %1$s is formatted image size, %2$s is image URL
-#: src/FormFieldParser.php:805
+#: src/FormFieldParser.php:780
 #, php-format
 msgid "Post image file too big, must be 5 MB at most. Selected image is %1$s. Url: %2$s"
 msgstr "Arquivo da imagem do post muito grande, deve ter 5 MB no máximo. A imagem selecionada tem %1$s. URL: %2$s"
 
-#: src/FormFieldParser.php:813
+#: src/FormFieldParser.php:788
 msgid "Tried to convert WebP image but imagecreatefromwebp is not available"
 msgstr "Tentei converter a imagem WebP, mas a imagem criada a partir do WebP não está disponível"
 
-#: src/FormFieldParser.php:842
+#: src/FormFieldParser.php:817
 msgid "Failed to create image from AVIF using imagecreatefromavif"
 msgstr "Falha ao criar imagem em AVIF usando o imagecreatefromavif"
 
-#: src/FormFieldParser.php:866
+#: src/FormFieldParser.php:841
 msgid "Tried to convert AVIF image but neither imagecreatefromavif nor Imagick is available"
 msgstr "Tentativa de converter a imagem AVIF, mas nem o imagecreatefromavif nem o Imagick estão disponíveis"
 
-#: src/FormFieldParser.php:898
+#: src/FormFieldParser.php:873
 msgid "AVIF image conversion failed: "
 msgstr "Falha na conversão da imagem AVIF: "
 
-#: src/FormFieldParser.php:985
+#: src/FormFieldParser.php:960
 msgid "Could not parse post locations"
 msgstr "Não foi possível analisar os locais das publicações"
 
@@ -897,8 +907,8 @@ msgid "Auto-post template successfully updated"
 msgstr "Modelo de publicação automática atualizado com sucesso"
 
 #: src/Metabox/PostCreationMetabox.php:376
-msgid "You do not have permission to edit posts"
-msgstr "Você não tem permissão para editar posts"
+msgid "You do not have permission to edit this post"
+msgstr "Você não tem permissão para editar este post"
 
 #: src/Metabox/PostCreationMetabox.php:394
 msgid "Post could not be loaded"
@@ -1028,32 +1038,6 @@ msgstr "Produtos"
 msgid "Alert"
 msgstr "Alerta"
 
-#: src/Premium/API/GMBCookieAPI.php:135
-#: src/Premium/BackgroundProcessing/ProductPublishProcess.php:88
-msgid "Could not match backend ID to frontend ID. Try updating the cookie settings"
-msgstr "Não foi possível corresponder o ID do painel ao ID da interface. Tente atualizar as configurações de cookies"
-
-#: src/Premium/API/GMBCookieAPI.php:297
-#: vendor-prefixed/koen12344/gbp-product-api/src/API.php:335
-msgid "Could not find account data. Cookie settings may be outdated. Try updating the cookie settings"
-msgstr "Não foi possível encontrar os dados da conta. As configurações de cookies podem estar desatualizadas. Tente atualizar as configurações de cookies"
-
-#. translators: %s represents JSON last error message
-#. translators: %s is error message
-#: src/Premium/API/GMBCookieAPI.php:303
-#: vendor-prefixed/koen12344/gbp-product-api/src/API.php:341
-#, php-format
-msgid "Could not parse account data JSON: %s."
-msgstr "Não foi possível analisar os dados da conta JSON: %s."
-
-#: src/Premium/API/GMBCookieAPI.php:322
-msgid "Could not detect \"at\" code. Cookie settings may be outdated. Try updating the cookie settings"
-msgstr "Não foi possível detectar o código \"at\". As configurações de cookies podem estar desatualizadas. Tente atualizar as configurações de cookies"
-
-#: src/Premium/API/GMBCookieAPI.php:336
-msgid "Could not detect Google account. Double check the cookie values."
-msgstr "Não foi possível detectar a conta do Google. Verifique novamente os valores dos cookies."
-
 #: src/Premium/Admin/PremiumAdminPage.php:37
 msgid "Enable evergreen content"
 msgstr "Ativar conteúdo evergreen"
@@ -1134,6 +1118,10 @@ msgstr "Chave de usuário inválida"
 #: src/Premium/BackgroundProcessing/ProductPublishProcess.php:59
 msgid "No cookies set for product creation"
 msgstr "Nenhum cookie definido para criação de produtos"
+
+#: src/Premium/BackgroundProcessing/ProductPublishProcess.php:88
+msgid "Could not match backend ID to frontend ID. Try updating the cookie settings"
+msgstr "Não foi possível corresponder o ID do painel ao ID da interface. Tente atualizar as configurações de cookies"
 
 #: src/Premium/BackgroundProcessing/ProductPublishProcess.php:168
 msgid "Published"
@@ -1398,23 +1386,23 @@ msgstr "Não"
 msgid "Changed evergreen status of %d items."
 msgstr "Alteração do status evergreen de %d itens."
 
-#: src/Premium/Subscribers/PremiumEvergreenScheduleSubscriber.php:135
+#: src/Premium/Subscribers/PremiumEvergreenScheduleSubscriber.php:159
 msgid "Evergreen content is currently: "
 msgstr "O conteúdo evergreen está atualmente: "
 
-#: src/Premium/Subscribers/PremiumEvergreenScheduleSubscriber.php:138
+#: src/Premium/Subscribers/PremiumEvergreenScheduleSubscriber.php:162
 msgid "disabled."
 msgstr "desativado."
 
-#: src/Premium/Subscribers/PremiumEvergreenScheduleSubscriber.php:144
+#: src/Premium/Subscribers/PremiumEvergreenScheduleSubscriber.php:168
 msgid "halted. Error: Could not find the scheduled event."
 msgstr "interrompido. Erro: Não foi possível encontrar o evento agendado."
 
-#: src/Premium/Subscribers/PremiumEvergreenScheduleSubscriber.php:150
+#: src/Premium/Subscribers/PremiumEvergreenScheduleSubscriber.php:174
 msgid "enabled."
 msgstr "ativado."
 
-#: src/Premium/Subscribers/PremiumEvergreenScheduleSubscriber.php:151
+#: src/Premium/Subscribers/PremiumEvergreenScheduleSubscriber.php:175
 msgid " Next item will be published at: "
 msgstr " O próximo item será publicado em: "
 
@@ -2572,30 +2560,46 @@ msgstr "A cada minuto"
 msgid "Every %d Minutes"
 msgstr "A cada %d minutos"
 
-#: vendor-prefixed/koen12344/gbp-product-api/src/API.php:349
+#: vendor-prefixed/koen12344/gbp-product-api/src/API.php:355
+msgid "Could not find account data. Cookie settings may be outdated. Try updating the cookie settings"
+msgstr "Não foi possível encontrar os dados da conta. As configurações de cookies podem estar desatualizadas. Tente atualizar as configurações de cookies"
+
+#. translators: %s is error message
+#: vendor-prefixed/koen12344/gbp-product-api/src/API.php:361
+#, php-format
+msgid "Could not parse account data JSON: %s."
+msgstr "Não foi possível analisar os dados da conta JSON: %s."
+
+#: vendor-prefixed/koen12344/gbp-product-api/src/API.php:369
 msgid "Missing one of the account data fields"
 msgstr "Um dos campos de dados da conta está ausente"
 
-#: vendor-prefixed/koen12344/gbp-product-api/src/API.php:493
+#: vendor-prefixed/koen12344/gbp-product-api/src/API.php:513
 msgid "The cookies have expired, please update the cookie settings (did you forget to close the incognito window?)"
 msgstr "Os cookies expiraram. Atualize as configurações de cookies (você esqueceu de fechar a janela de navegação anônima?)."
 
-#: vendor-prefixed/koen12344/gbp-product-api/src/API.php:495
+#: vendor-prefixed/koen12344/gbp-product-api/src/API.php:515
 msgid "Sending too many requests to GBP"
 msgstr "Muitas solicitações enviadas ao GBP"
 
-#: vendor-prefixed/koen12344/gbp-product-api/src/API.php:497
+#: vendor-prefixed/koen12344/gbp-product-api/src/API.php:517
 msgid "Can not publish to locations that are connected to Merchant Center"
 msgstr "Não é possível publicar em locais conectados ao Merchant Center"
 
-#: vendor-prefixed/koen12344/gbp-product-api/src/API.php:499
+#: vendor-prefixed/koen12344/gbp-product-api/src/API.php:519
 msgid "Tried to perform an action on an item that no longer exists on GBP"
 msgstr "Não foi possível realizar uma ação em um item que não existe mais no GBP"
 
-#: vendor-prefixed/koen12344/gbp-product-api/src/API.php:616
-#: vendor-prefixed/koen12344/gbp-product-api/src/API.php:693
+#: vendor-prefixed/koen12344/gbp-product-api/src/API.php:636
+#: vendor-prefixed/koen12344/gbp-product-api/src/API.php:713
 msgid "Did not receive image URL"
 msgstr "Não foi recebido o URL da imagem"
+
+#~ msgid "Could not detect \"at\" code. Cookie settings may be outdated. Try updating the cookie settings"
+#~ msgstr "Não foi possível detectar o código \"at\". As configurações de cookies podem estar desatualizadas. Tente atualizar as configurações de cookies"
+
+#~ msgid "Could not detect Google account. Double check the cookie values."
+#~ msgstr "Não foi possível detectar a conta do Google. Verifique novamente os valores dos cookies."
 
 #~ msgid "Image is required for Product"
 #~ msgstr "A imagem é obrigatória para Produto"

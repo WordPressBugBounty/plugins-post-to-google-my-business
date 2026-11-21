@@ -4,7 +4,7 @@
 
 namespace Composer\Autoload;
 
-class ComposerStaticInit68739fab8250e21025dfab6933735892
+class ComposerStaticInit3183c2bfe5d79df2166786ab0ae6886a
 {
     public static $prefixLengthsPsr4 = array (
         'P' => 
@@ -21,7 +21,7 @@ class ComposerStaticInit68739fab8250e21025dfab6933735892
     );
 
     public static $classMap = array (
-        'ComposerAutoloaderInitc313457da05cefa2415c8c873ab4062a' => __DIR__ . '/../..' . '/vendor-prefixed/composer/autoload_real.php',
+        'ComposerAutoloaderInitf5cdb402f46a0f492181ea184bb2cd6b' => __DIR__ . '/../..' . '/vendor-prefixed/composer/autoload_real.php',
         'Composer\\InstalledVersions' => __DIR__ . '/..' . '/composer/InstalledVersions.php',
         'PGMB\\API\\APIInterface' => __DIR__ . '/../..' . '/src/API/APIInterface.php',
         'PGMB\\API\\CachedGoogleMyBusiness' => __DIR__ . '/../..' . '/src/API/CachedGoogleMyBusiness.php',
@@ -182,7 +182,7 @@ class ComposerStaticInit68739fab8250e21025dfab6933735892
         'PGMB\\Util\\MbString' => __DIR__ . '/../..' . '/src/Util/MbString.php',
         'PGMB\\Util\\UTF16CodeUnitsUtil' => __DIR__ . '/../..' . '/src/Util/UTF16CodeUnitsUtil.php',
         'PGMB\\Vendor\\Composer\\Autoload\\ClassLoader' => __DIR__ . '/../..' . '/vendor-prefixed/composer/ClassLoader.php',
-        'PGMB\\Vendor\\Composer\\Autoload\\ComposerStaticInitc313457da05cefa2415c8c873ab4062a' => __DIR__ . '/../..' . '/vendor-prefixed/composer/autoload_static.php',
+        'PGMB\\Vendor\\Composer\\Autoload\\ComposerStaticInitf5cdb402f46a0f492181ea184bb2cd6b' => __DIR__ . '/../..' . '/vendor-prefixed/composer/autoload_static.php',
         'PGMB\\Vendor\\Composer\\InstalledVersions' => __DIR__ . '/../..' . '/vendor-prefixed/composer/InstalledVersions.php',
         'PGMB\\Vendor\\Cron\\AbstractField' => __DIR__ . '/../..' . '/vendor-prefixed/dragonmantank/cron-expression/src/Cron/AbstractField.php',
         'PGMB\\Vendor\\Cron\\CronExpression' => __DIR__ . '/../..' . '/vendor-prefixed/dragonmantank/cron-expression/src/Cron/CronExpression.php',
@@ -309,9 +309,9 @@ class ComposerStaticInit68739fab8250e21025dfab6933735892
     public static function getInitializer(ClassLoader $loader)
     {
         return \Closure::bind(function () use ($loader) {
-            $loader->prefixLengthsPsr4 = ComposerStaticInit68739fab8250e21025dfab6933735892::$prefixLengthsPsr4;
-            $loader->prefixDirsPsr4 = ComposerStaticInit68739fab8250e21025dfab6933735892::$prefixDirsPsr4;
-            $loader->classMap = ComposerStaticInit68739fab8250e21025dfab6933735892::$classMap;
+            $loader->prefixLengthsPsr4 = ComposerStaticInit3183c2bfe5d79df2166786ab0ae6886a::$prefixLengthsPsr4;
+            $loader->prefixDirsPsr4 = ComposerStaticInit3183c2bfe5d79df2166786ab0ae6886a::$prefixDirsPsr4;
+            $loader->classMap = ComposerStaticInit3183c2bfe5d79df2166786ab0ae6886a::$classMap;
 
         }, null, ClassLoader::class);
     }

@@ -4,7 +4,7 @@ Donate link: https://digitaldistortion.dev/?utm_source=repository&utm_medium=lin
 Tags: google my business, google business profile, gmb, local seo, google places
 Requires at least: 4.9.0
 Tested up to: 7.1
-Stable tag: 3.5.7
+Stable tag: 3.5.8
 Requires PHP: 7.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -115,9 +115,12 @@ with image accessibility. To further debug the issue, you can use a service like
 
 == Changelog ==
 
+= 3.5.8 =
+* Improved: handling of REST posts created through custom endpoints
+
 = 3.5.7 =
 * Security: Improved permission checks when deleting GBP posts (Thanks kta1kri for reporting)
-* Security: Improved validation and handling of external image URLs in post previews
+* Security: Improved validation and handling of external image URLs in post previews (Thanks buiih for reporting)
 
 = 3.5.6 =
 
