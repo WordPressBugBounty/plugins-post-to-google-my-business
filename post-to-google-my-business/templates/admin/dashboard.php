@@ -1,4 +1,8 @@
-<?php use PGMB\Admin\DashboardPage;
+<?php
+
+if ( ! defined( 'ABSPATH' ) ) exit;
+
+use PGMB\Admin\DashboardPage;
 
 if( $this instanceof \PGMB\Admin\DashboardPage) : ?>
 
@@ -12,7 +16,7 @@ if( $this instanceof \PGMB\Admin\DashboardPage) : ?>
                         <span>
                             <?php
                                 /* translators: %s is the amount of notifications in a styled html component */
-                                echo sprintf(esc_html__("Notifications (%s)", "post-to-google-my-business"), '<span class="mbp-notification-count">'.$this->notification_manager->notification_count('dashboard-notifications').'</span>');
+                                echo sprintf(esc_html__("Notifications (%s)", "post-to-google-my-business"), '<span class="mbp-notification-count">'.(int)$this->notification_manager->notification_count('dashboard-notifications').'</span>'); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped translation with local span markup and integer notification count.
                             ?>
                         </span>
                     </h2>
@@ -30,7 +34,7 @@ if( $this instanceof \PGMB\Admin\DashboardPage) : ?>
                     <span>
                         <?php
                             /* translators: %s is the amount of new features (count) in a styled html component */
-                            echo sprintf(esc_html__("New features (%s)", "post-to-google-my-business"), '<span class="mbp-notification-count">'.$this->notification_manager->notification_count('feature-notifications').'</span>');
+                            echo sprintf(esc_html__("New features (%s)", "post-to-google-my-business"), '<span class="mbp-notification-count">'.(int)$this->notification_manager->notification_count('feature-notifications').'</span>'); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped translation with local span markup and integer notification count.
                         ?>
                     </span>
                 </h2>

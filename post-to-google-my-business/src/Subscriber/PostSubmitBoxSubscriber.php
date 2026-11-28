@@ -29,6 +29,7 @@ class PostSubmitBoxSubscriber implements SubscriberInterface {
      * @return bool Post was created through classic editor
      */
     public function is_wp_post_submission() {
+        // phpcs:ignore WordPress.Security.NonceVerification.Missing -- nonce checking not relevant here
         if ( isset( $_POST['mbp_wp_post'] ) ) {
             return true;
         }
@@ -98,7 +99,7 @@ class PostSubmitBoxSubscriber implements SubscriberInterface {
         checked( $this->get_autopost_checkbox_checked() );
         ?>/>
 				<?php 
-        _e( 'Auto-post to GMB on Publish/Update', 'post-to-google-my-business' );
+        esc_html_e( 'Auto-post to GMB on Publish/Update', 'post-to-google-my-business' );
         ?>
 			</label>
 		</div>

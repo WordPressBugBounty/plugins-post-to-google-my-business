@@ -171,9 +171,11 @@ class SubPostListTable extends PrefixedListTable {
             ->find_by_parent($this->parent_id)
             ->limit($per_page)
             ->offset((($current_page-1)*$per_page));
-
+        // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Nonce verification is done in the calling function
         if(isset($_REQUEST['orderby'])){
-	        switch($_REQUEST['orderby']){
+            // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Nonce verification is done in the calling function
+            $orderby = sanitize_key(wp_unslash($_REQUEST['orderby']));
+	        switch($orderby){
 		        case 'pgmb_publish_date':
 			        $posts->order_by_publish_date();
 			        break;
@@ -181,8 +183,8 @@ class SubPostListTable extends PrefixedListTable {
 			        $posts->order_by_creation_date();
 	        }
         }
-
-        if(isset($_REQUEST['order']) && $_REQUEST['order'] === 'asc'){
+        // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Nonce verification is done in the calling function
+        if(isset($_REQUEST['order']) && sanitize_key(wp_unslash($_REQUEST['order'])) === 'asc'){
             $posts->asc();
         }else{
             $posts->desc();
@@ -202,8 +204,10 @@ class SubPostListTable extends PrefixedListTable {
 				'total_items'	=> $total_items,
 				'per_page'	    => $per_page,
 				'total_pages'	=> ceil( $total_items / $per_page ),
-				'orderby'	    => ! empty( $_REQUEST['orderby'] ) && '' != $_REQUEST['orderby'] ? $_REQUEST['orderby'] : 'pgmb_date_created',
-				'order'		    => ! empty( $_REQUEST['order'] ) && '' != $_REQUEST['order'] ? $_REQUEST['order'] : 'desc'
+                // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Nonce verification is done in the calling function
+				'orderby'	    => ! empty( $_REQUEST['orderby'] ) && '' != $_REQUEST['orderby'] ? sanitize_key(wp_unslash($_REQUEST['orderby'])) : 'pgmb_date_created',
+                // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Nonce verification is done in the calling function
+				'order'		    => ! empty( $_REQUEST['order'] ) && '' != $_REQUEST['order'] ? sanitize_key(wp_unslash($_REQUEST['order'])) : 'desc'
 			)
 		);
 	}
@@ -211,7 +215,7 @@ class SubPostListTable extends PrefixedListTable {
 
 	public function single_row( $item ) {
         $is_processing = (bool)$item->get_queued_items();
-		echo '<tr data-is_processing="'.$is_processing.'" data-postid="'.$item->get_id().'"  class="mbp-post'.($item->has_error() ? ' mbp-has-error' : '').'">'; //'.($has_error ? ' mbp-has-error' : '').'
+		echo '<tr data-is_processing="'.esc_attr($is_processing).'" data-postid="'.esc_attr($item->get_id()).'"  class="mbp-post'.($item->has_error() ? ' mbp-has-error' : '').'">'; //'.($has_error ? ' mbp-has-error' : '').'
 		$this->single_row_columns( $item );
 		echo '</tr>';
 	}
@@ -312,7 +316,7 @@ class SubPostListTable extends PrefixedListTable {
 
 		$this->screen->render_screen_reader_content( 'heading_list' );
 		?>
-		<table class="wp-list-table mbp-existing-posts <?php echo implode( ' ', $this->get_table_classes() ); ?>">
+		<table class="wp-list-table mbp-existing-posts <?php echo esc_attr(implode( ' ', $this->get_table_classes() )); ?>">
 			<thead>
 			<tr>
 				<?php $this->print_column_headers(); ?>
@@ -322,7 +326,7 @@ class SubPostListTable extends PrefixedListTable {
 			<tbody id="pgmb-subpost-list"
 				<?php
 				if ( $singular ) {
-					echo " data-wp-lists='list:$singular'";
+					echo " data-wp-lists='" . esc_attr("list:$singular") . "'";
 				}
 				?>
 			>

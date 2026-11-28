@@ -160,9 +160,9 @@ class PostCreationMetabox implements JSMetaboxInterface, AjaxCallbackInterface {
             require_once $this->plugin_path . 'templates/metabox.php';
         } else {
             echo sprintf( '<a href="%s">', esc_url( admin_url( 'admin.php?page=pgmb_settings#mbp_google_settings' ) ) );
-            _e( 'Please configure Post to Google My Business first', 'post-to-google-my-business' );
+            esc_html_e( 'Please configure Post to Google My Business first', 'post-to-google-my-business' );
             echo '</a> ';
-            _e( '(Connect, pick a default location and Save Changes)', 'post-to-google-my-business' );
+            esc_html_e( '(Connect, pick a default location and Save Changes)', 'post-to-google-my-business' );
         }
     }
 
@@ -246,17 +246,59 @@ class PostCreationMetabox implements JSMetaboxInterface, AjaxCallbackInterface {
      */
     public function ajax_create_post() {
         check_ajax_referer( 'mbp_post_nonce', 'mbp_post_nonce' );
+        if ( !isset( $_POST['mbp_post_id'] ) ) {
+            wp_send_json_error( array(
+                'error' => __( 'Invalid parent post ID', 'post-to-google-my-business' ),
+            ) );
+        }
         $parent_post_id = intval( $_POST['mbp_post_id'] );
-        if ( !current_user_can( 'publish_posts', $parent_post_id ) ) {
+        if ( !current_user_can( 'publish_posts' ) ) {
             wp_send_json_error( array(
                 'error' => __( 'You do not have permission to publish posts', 'post-to-google-my-business' ),
             ) );
         }
+        if ( !current_user_can( 'edit_post', $parent_post_id ) ) {
+            wp_send_json_error( array(
+                'error' => __( 'You do not have editing permission for the parent post', 'post-to-google-my-business' ),
+            ) );
+        }
         $editing = $child_post_id = ( isset( $_POST['mbp_editing'] ) && is_numeric( $_POST['mbp_editing'] ) ? intval( $_POST['mbp_editing'] ) : false );
-        $draft = isset( $_POST['mbp_draft'] ) && json_decode( $_POST['mbp_draft'] );
-        $data_mode = sanitize_text_field( $_POST['mbp_data_mode'] );
+        if ( $child_post_id ) {
+            if ( !current_user_can( 'edit_post', $child_post_id ) ) {
+                wp_send_json_error( array(
+                    'error' => __( 'You do not have editing permission for the Google post', 'post-to-google-my-business' ),
+                ) );
+            }
+            if ( !get_post( $child_post_id ) ) {
+                wp_send_json_error( array(
+                    'error' => __( 'The Google post you\'re trying to edit does not exist', 'post-to-google-my-business' ),
+                ) );
+            }
+            if ( get_post_type( $child_post_id ) !== SubPost::POST_TYPE ) {
+                wp_send_json_error( array(
+                    'error' => __( 'The post being edited is not a Google post', 'post-to-google-my-business' ),
+                ) );
+            }
+            if ( wp_get_post_parent_id( $child_post_id ) !== $parent_post_id ) {
+                wp_send_json_error( array(
+                    'error' => __( 'This Google post belongs to a different parent', 'post-to-google-my-business' ),
+                ) );
+            }
+        }
+        $draft = isset( $_POST['mbp_draft'] ) && rest_sanitize_boolean( wp_unslash( $_POST['mbp_draft'] ) );
+        if ( !isset( $_POST['mbp_data_mode'] ) ) {
+            wp_send_json_error( array(
+                'error' => __( 'Invalid data mode', 'post-to-google-my-business' ),
+            ) );
+        }
+        $data_mode = sanitize_key( wp_unslash( $_POST['mbp_data_mode'] ) );
         //$form_fields = $this->sanitize_form_fields($_POST['mbp_form_fields'], ['mbp_post_text']);
-        parse_str( $_POST['mbp_serialized_fieldset'], $parsed_fieldset );
+        if ( !isset( $_POST['mbp_serialized_fieldset'] ) ) {
+            wp_send_json_error( array(
+                'error' => __( 'Did not receive serialized fieldset', 'post-to-google-my-business' ),
+            ) );
+        }
+        parse_str( wp_unslash( $_POST['mbp_serialized_fieldset'] ), $parsed_fieldset );
         //$form_fields = $this->sanitize_form_fields($parsed_fieldset['mbp_form_fields'], ['mbp_post_text'], ['mbp_selected_location', 'mbp_button_url', 'mbp_offer_redeemlink', 'mbp_post_attachment']);
         $form_fields = $this->form_field_parser->sanitize_from_form( $parsed_fieldset['mbp_form_fields'] )->get_form_fields();
         $json_args = [];
@@ -273,6 +315,9 @@ class PostCreationMetabox implements JSMetaboxInterface, AjaxCallbackInterface {
                 try {
                     $this->validate_form_fields( $parent_post_id, $form_fields );
                     $child_post_id = wp_insert_post( $subpost->get_post_data(), true );
+                    if ( is_wp_error( $child_post_id ) ) {
+                        throw new Exception($child_post_id->get_error_message());
+                    }
                 } catch ( \Throwable $e ) {
                     /* translators: %s represents error message */
                     wp_send_json_error( array(
@@ -303,6 +348,11 @@ class PostCreationMetabox implements JSMetaboxInterface, AjaxCallbackInterface {
 
     public function ajax_load_post() {
         check_ajax_referer( 'mbp_post_nonce', 'mbp_post_nonce' );
+        if ( !isset( $_POST['mbp_post_id'] ) || !is_numeric( $_POST['mbp_post_id'] ) ) {
+            wp_send_json( array(
+                'error' => __( 'Invalid post ID', 'post-to-google-my-business' ),
+            ) );
+        }
         $post_id = (int) $_POST['mbp_post_id'];
         if ( !current_user_can( 'edit_post', $post_id ) ) {
             wp_send_json( array(
@@ -329,6 +379,11 @@ class PostCreationMetabox implements JSMetaboxInterface, AjaxCallbackInterface {
 
     public function ajax_delete_post() {
         check_ajax_referer( 'mbp_post_nonce', 'mbp_post_nonce' );
+        if ( !isset( $_POST['mbp_post_id'] ) || !is_numeric( $_POST['mbp_post_id'] ) ) {
+            wp_send_json( array(
+                'error' => __( 'Invalid post ID', 'post-to-google-my-business' ),
+            ) );
+        }
         $post_id = (int) $_POST['mbp_post_id'];
         if ( !current_user_can( 'delete_post', $post_id ) ) {
             wp_send_json( array(
@@ -347,6 +402,16 @@ class PostCreationMetabox implements JSMetaboxInterface, AjaxCallbackInterface {
             ] );
         }
         $post_id = intval( $_POST['mbp_post_id'] );
+        if ( !current_user_can( 'edit_post', $post_id ) ) {
+            wp_send_json_error( [
+                'error' => __( 'You do not have access to the parent post', 'post-to-google-my-business' ),
+            ] );
+        }
+        if ( !get_post( $post_id ) ) {
+            wp_send_json_error( [
+                'error' => __( 'The parent post does not exist', 'post-to-google-my-business' ),
+            ] );
+        }
         if ( $fields = get_post_meta( $post_id, '_mbp_autopost_template', true ) ) {
             wp_send_json_success( [
                 'fields' => $fields,

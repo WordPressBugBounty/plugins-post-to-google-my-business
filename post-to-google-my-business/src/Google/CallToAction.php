@@ -26,6 +26,7 @@ class CallToAction extends AbstractGoogleJsonObject {
 
 	public function setActionType($actionType){
 		if(!in_array($actionType, $this->actionTypes)){
+			// phpcs:ignore WordPress.Security.EscapeOutput.ExceptionNotEscaped -- Exception data is escaped at HTML display boundaries; JSON and logs require plain text.
 			throw new InvalidArgumentException(__('Invalid call to action', 'post-to-google-my-business'));
 		}
 		$this->jsonOutput['actionType'] = $actionType;
@@ -38,12 +39,14 @@ class CallToAction extends AbstractGoogleJsonObject {
 		} //CALL action doesnt use URL
 
 		if(esc_url_raw($url) !== $url){
+			// phpcs:ignore WordPress.Security.EscapeOutput.ExceptionNotEscaped -- Exception data is escaped at HTML display boundaries; JSON and logs require plain text.
 			throw new InvalidArgumentException(__('Invalid URL supplied for call to action', 'post-to-google-my-business'));
 		}
 
-		$parts = parse_url($url);
+		$parts = wp_parse_url($url);
 		$is_ip = (bool)ip2long($parts['host']);
 		if($is_ip){
+			// phpcs:ignore WordPress.Security.EscapeOutput.ExceptionNotEscaped -- Exception data is escaped at HTML display boundaries; JSON and logs require plain text.
 			throw new InvalidArgumentException(__('IPs are not allowed for call-to-action URLs', 'post-to-google-my-business'));
 		}
 

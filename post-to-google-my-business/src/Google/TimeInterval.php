@@ -44,6 +44,7 @@ class TimeInterval extends AbstractGoogleJsonObject {
 		$start = strtotime($this->startDate . " " . $this->startTime);
 		$end = strtotime($this->endDate . " " .$this->endTime);
 		if($end <= $start){
+			// phpcs:ignore WordPress.Security.EscapeOutput.ExceptionNotEscaped -- Exception data is escaped at HTML display boundaries; JSON and logs require plain text.
 			throw new InvalidArgumentException(__("End date is before start date", 'post-to-google-my-business'));
 		}
 	}

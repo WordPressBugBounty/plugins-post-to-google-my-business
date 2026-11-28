@@ -33,9 +33,13 @@ let AjaxListTable = function(container, nonce, ajax_prefix){
                 ajax_list_table_nonce: nonce.val(),
                 parent_id: parent_id,
                 action: ajax_prefix + '_list_display'
-            },
-            success: function (response) {
-                $(container).html(response.display);
+            }
+        }).done(function (response) {
+                if (response.success === false) {
+                    $(container).text(response.data);
+                    return;
+                }
+                $(container).html(response.data.display);
 
                 $('.button.action', container).on('click', function(e){
                     e.preventDefault();
@@ -49,6 +53,10 @@ let AjaxListTable = function(container, nonce, ajax_prefix){
 
                 instance.init();
             }
+        ).fail(function(xhr){
+            const response = xhr.responseJSON;
+            const message = response && response.data && response.data;
+            $(container).text(message || 'Could not load Google posts.');
         });
 
     };
@@ -122,7 +130,6 @@ let AjaxListTable = function(container, nonce, ajax_prefix){
 
 
         statustimer = window.setInterval(function () {
-            console.log(post_ids);
            $.ajax({
 
                url: ajaxurl,
@@ -130,9 +137,14 @@ let AjaxListTable = function(container, nonce, ajax_prefix){
                data: {
                    ajax_list_table_nonce: nonce.val(),
                    action: ajax_prefix + '_sync_status',
+                   parent_id: parent_id,
                    post_ids: post_ids,
-               },
-               success: function (response) {
+               }
+           }).done(function (response) {
+                   if (response.success === false) {
+                       $(container).text(response.data);
+                       return;
+                   }
                    $.each(response.data, function (postId, remainingItems){
                        let parentElement = $(`[data-postid='${postId}']`, container);
                        let spanElement = parentElement.find('td .pgmb-items-processing');
@@ -151,7 +163,12 @@ let AjaxListTable = function(container, nonce, ajax_prefix){
                        }
                    })
                }
-           });
+           ).fail(function(xhr){
+               const response = xhr.responseJSON;
+               const message = response && response.data && response.data;
+               $(container).text(message || 'Failed to update statuses');
+               }
+           );
         }, 5000);
     }
 
@@ -166,6 +183,7 @@ let AjaxListTable = function(container, nonce, ajax_prefix){
         $.ajax({
 
             url: ajaxurl,
+            dataType: 'json',
             data: $.extend(
                 {
                     ajax_list_table_nonce: nonce.val(),
@@ -173,10 +191,14 @@ let AjaxListTable = function(container, nonce, ajax_prefix){
                     action: ajax_prefix + '_list_update',
                 },
                 data
-            ),
-            success: function (response) {
+            )
+        }).done(function (response) {
+            if (response.success === false) {
+                $(container).text(response.data);
+                return;
+            }
 
-                var response = $.parseJSON(response);
+                // var response = $.parseJSON(response);
 
                 if (response.rows.length)
                     $('tbody', container).html(response.rows);
@@ -188,7 +210,11 @@ let AjaxListTable = function(container, nonce, ajax_prefix){
                     $('.tablenav.top .tablenav-pages', container).html($(response.pagination.top).html());
 
                 instance.init();
-            }
+
+        }).fail(function(xhr){
+            const response = xhr.responseJSON;
+            const message = response && response.data && response.data;
+            $(container).text(message || 'Updating table failed');
         });
     };
 
@@ -214,15 +240,22 @@ let AjaxListTable = function(container, nonce, ajax_prefix){
                 action: ajax_prefix + '_bulk_action',
                 bulk_action: bulk_action,
                 post_ids: post_ids
-            },
-            success: function (response) {
+            }
+        }).done(function (response) {
+            if (response.success === false) {
+                $(container).text(response.data);
+                return;
+            }
                 if(bulk_action === "refresh_status"){
                     $(container).html(__('Refreshing post statuses...', 'post-to-google-my-business') + '<span class="spinner is-active"></span>');
                     instance.poll_status();
                 }else{
                     instance.display();
                 }
-            }
+        }).fail(function(xhr){
+            const response = xhr.responseJSON;
+            const message = response && response.data && response.data;
+            $(container).text(message || 'Bulk action failed');
         });
 
     };

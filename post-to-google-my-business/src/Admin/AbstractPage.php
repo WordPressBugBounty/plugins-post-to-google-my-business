@@ -31,7 +31,7 @@ abstract class AbstractPage {
 
 	public function render_page(){
 		if(!current_user_can($this->get_capability())){
-			wp_die(__('You do not have sufficient permissions to access this page.', 'post-to-google-my-business'));
+			wp_die(esc_html__('You do not have sufficient permissions to access this page.', 'post-to-google-my-business'));
 		}
 		$this->render_content();
 	}

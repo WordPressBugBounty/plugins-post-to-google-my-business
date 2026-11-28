@@ -9,7 +9,7 @@ use WP_Site;
 class Plugin {
     const DOMAIN = 'post-to-google-my-business';
 
-    const VERSION = '3.5.8';
+    const VERSION = '3.6.0';
 
     const REST_NAMESPACE = 'pgmb/v1';
 
@@ -127,8 +127,10 @@ class Plugin {
         }
         $groups_table = $wpdb->prefix . 'pgmb_group_cache';
         $locations_table = $wpdb->prefix . 'pgmb_location_cache';
-        $wpdb->query( "DROP TABLE IF EXISTS {$locations_table};" );
-        $wpdb->query( "DROP TABLE IF EXISTS {$groups_table};" );
+        // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- Can't use %i because of <6.2 support
+        $wpdb->query( "DROP TABLE IF EXISTS {$locations_table}" );
+        // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- Can't use %i because of <6.2 support
+        $wpdb->query( "DROP TABLE IF EXISTS {$groups_table}" );
         if ( in_array( 'delete_settings', $settings['uninstall_cleanup'] ) ) {
             global $wpdb;
             $wpdb->query( "DELETE FROM {$wpdb->options} WHERE option_name LIKE 'mbp_%' OR option_name LIKE 'pgmb_%'" );

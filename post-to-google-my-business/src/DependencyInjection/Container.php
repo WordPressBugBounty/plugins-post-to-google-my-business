@@ -81,6 +81,7 @@ class Container implements \ArrayAccess {
 	#[\ReturnTypeWillChange]
 	public function offsetGet( $offset ) {
 		if(!array_key_exists($offset, $this->values)){
+			// phpcs:ignore WordPress.Security.EscapeOutput.ExceptionNotEscaped -- Exception data is escaped at HTML display boundaries; JSON and logs require plain text.
 			throw new \InvalidArgumentException(sprintf('Container doens\'t have a value stored for the "%s" key.', $offset));
 		}elseif(!$this->is_locked()){
 			$this->lock();

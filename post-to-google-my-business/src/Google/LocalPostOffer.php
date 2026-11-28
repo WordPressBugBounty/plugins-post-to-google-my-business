@@ -18,6 +18,7 @@ class LocalPostOffer extends AbstractGoogleJsonObject {
 
 	public function setRedeemOnlineUrl($redeemOnlineUrl){
 		if($redeemOnlineUrl && esc_url_raw($redeemOnlineUrl) !== $redeemOnlineUrl){
+			// phpcs:ignore WordPress.Security.EscapeOutput.ExceptionNotEscaped -- Exception data is escaped at HTML display boundaries; JSON and logs require plain text.
 			throw new InvalidArgumentException(__('Offer redeem online URL is invalid', 'post-to-google-my-business'));
 		}
 		$this->jsonOutput['redeemOnlineUrl'] = $redeemOnlineUrl;

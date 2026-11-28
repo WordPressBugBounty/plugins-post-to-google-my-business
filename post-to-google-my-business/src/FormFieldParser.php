@@ -203,7 +203,10 @@ class FormFieldParser {
         $topicType = $this->form_fields['mbp_topic_type'];
         //Throw an error when the PRODUCT type is chosen
         if ( $topicType == 'PRODUCT' ) {
-            throw new InvalidArgumentException(__( 'Products are not supported in the free version of the plugin. Please choose a different post type in your template.', 'post-to-google-my-business' ));
+            throw new InvalidArgumentException(
+                // phpcs:ignore WordPress.Security.EscapeOutput.ExceptionNotEscaped -- Exception data is escaped at HTML display boundaries; JSON and logs require plain text.
+                __( 'Products are not supported in the free version of the plugin. Please choose a different post type in your template.', 'post-to-google-my-business' )
+            );
         }
         $localPost = new LocalPost($location->get_languageCode(), $summary, $topicType);
         //Set alert type
@@ -309,7 +312,7 @@ class FormFieldParser {
 
     public function ensure_absolute_url( $url ) {
         if ( $this->is_url_relative( $url ) ) {
-            $parsed_home_url = parse_url( home_url() );
+            $parsed_home_url = wp_parse_url( home_url() );
             $url = $parsed_home_url['scheme'] . '://' . $parsed_home_url['host'] . $url;
         }
         return $url;
@@ -344,6 +347,7 @@ class FormFieldParser {
         }
         $path = wp_get_original_image_path( $image_id );
         if ( !$path || !file_exists( $path ) ) {
+            // phpcs:ignore WordPress.Security.EscapeOutput.ExceptionNotEscaped -- Exception data is escaped at HTML display boundaries; JSON and logs require plain text.
             throw new Exception(__( 'Original image file not found', 'post-to-google-my-business' ));
         }
         wp_generate_attachment_metadata( $image_id, $path );
@@ -392,6 +396,7 @@ class FormFieldParser {
         if ( !$image_file_size ) {
             /* translators: %s is image url */
             throw new InvalidArgumentException(sprintf( __( 'Could not detect post image file size. Make sure the image file/url is accessible remotely. Url: %s', 'post-to-google-my-business' ), esc_url( $url ) ));
+            // phpcs:ignore WordPress.Security.EscapeOutput.ExceptionNotEscaped -- Exception data is escaped at HTML display boundaries; JSON and logs require plain text.
         }
         $this->validate_image_props(
             $url,
@@ -506,7 +511,9 @@ class FormFieldParser {
             'limit_response_size' => 5 * MB_IN_BYTES + 1,
         ] );
         if ( is_wp_error( $response ) || wp_remote_retrieve_response_code( $response ) !== 200 ) {
+            /* translators: %s is the image URL */
             throw new InvalidArgumentException(sprintf( __( 'Could not download externally hosted image. Url: %s', 'post-to-google-my-business' ), esc_url( $url ) ));
+            // phpcs:ignore WordPress.Security.EscapeOutput.ExceptionNotEscaped -- Exception data is escaped at HTML display boundaries; JSON and logs require plain text.
         }
         $body = wp_remote_retrieve_body( $response );
         $image_file_size = strlen( $body );
@@ -514,6 +521,7 @@ class FormFieldParser {
         if ( $dimensions === false ) {
             /* translators: %s is image url */
             throw new InvalidArgumentException(sprintf( __( 'Could not detect external image width/height. Make sure the image file/url is accessible remotely. Url: %s', 'post-to-google-my-business' ), esc_url( $url ) ));
+            // phpcs:ignore WordPress.Security.EscapeOutput.ExceptionNotEscaped -- Exception data is escaped at HTML display boundaries; JSON and logs require plain text.
         }
         list( $width, $height ) = $dimensions;
         return [$width, $height, $image_file_size];
@@ -549,20 +557,24 @@ class FormFieldParser {
                 $height,
                 esc_url( $url )
             ));
+            // phpcs:ignore WordPress.Security.EscapeOutput.ExceptionNotEscaped -- Exception data is escaped at HTML display boundaries; JSON and logs require plain text.
         }
         if ( $image_file_size < 10 * KB_IN_BYTES ) {
             /* translators: %1$s is formatted image size, %2$s is image URL */
             throw new InvalidArgumentException(sprintf( __( 'Post image file too small, must be at least 10 KB. Selected image is %1$s. Url: %2$s', 'post-to-google-my-business' ), size_format( $image_file_size ), esc_url( $url ) ));
+            // phpcs:ignore WordPress.Security.EscapeOutput.ExceptionNotEscaped -- Exception data is escaped at HTML display boundaries; JSON and logs require plain text.
         } elseif ( $image_file_size > 5 * MB_IN_BYTES ) {
             /* translators: %1$s is formatted image size, %2$s is image URL */
             throw new InvalidArgumentException(sprintf( __( 'Post image file too big, must be 5 MB at most. Selected image is %1$s. Url: %2$s', 'post-to-google-my-business' ), size_format( $image_file_size ), esc_url( $url ) ));
+            // phpcs:ignore WordPress.Security.EscapeOutput.ExceptionNotEscaped -- Exception data is escaped at HTML display boundaries; JSON and logs require plain text.
         }
     }
 
     public function convert_webp( $image_id ) {
         $path = get_attached_file( $image_id );
         if ( !function_exists( 'imagecreatefromwebp' ) ) {
-            throw new \RuntimeException(__( 'Tried to convert WebP image but imagecreatefromwebp is not available' ));
+            // phpcs:ignore WordPress.Security.EscapeOutput.ExceptionNotEscaped -- Exception data is escaped at HTML display boundaries; JSON and logs require plain text.
+            throw new \RuntimeException(__( 'Tried to convert WebP image but imagecreatefromwebp is not available', 'post-to-google-my-business' ));
         }
         $filename = 'pgmb_' . time() . '.png';
         $image = imagecreatefromwebp( $path );
@@ -585,7 +597,7 @@ class FormFieldParser {
             try {
                 $image = imagecreatefromavif( $path );
                 if ( !$image ) {
-                    throw new \RuntimeException(__( 'Failed to create image from AVIF using imagecreatefromavif' ));
+                    throw new \RuntimeException(__( 'Failed to create image from AVIF using imagecreatefromavif', 'post-to-google-my-business' ));
                 }
                 list( $new_path, $url ) = $this->create_and_maybe_resize_and_crop_image( $image, $new_path, $url );
                 imagedestroy( $image );
@@ -607,7 +619,8 @@ class FormFieldParser {
 
     private function convert_avif_with_imagick( $path, $new_path, $url ) {
         if ( !extension_loaded( 'imagick' ) ) {
-            throw new \RuntimeException(__( 'Tried to convert AVIF image but neither imagecreatefromavif nor Imagick is available' ));
+            // phpcs:ignore WordPress.Security.EscapeOutput.ExceptionNotEscaped -- Exception data is escaped at HTML display boundaries; JSON and logs require plain text.
+            throw new \RuntimeException(__( 'Tried to convert AVIF image but neither imagecreatefromavif nor Imagick is available', 'post-to-google-my-business' ));
         }
         try {
             $imagick = new \Imagick($path);
@@ -648,7 +661,8 @@ class FormFieldParser {
             $imagick->clear();
             return [$new_path, $url];
         } catch ( Exception $e ) {
-            throw new \RuntimeException(__( 'AVIF image conversion failed: ' ) . $e->getMessage());
+            // phpcs:ignore WordPress.Security.EscapeOutput.ExceptionNotEscaped -- Exception data is escaped at HTML display boundaries; JSON and logs require plain text.
+            throw new \RuntimeException(__( 'AVIF image conversion failed: ', 'post-to-google-my-business' ) . $e->getMessage());
         }
     }
 
@@ -737,6 +751,7 @@ class FormFieldParser {
         } elseif ( is_array( $this->form_fields['mbp_selected_location'] ) ) {
             return $this->form_fields['mbp_selected_location'];
         }
+        // phpcs:ignore WordPress.Security.EscapeOutput.ExceptionNotEscaped -- Exception data is escaped at HTML display boundaries; JSON and logs require plain text.
         throw new \UnexpectedValueException(__( "Could not parse post locations", 'post-to-google-my-business' ));
     }
 

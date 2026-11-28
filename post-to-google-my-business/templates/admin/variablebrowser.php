@@ -17,7 +17,7 @@ if ( ! defined( 'ABSPATH' ) ) {
                     <?php
                         foreach($this->enabled_post_types as $post_type){
                             if($post_type === 'mbp-google-posts') continue;
-                            echo '<option value="'.$post_type.'">'.$post_type.'</option>';
+                            echo '<option value="'.esc_attr($post_type).'">'.esc_html($post_type).'</option>';
                         }
                     ?>
                 </select>

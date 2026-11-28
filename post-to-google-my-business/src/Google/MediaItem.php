@@ -20,9 +20,11 @@ class MediaItem extends AbstractGoogleJsonObject {
 
 	public function setMediaFormat($mediaFormat){
 		if(!in_array($mediaFormat, $this->mediaFormats)){
+			// phpcs:ignore WordPress.Security.EscapeOutput.ExceptionNotEscaped -- Exception data is escaped at HTML display boundaries; JSON and logs require plain text.
 			throw new InvalidArgumentException(__('Invalid media format','post-to-google-my-business'));
 		}
 		if($mediaFormat === 'VIDEO'){
+			// phpcs:ignore WordPress.Security.EscapeOutput.ExceptionNotEscaped -- Exception data is escaped at HTML display boundaries; JSON and logs require plain text.
 			throw new InvalidArgumentException(__('Creating posts with videos is currently not supported by Google','post-to-google-my-business'));
 		}
 		$this->jsonOutput['mediaFormat'] = $this->mediaFormat = $mediaFormat;
@@ -30,6 +32,7 @@ class MediaItem extends AbstractGoogleJsonObject {
 
 	public function setSourceUrl($sourceUrl){
 		if(esc_url_raw($sourceUrl) !== $sourceUrl){
+			// phpcs:ignore WordPress.Security.EscapeOutput.ExceptionNotEscaped -- Exception data is escaped at HTML display boundaries; JSON and logs require plain text.
 			throw new InvalidArgumentException(__('Invalid media URL','post-to-google-my-business'));
 		}
 		if($this->mediaFormat === 'PHOTO'){

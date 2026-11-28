@@ -15,6 +15,7 @@ class LocalPostEvent extends AbstractGoogleJsonObject {
 
 	public function setTitle($title){
 		if(empty($title)){
+			// phpcs:ignore WordPress.Security.EscapeOutput.ExceptionNotEscaped -- Exception data is escaped at HTML display boundaries; JSON and logs require plain text.
 			throw new InvalidArgumentException(__('Event/offer title is required', 'post-to-google-my-business'));
 		}
 //		if(function_exists('mb_strlen') && mb_strlen($title) >= 80 || strlen($title) >= 80){

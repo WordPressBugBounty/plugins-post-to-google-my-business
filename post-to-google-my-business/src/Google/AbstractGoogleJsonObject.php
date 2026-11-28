@@ -26,6 +26,7 @@ abstract class AbstractGoogleJsonObject implements JsonSerializable, LocalPostJs
 
 	public function __get( $name ) {
 		if(!array_key_exists($name, $this->jsonOutput)){
+			// phpcs:ignore WordPress.Security.EscapeOutput.ExceptionNotEscaped -- Exception data is escaped at HTML display boundaries; JSON and logs require plain text.
 			throw new InvalidArgumentException(__("Unknown property", "post-to-google-my-business"));
 		}
 		return $this->jsonOutput[$name];

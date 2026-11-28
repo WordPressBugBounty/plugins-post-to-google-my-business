@@ -71,7 +71,12 @@ class PostEditor {
 	}
 
 	public function ajax_validate_time(){
-		$timestring = sanitize_text_field($_POST['timestring']);
+		check_ajax_referer('mbp_post_nonce', 'nonce');
+
+		if(!isset($_POST['timestring']) || !is_string($_POST['timestring'])){
+			wp_send_json_error(__('Invalid time string', 'post-to-google-my-business'));
+		}
+		$timestring = sanitize_text_field(wp_unslash($_POST['timestring']));
 
 		//Check if the string contains a % indicating a variable or {{ }} mustache notation
 		if(strpos($timestring, '%') !== false || strpos($timestring, '{{') !== false){

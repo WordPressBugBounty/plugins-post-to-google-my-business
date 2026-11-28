@@ -1,15 +1,15 @@
 # Copyright (C) 2026 Koen Reus
-# This file is distributed under the same license as the Post to Google My Business (Google Business Profile) plugin.
+# This file is distributed under the GPL v2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Post to Google My Business (Google Business Profile) 3.5.8\n"
+"Project-Id-Version: Post to Google My Business (Google Business Profile) 3.6.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/post-to-google-my-business\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-21T09:02:54+00:00\n"
+"POT-Creation-Date: 2026-11-28T16:20:00+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: post-to-google-my-business\n"
@@ -21,7 +21,7 @@ msgstr ""
 
 #. Plugin URI of the plugin
 #: post-to-google-my-business.php
-msgid "https://digitaldistortion.dev"
+msgid "https://digitaldistortion.dev/post-to-gmb/"
 msgstr ""
 
 #. Description of the plugin
@@ -43,278 +43,282 @@ msgstr ""
 msgid "You do not have sufficient permissions to access this page."
 msgstr ""
 
-#: src/Admin/AdminPage.php:133
+#: src/Admin/AdminPage.php:134
 msgid "Google settings"
 msgstr ""
 
-#: src/Admin/AdminPage.php:138
+#: src/Admin/AdminPage.php:139
 msgid "Auto-post settings"
 msgstr ""
 
-#: src/Admin/AdminPage.php:142
+#: src/Admin/AdminPage.php:143
 msgid "Post type settings"
 msgstr ""
 
-#: src/Admin/AdminPage.php:146
+#: src/Admin/AdminPage.php:147
 msgid "Evergreen content"
 msgstr ""
 
-#: src/Admin/AdminPage.php:150
+#: src/Admin/AdminPage.php:151
 msgid "Misc"
 msgstr ""
 
-#: src/Admin/AdminPage.php:160
+#: src/Admin/AdminPage.php:161
 msgid "Default location"
 msgstr ""
 
-#: src/Admin/AdminPage.php:161
+#: src/Admin/AdminPage.php:162
 msgid "Select the post-types where the GMB metabox & auto-post controls should be displayed"
 msgstr ""
 
-#: src/Admin/AdminPage.php:169
+#: src/Admin/AdminPage.php:170
 msgid "Post to GMB by default"
 msgstr ""
 
-#: src/Admin/AdminPage.php:170
+#: src/Admin/AdminPage.php:171
 msgid "The Auto-post checkbox will be checked by default, and your WordPress posts will be automatically published to GMB, unless you uncheck it."
 msgstr ""
 
-#: src/Admin/AdminPage.php:176
+#: src/Admin/AdminPage.php:177
 msgid "Default template"
 msgstr ""
 
-#: src/Admin/AdminPage.php:183
+#: src/Admin/AdminPage.php:184
 msgid "Enabled request types (advanced)"
 msgstr ""
 
-#: src/Admin/AdminPage.php:184
+#: src/Admin/AdminPage.php:185
 msgid "Select which request types the plugin should listen for to create auto-posts. Do not change unless you know what you are doing. Incorrect settings could result in duplicate posts or spamming your listing with posts."
 msgstr ""
 
-#: src/Admin/AdminPage.php:187
+#: src/Admin/AdminPage.php:188
 msgid "Posts/pages/CPTs created in the WordPress Dashboard through the Block- or Classic editor"
 msgstr ""
 
-#: src/Admin/AdminPage.php:188
+#: src/Admin/AdminPage.php:189
 msgid "Internal (e.g. items created internally by 3rd party plugins like import plugins)"
 msgstr ""
 
-#: src/Admin/AdminPage.php:189
+#: src/Admin/AdminPage.php:190
 msgid "REST API (Items created through the WP REST API)"
 msgstr ""
 
-#: src/Admin/AdminPage.php:190
+#: src/Admin/AdminPage.php:191
 msgid "XML-RPC (Items created through XML-RPC)"
 msgstr ""
 
-#: src/Admin/AdminPage.php:199
+#: src/Admin/AdminPage.php:200
 msgid "Enabled for post types"
 msgstr ""
 
-#: src/Admin/AdminPage.php:200
+#: src/Admin/AdminPage.php:201
 msgid "Select the post-types where the GMB metabox should be displayed"
 msgstr ""
 
-#: src/Admin/AdminPage.php:209
+#: src/Admin/AdminPage.php:210
 msgid "Delete GMB posts"
 msgstr ""
 
-#: src/Admin/AdminPage.php:210
+#: src/Admin/AdminPage.php:211
 msgid "Delete post(s) from GMB when the parent post/page/content in WordPress is deleted"
 msgstr ""
 
-#: src/Admin/AdminPage.php:216
+#: src/Admin/AdminPage.php:217
 msgid "Uninstall cleanup"
 msgstr ""
 
-#: src/Admin/AdminPage.php:217
+#: src/Admin/AdminPage.php:218
 msgid "Choose which data the plugin should (try to) delete when uninstalling the plugin"
 msgstr ""
 
-#: src/Admin/AdminPage.php:220
+#: src/Admin/AdminPage.php:221
 msgid "Delete plugin settings"
 msgstr ""
 
-#: src/Admin/AdminPage.php:221
+#: src/Admin/AdminPage.php:222
 msgid "Delete GMB post data, post campaigns & auto-post templates"
 msgstr ""
 
-#: src/Admin/AdminPage.php:226
+#: src/Admin/AdminPage.php:227
 msgid "Disable date & time selector for events/offers"
 msgstr ""
 
-#: src/Admin/AdminPage.php:227
+#: src/Admin/AdminPage.php:228
 msgid "Disable the event/offer date & time selector to allow for relative dates in those fields"
 msgstr ""
 
-#: src/Admin/AdminPage.php:233
+#: src/Admin/AdminPage.php:234
 msgid "Bypass WP-Cron"
 msgstr ""
 
-#: src/Admin/AdminPage.php:234
+#: src/Admin/AdminPage.php:235
 msgid "Enable this only if your posts are not being published. Will publish posts in foreground, at expense of performance."
 msgstr ""
 
-#: src/Admin/AdminPage.php:240
+#: src/Admin/AdminPage.php:241
 msgid "Enable Alert/COVID-19 post type"
 msgstr ""
 
-#: src/Admin/AdminPage.php:241
+#: src/Admin/AdminPage.php:242
 msgid "Enable ALERT post type. This is a currently unused GBP post type that will take priority over all other posts until it is deleted, introduced during the COVID-19 pandemic for emergency announcements."
 msgstr ""
 
-#: src/Admin/AdminPage.php:254
+#: src/Admin/AdminPage.php:255
 msgid "Connected"
 msgstr ""
 
-#: src/Admin/AdminPage.php:254
+#: src/Admin/AdminPage.php:255
 msgid "Not connected"
 msgstr ""
 
-#: src/Admin/AdminPage.php:323
+#: src/Admin/AdminPage.php:324
 msgid "Manage multiple businesses or locations?"
 msgstr ""
 
-#: src/Admin/AdminPage.php:325
-#: src/Admin/AdminPage.php:349
+#: src/Admin/AdminPage.php:326
+#: src/Admin/AdminPage.php:350
 msgid "Upgrade to Premium (Pro)"
 msgstr ""
 
-#: src/Admin/AdminPage.php:326
+#: src/Admin/AdminPage.php:327
 msgid "to pick a location per post, or post to multiple locations at once."
 msgstr ""
 
-#: src/Admin/AdminPage.php:329
+#: src/Admin/AdminPage.php:330
 msgid "Not the right time?"
 msgstr ""
 
-#: src/Admin/AdminPage.php:331
-#: src/Admin/AdminPage.php:343
-#: src/Admin/AdminPage.php:355
+#: src/Admin/AdminPage.php:332
+#: src/Admin/AdminPage.php:344
+#: src/Admin/AdminPage.php:356
 msgid "Upgrade to Premium"
 msgstr ""
 
-#: src/Admin/AdminPage.php:332
+#: src/Admin/AdminPage.php:333
 msgid "and schedule your GBP posts to be automagically published at a later time."
 msgstr ""
 
-#: src/Admin/AdminPage.php:335
+#: src/Admin/AdminPage.php:336
 msgid "Manage GBP locations for clients?"
 msgstr ""
 
-#: src/Admin/AdminPage.php:337
+#: src/Admin/AdminPage.php:338
 msgid "Upgrade to Premium (Agency)"
 msgstr ""
 
-#: src/Admin/AdminPage.php:338
+#: src/Admin/AdminPage.php:339
 msgid "to connect multiple Google accounts, and centrally manage GBP post campaigns."
 msgstr ""
 
-#: src/Admin/AdminPage.php:341
+#: src/Admin/AdminPage.php:342
 msgid "Publish <em>real</em> GBP products."
 msgstr ""
 
-#: src/Admin/AdminPage.php:344
+#: src/Admin/AdminPage.php:345
 msgid "to enable publishing GBP products"
 msgstr ""
 
-#: src/Admin/AdminPage.php:347
+#: src/Admin/AdminPage.php:348
 msgid "Automatically re-publish your GBP posts a specific or unlimited amount of times."
 msgstr ""
 
-#: src/Admin/AdminPage.php:350
+#: src/Admin/AdminPage.php:351
 msgid "to set custom intervals and specify the amount of reposts."
 msgstr ""
 
-#: src/Admin/AdminPage.php:353
+#: src/Admin/AdminPage.php:354
 msgid "Use ACF or custom meta fields in your post templates."
 msgstr ""
 
-#: src/Admin/AdminPage.php:356
+#: src/Admin/AdminPage.php:357
 msgid "for custom meta field and ACF support."
 msgstr ""
 
-#: src/Admin/AdminPage.php:359
+#: src/Admin/AdminPage.php:360
 msgid "I hope you enjoy using my Post to Google My Business plugin! Help spread the word with a"
 msgstr ""
 
-#: src/Admin/AdminPage.php:361
+#: src/Admin/AdminPage.php:362
 msgid "5-star rating on WordPress.org"
 msgstr ""
 
-#: src/Admin/AdminPage.php:362
+#: src/Admin/AdminPage.php:363
 msgid ". Many thanks! - Koen Reus, plugin developer"
 msgstr ""
 
-#: src/Admin/AdminPage.php:385
+#: src/Admin/AdminPage.php:386
 msgid "Connect to Google Business Profile"
 msgstr ""
 
-#: src/Admin/AdminPage.php:393
-#: src/Admin/AdminPage.php:398
+#: src/Admin/AdminPage.php:394
+#: src/Admin/AdminPage.php:399
 msgid "+ Add another Google account"
 msgstr ""
 
-#: src/Admin/AdminPage.php:397
+#: src/Admin/AdminPage.php:398
 msgid "Multi-account support is a Post to Google My Business Agency Feature"
 msgstr ""
 
-#: src/Admin/AdminPage.php:405
+#: src/Admin/AdminPage.php:406
 msgid "Disconnect Google account from this website"
 msgstr ""
 
-#: src/Admin/AdminPage.php:410
+#: src/Admin/AdminPage.php:411
 msgid "Disconnect all Google accounts from this website"
 msgstr ""
 
-#: src/Admin/AdminPage.php:453
-#: templates/admin/settings.php:5
+#: src/Admin/AdminPage.php:435
+msgid "Google locations could not be loaded at the time of saving. Location settings were not updated. Please reload locations and save again."
+msgstr ""
+
+#: src/Admin/AdminPage.php:454
+#: templates/admin/settings.php:9
 msgid "Post to Google My Business settings"
 msgstr ""
 
-#: src/Admin/AdminPage.php:457
+#: src/Admin/AdminPage.php:458
 msgid "Settings"
 msgstr ""
 
-#: src/Admin/AdminPage.php:470
+#: src/Admin/AdminPage.php:471
 msgid "Evergreen content is a Post to Google My Business Pro feature"
 msgstr ""
 
-#: src/Admin/AdminPage.php:471
+#: src/Admin/AdminPage.php:472
 msgid "Evergreen content screenshot"
 msgstr ""
 
-#: src/Admin/AdminPage.php:472
+#: src/Admin/AdminPage.php:473
 msgid "Define a posting schedule, select your existing content in bulk, and the plugin will automatically keep your GMB listing(s) fresh with new posts."
 msgstr ""
 
-#: src/Admin/AdminPage.php:473
+#: src/Admin/AdminPage.php:474
 msgid "Post to Google my Business Pro lets you:"
 msgstr ""
 
-#: src/Admin/AdminPage.php:475
+#: src/Admin/AdminPage.php:476
 msgid "Create multiple auto-post templates"
 msgstr ""
 
-#: src/Admin/AdminPage.php:476
+#: src/Admin/AdminPage.php:477
 msgid "Publish posts to multiple GMB locations at once"
 msgstr ""
 
-#: src/Admin/AdminPage.php:477
+#: src/Admin/AdminPage.php:478
 msgid "Automatically re-cycle your posts"
 msgstr ""
 
-#: src/Admin/AdminPage.php:478
-#: templates/admin/postcampaigns.php:11
-#: templates/admin/settings.php:25
+#: src/Admin/AdminPage.php:479
+#: templates/admin/postcampaigns.php:21
+#: templates/admin/settings.php:52
 msgid "Publish posts to multiple locations across multiple Google accounts at once"
 msgstr ""
 
-#: src/Admin/AdminPage.php:481
-#: templates/admin/autopost_template.php:26
-#: templates/admin/postcampaigns.php:14
-#: templates/admin/posteditor.php:55
-#: templates/admin/settings.php:28
+#: src/Admin/AdminPage.php:482
+#: templates/admin/autopost_template.php:28
+#: templates/admin/postcampaigns.php:24
+#: templates/admin/posteditor.php:65
+#: templates/admin/settings.php:55
 msgid "View pricing &amp; buy now &raquo;"
 msgstr ""
 
@@ -334,8 +338,8 @@ msgstr ""
 msgid "Dashboard %s"
 msgstr ""
 
-#: src/Admin/DashboardPage.php:91
-#: src/Admin/DashboardPage.php:106
+#: src/Admin/DashboardPage.php:95
+#: src/Admin/DashboardPage.php:110
 msgid "Dismiss this notice."
 msgstr ""
 
@@ -344,23 +348,23 @@ msgstr ""
 msgid "Post Campaigns"
 msgstr ""
 
-#: src/API/GoogleMyBusiness.php:46
+#: src/API/GoogleMyBusiness.php:48
 msgid "Could not parse JSON response from Google API."
 msgstr ""
 
-#: src/API/ProxyAuthenticationAPI.php:51
+#: src/API/ProxyAuthenticationAPI.php:53
 msgid "Invalid JSON response from authentication server."
 msgstr ""
 
 #. translators: %1$d represents the HTTP status code, %2$s is the error response body
-#: src/API/ProxyAuthenticationAPI.php:66
+#: src/API/ProxyAuthenticationAPI.php:70
 #, php-format
 msgid "Unexpected response code %1$d: %2$s"
 msgstr ""
 
 #. translators: %1$s is comma separated list of queried locations, %2$s represents the actual MySQL error generated
-#: src/ApiCache/LocationCacheRepository.php:80
-#: src/ApiCache/LocationCacheRepository.php:101
+#: src/ApiCache/LocationCacheRepository.php:84
+#: src/ApiCache/LocationCacheRepository.php:106
 #, php-format
 msgid "Failed to retrieve location data for %1$s: %2$s"
 msgstr ""
@@ -403,7 +407,7 @@ msgid "Failed to create/update post: %s"
 msgstr ""
 
 #: src/BackgroundProcessing/PostPublishProcess.php:229
-#: src/Premium/BackgroundProcessing/ProductPublishProcess.php:178
+#: src/Premium/BackgroundProcessing/ProductPublishProcess.php:181
 msgid "Go to post"
 msgstr ""
 
@@ -417,54 +421,54 @@ msgstr ""
 msgid "Post to Google My Business:"
 msgstr ""
 
-#: src/Components/BusinessSelector.php:76
+#: src/Components/BusinessSelector.php:77
 #: src/Premium/Components/MultiAccountBusinessSelector.php:96
 msgid "No Google account connected"
 msgstr ""
 
 #. translators: %s represents error message
-#: src/Components/BusinessSelector.php:131
+#: src/Components/BusinessSelector.php:132
 #, php-format
 msgid "Could not retrieve account or location groups from Google My Business: %s"
 msgstr ""
 
-#: src/Components/BusinessSelector.php:135
-#: src/Components/BusinessSelector.php:392
+#: src/Components/BusinessSelector.php:136
+#: src/Components/BusinessSelector.php:410
 msgid "No user account or location groups found. Did you log in to the correct Google account?"
 msgstr ""
 
 #. translators: %s represents error message
-#: src/Components/BusinessSelector.php:168
+#: src/Components/BusinessSelector.php:169
 #, php-format
 msgid "Could not retrieve locations from Google My Business: %s"
 msgstr ""
 
-#: src/Components/BusinessSelector.php:172
+#: src/Components/BusinessSelector.php:173
 msgid "No businesses found."
 msgstr ""
 
-#: src/Components/BusinessSelector.php:255
+#: src/Components/BusinessSelector.php:256
 msgid "Service Area Business"
 msgstr ""
 
-#: src/Components/BusinessSelector.php:301
+#: src/Components/BusinessSelector.php:302
 msgid "Location grayed out?"
 msgstr ""
 
-#: src/Components/BusinessSelector.php:302
+#: src/Components/BusinessSelector.php:303
 msgid "It means the location is blocked from using the LocalPostAPI, and can't be posted to using the plugin."
 msgstr ""
 
-#: src/Components/BusinessSelector.php:303
+#: src/Components/BusinessSelector.php:304
 msgid "Learn more..."
 msgstr ""
 
-#: src/Components/BusinessSelector.php:309
+#: src/Components/BusinessSelector.php:310
 #: src/Premium/Components/MultiAccountBusinessSelector.php:134
 msgid "Search/Filter locations..."
 msgstr ""
 
-#: src/Components/BusinessSelector.php:310
+#: src/Components/BusinessSelector.php:311
 #: src/Premium/Components/MultiAccountBusinessSelector.php:142
 #: js/premium/aptemplate_metabox.js:3
 #: js/premium/aptemplate_metabox.js:5
@@ -479,15 +483,28 @@ msgstr ""
 msgid "Refresh locations"
 msgstr ""
 
-#: src/Components/BusinessSelector.php:347
-#: src/Components/BusinessSelector.php:375
-#: src/Components/BusinessSelector.php:406
-#: src/Subscriber/AuthenticationAdminPostSubscriber.php:88
-#: src/Subscriber/AuthenticationAdminPostSubscriber.php:123
-msgid "Invalid nonce"
+#: src/Components/BusinessSelector.php:350
+msgid "You do not have permission to manage Google accounts"
 msgstr ""
 
-#: src/Components/BusinessSelector.php:420
+#: src/Components/BusinessSelector.php:360
+msgid "Invalid request data"
+msgstr ""
+
+#: src/Components/BusinessSelector.php:370
+msgid "Invalid refresh value"
+msgstr ""
+
+#: src/Components/BusinessSelector.php:395
+#: src/Premium/Components/MultiAccountBusinessSelector.php:201
+msgid "Invalid account ID"
+msgstr ""
+
+#: src/Components/BusinessSelector.php:426
+msgid "Invalid account or group ID"
+msgstr ""
+
+#: src/Components/BusinessSelector.php:438
 msgid "No businesses found in this group."
 msgstr ""
 
@@ -504,7 +521,7 @@ msgid "Shop code"
 msgstr ""
 
 #: src/Components/GooglePostEntityListTable.php:47
-#: src/Premium/Subscribers/CSVAdminPostSubscriber.php:52
+#: src/Premium/Subscribers/CSVAdminPostSubscriber.php:58
 msgid "Location"
 msgstr ""
 
@@ -518,38 +535,50 @@ msgstr ""
 
 #: src/Components/GooglePostEntityListTable.php:62
 #: src/Components/SubPostListTable.php:131
-#: src/Components/SubPostListTable.php:224
-#: src/Subscriber/CalendarFeedAjaxSubscriber.php:165
+#: src/Components/SubPostListTable.php:228
+#: src/Subscriber/CalendarFeedAjaxSubscriber.php:168
 msgid "Delete"
 msgstr ""
 
 #: src/Components/GooglePostEntityListTable.php:119
-#: src/Premium/Subscribers/CSVAdminPostSubscriber.php:76
+#: src/Premium/Subscribers/CSVAdminPostSubscriber.php:82
 msgid "Unknown location"
 msgstr ""
 
-#: src/Components/GooglePostEntityListTable.php:157
-#: src/Premium/Subscribers/CSVAdminPostSubscriber.php:91
+#: src/Components/GooglePostEntityListTable.php:159
+#: src/Premium/Subscribers/CSVAdminPostSubscriber.php:97
 msgid "Unknown"
 msgstr ""
 
-#: src/Components/GooglePostEntityListTable.php:159
+#: src/Components/GooglePostEntityListTable.php:161
 msgid "View on Google"
 msgstr ""
 
-#: src/Components/GooglePostEntityListTable.php:185
+#: src/Components/GooglePostEntityListTable.php:188
 msgid "Download CSV"
 msgstr ""
 
-#: src/Components/PostEditor.php:78
+#: src/Components/PostEditor.php:77
+msgid "Invalid time string"
+msgstr ""
+
+#: src/Components/PostEditor.php:83
 msgid "Dynamic date, calculated/retrieved when GBP post is published"
 msgstr ""
 
 #. translators: date time, Timezone: timezone
-#: src/Components/PostEditor.php:88
+#: src/Components/PostEditor.php:93
 #, php-format
 msgid "%1$s %2$s, Timezone: %3$s"
 msgstr ""
+
+#. translators: %s is amount of Google posts
+#: src/Components/PrefixedListTable.php:81
+#, php-format
+msgid "%s item"
+msgid_plural "%s items"
+msgstr[0] ""
+msgstr[1] ""
 
 #: src/Components/SubPostListTable.php:49
 msgid "GMB Post"
@@ -560,7 +589,7 @@ msgid "GMB Posts"
 msgstr ""
 
 #: src/Components/SubPostListTable.php:72
-#: src/Subscriber/CalendarFeedAjaxSubscriber.php:130
+#: src/Subscriber/CalendarFeedAjaxSubscriber.php:132
 #: templates/admin/variablebrowser.php:14
 #: templates/admin/variablebrowser.php:16
 msgid "Post type"
@@ -574,182 +603,199 @@ msgstr ""
 msgid "Created"
 msgstr ""
 
-#: src/Components/SubPostListTable.php:221
-#: src/Subscriber/CalendarFeedAjaxSubscriber.php:164
+#: src/Components/SubPostListTable.php:225
+#: src/Subscriber/CalendarFeedAjaxSubscriber.php:167
 msgid "List created posts"
 msgstr ""
 
-#: src/Components/SubPostListTable.php:222
+#: src/Components/SubPostListTable.php:226
 #: src/Premium/PostTypes/PostCampaign.php:20
 #: src/Premium/PostTypes/PostTypeAutoPostTemplate.php:19
-#: src/Subscriber/CalendarFeedAjaxSubscriber.php:163
+#: src/Subscriber/CalendarFeedAjaxSubscriber.php:166
 msgid "Edit"
 msgstr ""
 
-#: src/Components/SubPostListTable.php:223
+#: src/Components/SubPostListTable.php:227
 msgid "Duplicate"
 msgstr ""
 
-#: src/Components/SubPostListTable.php:238
+#: src/Components/SubPostListTable.php:242
 msgid "Repost enabled"
 msgstr ""
 
 #. translators: %d is a number representing the amount of tasks still to process
-#: src/Components/SubPostListTable.php:270
+#: src/Components/SubPostListTable.php:274
 #: js/metabox.js:1
 #: js/premium/metabox.js:1
-#: js_src/admin/components/SubPostListTable.js:141
+#: js_src/admin/components/SubPostListTable.js:153
 #, php-format,js-format
 msgid "%d publishing tasks queued"
 msgstr ""
 
-#: src/Components/SubPostListTable.php:275
+#: src/Components/SubPostListTable.php:279
 msgid "This post will be deleted when the next post is auto-posted"
 msgstr ""
 
-#: src/Components/SubPostListTable.php:286
+#: src/Components/SubPostListTable.php:290
 msgid "Draft"
 msgstr ""
 
 #. translators: %s = human-readable time difference
-#: src/Components/SubPostListTable.php:289
+#: src/Components/SubPostListTable.php:293
 #, php-format
 msgctxt "%s = human-readable time difference"
 msgid "%s ago"
 msgstr ""
 
-#: src/FormFieldParser.php:350
+#: src/FormFieldParser.php:351
 msgid "Products are not supported in the free version of the plugin. Please choose a different post type in your template."
 msgstr ""
 
-#: src/FormFieldParser.php:440
+#: src/FormFieldParser.php:442
 msgid "Could not detect image. Image is required for products!"
 msgstr ""
 
-#: src/FormFieldParser.php:575
+#: src/FormFieldParser.php:578
 msgid "Original image file not found"
 msgstr ""
 
 #. translators: %s is image url
-#: src/FormFieldParser.php:618
+#: src/FormFieldParser.php:621
 #, php-format
 msgid "Could not detect post image file size. Make sure the image file/url is accessible remotely. Url: %s"
 msgstr ""
 
-#: src/FormFieldParser.php:735
+#. translators: %s is the image URL
+#: src/FormFieldParser.php:739
 #, php-format
 msgid "Could not download externally hosted image. Url: %s"
 msgstr ""
 
 #. translators: %s is image url
-#: src/FormFieldParser.php:744
+#: src/FormFieldParser.php:748
 #, php-format
 msgid "Could not detect external image width/height. Make sure the image file/url is accessible remotely. Url: %s"
 msgstr ""
 
 #. translators: %1$dx%2$dpx is the size of the failed image (width x height), %3$s is image url
-#: src/FormFieldParser.php:772
+#: src/FormFieldParser.php:776
 #, php-format
 msgid "Post image must be at least 250x250px. Selected image is %1$dx%2$dpx. Url: %3$s"
 msgstr ""
 
 #. translators: %1$s is formatted image size, %2$s is image URL
-#: src/FormFieldParser.php:777
+#: src/FormFieldParser.php:781
 #, php-format
 msgid "Post image file too small, must be at least 10 KB. Selected image is %1$s. Url: %2$s"
 msgstr ""
 
 #. translators: %1$s is formatted image size, %2$s is image URL
-#: src/FormFieldParser.php:780
+#: src/FormFieldParser.php:784
 #, php-format
 msgid "Post image file too big, must be 5 MB at most. Selected image is %1$s. Url: %2$s"
 msgstr ""
 
-#: src/FormFieldParser.php:960
+#: src/FormFieldParser.php:793
+msgid "Tried to convert WebP image but imagecreatefromwebp is not available"
+msgstr ""
+
+#: src/FormFieldParser.php:822
+msgid "Failed to create image from AVIF using imagecreatefromavif"
+msgstr ""
+
+#: src/FormFieldParser.php:847
+msgid "Tried to convert AVIF image but neither imagecreatefromavif nor Imagick is available"
+msgstr ""
+
+#: src/FormFieldParser.php:880
+msgid "AVIF image conversion failed: "
+msgstr ""
+
+#: src/FormFieldParser.php:968
 msgid "Could not parse post locations"
 msgstr ""
 
-#: src/Google/AbstractGoogleJsonObject.php:29
+#: src/Google/AbstractGoogleJsonObject.php:30
 msgid "Unknown property"
 msgstr ""
 
-#: src/Google/CallToAction.php:29
+#: src/Google/CallToAction.php:30
 msgid "Invalid call to action"
 msgstr ""
 
-#: src/Google/CallToAction.php:41
+#: src/Google/CallToAction.php:43
 msgid "Invalid URL supplied for call to action"
 msgstr ""
 
-#: src/Google/CallToAction.php:47
+#: src/Google/CallToAction.php:50
 msgid "IPs are not allowed for call-to-action URLs"
 msgstr ""
 
-#: src/Google/Date.php:42
+#: src/Google/Date.php:43
 msgid "Year must be from 1 to 9999, or 0 if specifying a date without a year."
 msgstr ""
 
-#: src/Google/Date.php:52
+#: src/Google/Date.php:54
 msgid "Month must be from 1 to 12, or 0 if specifying a year without a month and day. "
 msgstr ""
 
-#: src/Google/Date.php:62
+#: src/Google/Date.php:65
 msgid "Day must be from 1 to 31 and valid for the year and month, or 0 if specifying a year by itself or a year and month where the day is not significant. "
 msgstr ""
 
-#: src/Google/LocalPost.php:73
+#: src/Google/LocalPost.php:74
 msgid "Invalid Topic type"
 msgstr ""
 
-#: src/Google/LocalPost.php:98
+#: src/Google/LocalPost.php:100
 msgid "Invalid Alert type"
 msgstr ""
 
-#: src/Google/LocalPost.php:142
+#: src/Google/LocalPost.php:145
 msgid "Post text should be between 1 and 1500 characters"
 msgstr ""
 
-#: src/Google/LocalPost.php:206
+#: src/Google/LocalPost.php:210
 msgid "Posts can only have 1 image"
 msgstr ""
 
-#: src/Google/LocalPostEvent.php:18
+#: src/Google/LocalPostEvent.php:19
 msgid "Event/offer title is required"
 msgstr ""
 
-#: src/Google/LocalPostOffer.php:21
+#: src/Google/LocalPostOffer.php:22
 msgid "Offer redeem online URL is invalid"
 msgstr ""
 
-#: src/Google/MediaItem.php:23
+#: src/Google/MediaItem.php:24
 msgid "Invalid media format"
 msgstr ""
 
-#: src/Google/MediaItem.php:26
+#: src/Google/MediaItem.php:28
 msgid "Creating posts with videos is currently not supported by Google"
 msgstr ""
 
-#: src/Google/MediaItem.php:33
+#: src/Google/MediaItem.php:36
 msgid "Invalid media URL"
 msgstr ""
 
-#: src/Google/TimeInterval.php:47
+#: src/Google/TimeInterval.php:48
 msgid "End date is before start date"
 msgstr ""
 
-#: src/Google/TimeOfDay.php:20
+#: src/Google/TimeOfDay.php:21
 msgid "Hour should be from 0 to 23"
 msgstr ""
 
-#: src/Google/TimeOfDay.php:27
+#: src/Google/TimeOfDay.php:29
 msgid "Minutes should be between 0 and 59"
 msgstr ""
 
-#: src/Google/TimeOfDay.php:34
+#: src/Google/TimeOfDay.php:37
 msgid "Seconds should be between 0 and 59"
 msgstr ""
 
-#: src/Google/TimeOfDay.php:41
+#: src/Google/TimeOfDay.php:45
 msgid "Nanos should be between 0 and 999,999,999"
 msgstr ""
 
@@ -765,25 +811,25 @@ msgstr ""
 msgid "Unexpected HTTP response code (%1$d) from Google: %2$s"
 msgstr ""
 
-#: src/GoogleUserManager.php:59
+#: src/GoogleUserManager.php:61
 msgid "Missing \"expires\" header in Google response."
 msgstr ""
 
-#: src/GoogleUserManager.php:67
+#: src/GoogleUserManager.php:70
 msgid "Invalid \"expires\" header format in Google response."
 msgstr ""
 
 #. translators: %s represents error message
-#: src/GoogleUserManager.php:74
+#: src/GoogleUserManager.php:77
 #, php-format
 msgid "Failed to parse public key JSON from Google response: %s"
 msgstr ""
 
-#: src/GoogleUserManager.php:80
+#: src/GoogleUserManager.php:84
 msgid "Google response is missing expected \"keys\" data."
 msgstr ""
 
-#: src/GoogleUserManager.php:145
+#: src/GoogleUserManager.php:150
 msgid "You did not give the plugin permission to manage your Google Business Profile listings. The plugin will not work without this permission. Please retry the authentication and make sure you grant the plugin permission to manage your locations."
 msgstr ""
 
@@ -795,41 +841,85 @@ msgstr ""
 msgid "(Connect, pick a default location and Save Changes)"
 msgstr ""
 
-#: src/Metabox/PostCreationMetabox.php:273
+#: src/Metabox/PostCreationMetabox.php:274
 msgid "There was an error while loading the location list. Please check the location selector in the \"Advanced post settings\" for details."
 msgstr ""
 
-#: src/Metabox/PostCreationMetabox.php:298
+#: src/Metabox/PostCreationMetabox.php:299
+#: src/Premium/Subscribers/CSVAdminPostSubscriber.php:46
+#: src/Subscriber/AbstractListSubscriber.php:17
+msgid "Invalid parent post ID"
+msgstr ""
+
+#: src/Metabox/PostCreationMetabox.php:304
 msgid "You do not have permission to publish posts"
 msgstr ""
 
+#: src/Metabox/PostCreationMetabox.php:305
+msgid "You do not have editing permission for the parent post"
+msgstr ""
+
+#: src/Metabox/PostCreationMetabox.php:311
+msgid "You do not have editing permission for the Google post"
+msgstr ""
+
+#: src/Metabox/PostCreationMetabox.php:314
+msgid "The Google post you're trying to edit does not exist"
+msgstr ""
+
+#: src/Metabox/PostCreationMetabox.php:318
+msgid "The post being edited is not a Google post"
+msgstr ""
+
+#: src/Metabox/PostCreationMetabox.php:322
+msgid "This Google post belongs to a different parent"
+msgstr ""
+
+#: src/Metabox/PostCreationMetabox.php:328
+msgid "Invalid data mode"
+msgstr ""
+
+#: src/Metabox/PostCreationMetabox.php:335
+msgid "Did not receive serialized fieldset"
+msgstr ""
+
 #. translators: %s represents error message
-#: src/Metabox/PostCreationMetabox.php:334
+#: src/Metabox/PostCreationMetabox.php:366
 #, php-format
 msgid "Error creating post: %s"
 msgstr ""
 
-#: src/Metabox/PostCreationMetabox.php:363
+#: src/Metabox/PostCreationMetabox.php:395
 msgid "Auto-post template successfully updated"
 msgstr ""
 
-#: src/Metabox/PostCreationMetabox.php:376
-msgid "You do not have permission to edit this post"
-msgstr ""
-
-#: src/Metabox/PostCreationMetabox.php:394
-msgid "Post could not be loaded"
-msgstr ""
-
-#: src/Metabox/PostCreationMetabox.php:402
-msgid "You do not have permission to delete posts"
-msgstr ""
-
-#: src/Metabox/PostCreationMetabox.php:414
+#: src/Metabox/PostCreationMetabox.php:408
+#: src/Metabox/PostCreationMetabox.php:438
+#: src/Metabox/PostCreationMetabox.php:455
 msgid "Invalid post ID"
 msgstr ""
 
+#: src/Metabox/PostCreationMetabox.php:413
+msgid "You do not have permission to edit this post"
+msgstr ""
+
+#: src/Metabox/PostCreationMetabox.php:431
+msgid "Post could not be loaded"
+msgstr ""
+
 #: src/Metabox/PostCreationMetabox.php:443
+msgid "You do not have permission to delete posts"
+msgstr ""
+
+#: src/Metabox/PostCreationMetabox.php:460
+msgid "You do not have access to the parent post"
+msgstr ""
+
+#: src/Metabox/PostCreationMetabox.php:464
+msgid "The parent post does not exist"
+msgstr ""
+
+#: src/Metabox/PostCreationMetabox.php:492
 #: src/Notices/BrandedStickyNotice.php:9
 #: src/Subscriber/AdminPageSubscriber.php:61
 #: src/Subscriber/SiteHealthSubscriber.php:34
@@ -921,35 +1011,35 @@ msgstr ""
 msgid "Post author data"
 msgstr ""
 
-#: src/Plugin.php:238
+#: src/Plugin.php:240
 msgid "GMB Agency Client"
 msgstr ""
 
-#: src/Plugin.php:257
-#: templates/admin/posteditor.php:14
+#: src/Plugin.php:259
+#: templates/admin/posteditor.php:17
 #: js/metabox.js:1
 #: js/premium/metabox.js:1
 #: js_src/admin/metabox.js:219
 msgid "Update"
 msgstr ""
 
-#: src/Plugin.php:262
-#: templates/admin/posteditor.php:17
+#: src/Plugin.php:264
+#: templates/admin/posteditor.php:20
 msgid "Event"
 msgstr ""
 
-#: src/Plugin.php:267
-#: templates/admin/posteditor.php:20
+#: src/Plugin.php:269
+#: templates/admin/posteditor.php:23
 msgid "Offer"
 msgstr ""
 
-#: src/Plugin.php:272
-#: templates/admin/posteditor.php:23
+#: src/Plugin.php:274
+#: templates/admin/posteditor.php:26
 msgid "Product"
 msgstr ""
 
-#: src/Plugin.php:277
-#: templates/admin/posteditor.php:9
+#: src/Plugin.php:279
+#: templates/admin/posteditor.php:12
 msgid "Alert"
 msgstr ""
 
@@ -989,6 +1079,10 @@ msgstr ""
 msgid "Post type default template"
 msgstr ""
 
+#: src/Premium/Admin/PremiumAdminPage.php:67
+msgid "Choose which auto-post template the post type should use by default"
+msgstr ""
+
 #: src/Premium/Admin/PremiumAdminPage.php:79
 msgid "Allowlisted custom meta fields"
 msgstr ""
@@ -1025,36 +1119,40 @@ msgstr ""
 msgid "See Google accounts added by other users"
 msgstr ""
 
-#: src/Premium/BackgroundProcessing/ProductPublishProcess.php:52
+#: src/Premium/Admin/PremiumAdminPage.php:235
+msgid "Google locations could not be loaded at time of saving. Please check the location selector for details. The location selection in your auto-post template has not been updated, and previous setting has been retained."
+msgstr ""
+
+#: src/Premium/BackgroundProcessing/ProductPublishProcess.php:53
 msgid "Invalid user key"
 msgstr ""
 
-#: src/Premium/BackgroundProcessing/ProductPublishProcess.php:59
+#: src/Premium/BackgroundProcessing/ProductPublishProcess.php:61
 msgid "No cookies set for product creation"
 msgstr ""
 
-#: src/Premium/BackgroundProcessing/ProductPublishProcess.php:88
+#: src/Premium/BackgroundProcessing/ProductPublishProcess.php:91
 msgid "Could not match backend ID to frontend ID. Try updating the cookie settings"
 msgstr ""
 
-#: src/Premium/BackgroundProcessing/ProductPublishProcess.php:168
+#: src/Premium/BackgroundProcessing/ProductPublishProcess.php:171
 msgid "Published"
 msgstr ""
 
 #. translators: %s represents error message
-#: src/Premium/BackgroundProcessing/ProductPublishProcess.php:172
+#: src/Premium/BackgroundProcessing/ProductPublishProcess.php:175
 #, php-format
 msgid "Failed to create/update product: %s"
 msgstr ""
 
 #. translators: %s represents error message
-#: src/Premium/BackgroundProcessing/ProductPublishProcess.php:182
+#: src/Premium/BackgroundProcessing/ProductPublishProcess.php:185
 #, php-format
 msgid "There recently has been an issue publishing a product to one of your GMB locations: %s."
 msgstr ""
 
 #. translators: %s represents error message
-#: src/Premium/BackgroundProcessing/ProductPublishProcess.php:197
+#: src/Premium/BackgroundProcessing/ProductPublishProcess.php:200
 #, php-format
 msgid "Failed to delete product from GMB: %s"
 msgstr ""
@@ -1092,7 +1190,7 @@ msgid "To be able to create products on your Google Business Profile, you will n
 msgstr ""
 
 #: src/Premium/Components/MultiAccountBusinessSelector.php:168
-#: templates/admin/posteditor.php:322
+#: templates/admin/posteditor.php:332
 #: js/metabox.js:1
 #: js/premium/aptemplate_metabox.js:1
 #: js/premium/metabox.js:1
@@ -1110,33 +1208,29 @@ msgstr ""
 msgid "No permission to manage Google accounts"
 msgstr ""
 
-#: src/Premium/Components/MultiAccountBusinessSelector.php:201
-msgid "Invalid account ID"
-msgstr ""
-
 #. translators: %s represents error message
 #: src/Premium/Components/MultiAccountBusinessSelector.php:215
 #, php-format
 msgid "Could not connect to the Google account: %s"
 msgstr ""
 
-#: src/Premium/Google/Product.php:26
+#: src/Premium/Google/Product.php:27
 msgid "Product name can't be empty"
 msgstr ""
 
-#: src/Premium/Google/Product.php:30
+#: src/Premium/Google/Product.php:32
 msgid "Invalid product price"
 msgstr ""
 
-#: src/Premium/Google/Product.php:34
+#: src/Premium/Google/Product.php:37
 msgid "Product category can't be empty"
 msgstr ""
 
-#: src/Premium/Google/Product.php:88
+#: src/Premium/Google/Product.php:92
 msgid "Max price is not a number"
 msgstr ""
 
-#: src/Premium/Google/Product.php:95
+#: src/Premium/Google/Product.php:100
 msgid "No image, image is required for Products"
 msgstr ""
 
@@ -1147,7 +1241,7 @@ msgstr ""
 msgid "Auto-post template"
 msgstr ""
 
-#: src/Premium/Metabox/AutopostTemplateMetabox.php:122
+#: src/Premium/Metabox/AutopostTemplateMetabox.php:123
 msgid "Google locations could not be fully loaded at the time of saving. Location settings were not updated. Please reload locations in the business selector and save again."
 msgstr ""
 
@@ -1180,7 +1274,7 @@ msgid "Product short description"
 msgstr ""
 
 #: src/Premium/Mustache/Context/ThirdParty/PremiumWooCommerceContext.php:91
-#: templates/admin/posteditor.php:282
+#: templates/admin/posteditor.php:292
 msgid "Product description"
 msgstr ""
 
@@ -1239,7 +1333,7 @@ msgid "Add new auto-post template"
 msgstr ""
 
 #: src/Premium/PostTypes/PostTypeAutoPostTemplate.php:20
-#: templates/metabox.php:9
+#: templates/metabox.php:13
 msgid "Edit auto-post template"
 msgstr ""
 
@@ -1263,27 +1357,27 @@ msgstr ""
 msgid "No auto-post templates found in the trash"
 msgstr ""
 
-#: src/Premium/Subscribers/CSVAdminPostSubscriber.php:41
+#: src/Premium/Subscribers/CSVAdminPostSubscriber.php:43
 msgid "You do not have permission to do this"
 msgstr ""
 
-#: src/Premium/Subscribers/CSVAdminPostSubscriber.php:49
+#: src/Premium/Subscribers/CSVAdminPostSubscriber.php:55
 msgid "Account"
 msgstr ""
 
-#: src/Premium/Subscribers/CSVAdminPostSubscriber.php:50
+#: src/Premium/Subscribers/CSVAdminPostSubscriber.php:56
 msgid "ID"
 msgstr ""
 
-#: src/Premium/Subscribers/CSVAdminPostSubscriber.php:51
+#: src/Premium/Subscribers/CSVAdminPostSubscriber.php:57
 msgid "Storecode"
 msgstr ""
 
-#: src/Premium/Subscribers/CSVAdminPostSubscriber.php:53
+#: src/Premium/Subscribers/CSVAdminPostSubscriber.php:59
 msgid "State"
 msgstr ""
 
-#: src/Premium/Subscribers/CSVAdminPostSubscriber.php:54
+#: src/Premium/Subscribers/CSVAdminPostSubscriber.php:60
 msgid "URL"
 msgstr ""
 
@@ -1503,11 +1597,11 @@ msgstr ""
 msgid "Campaign tag list navigation"
 msgstr ""
 
-#: src/Premium/Taxonomies/TaxonomyField.php:21
+#: src/Premium/Taxonomies/TaxonomyField.php:22
 msgid "The taxonomy does not exist"
 msgstr ""
 
-#: src/Premium/Taxonomies/TaxonomyField.php:25
+#: src/Premium/Taxonomies/TaxonomyField.php:27
 msgid "Invalid field type"
 msgstr ""
 
@@ -1519,9 +1613,34 @@ msgstr ""
 msgid "No public posts available for preview."
 msgstr ""
 
-#: src/REST/PreviewPostRoute.php:72
+#: src/REST/PreviewPostRoute.php:61
+msgid "Default location is not yet configured"
+msgstr ""
+
+#: src/REST/PreviewPostRoute.php:67
+msgid "Previewing products is currently not supported"
+msgstr ""
+
+#. translators: %s is error message
+#: src/REST/PreviewPostRoute.php:73
 #, php-format
 msgid "Could not generate preview: %s"
+msgstr ""
+
+#: src/Subscriber/AbstractListSubscriber.php:22
+msgid "Parent post does not exist"
+msgstr ""
+
+#: src/Subscriber/AbstractListSubscriber.php:26
+msgid "You do not have permission to view these Google posts"
+msgstr ""
+
+#: src/Subscriber/AbstractListSubscriber.php:35
+msgid "Invalid bulk action"
+msgstr ""
+
+#: src/Subscriber/AbstractListSubscriber.php:43
+msgid "Missing post IDs variable"
 msgstr ""
 
 #. translators: %s is a red notification bullet with the amount of notifications
@@ -1530,85 +1649,94 @@ msgstr ""
 msgid "Post to GMB %s"
 msgstr ""
 
-#: src/Subscriber/AuthenticationAdminPostSubscriber.php:51
+#: src/Subscriber/AuthenticationAdminPostSubscriber.php:52
 msgid "Retry"
 msgstr ""
 
-#: src/Subscriber/AuthenticationAdminPostSubscriber.php:57
-#: src/Subscriber/AuthenticationAdminPostSubscriber.php:91
+#: src/Subscriber/AuthenticationAdminPostSubscriber.php:62
+#: src/Subscriber/AuthenticationAdminPostSubscriber.php:96
 msgid "You do not have permission to add Google accounts"
 msgstr ""
 
 #. translators: %s represents error message
-#: src/Subscriber/AuthenticationAdminPostSubscriber.php:64
+#: src/Subscriber/AuthenticationAdminPostSubscriber.php:69
 #, php-format
 msgid "Could not generate authentication URL: %s"
 msgstr ""
 
-#: src/Subscriber/AuthenticationAdminPostSubscriber.php:73
+#: src/Subscriber/AuthenticationAdminPostSubscriber.php:78
 msgid "You do not have permission to manage connected Google accounts"
 msgstr ""
 
-#: src/Subscriber/AuthenticationAdminPostSubscriber.php:94
+#: src/Subscriber/AuthenticationAdminPostSubscriber.php:93
+#: src/Subscriber/AuthenticationAdminPostSubscriber.php:128
+msgid "Invalid nonce"
+msgstr ""
+
+#: src/Subscriber/AuthenticationAdminPostSubscriber.php:99
 msgid "Did not receive authentication code"
 msgstr ""
 
 #. translators: %s represents error message
-#: src/Subscriber/AuthenticationAdminPostSubscriber.php:100
+#: src/Subscriber/AuthenticationAdminPostSubscriber.php:105
 #, php-format
 msgid "Could not obtain access tokens: %s"
 msgstr ""
 
 #. translators: %s represents error message
-#: src/Subscriber/AuthenticationAdminPostSubscriber.php:108
+#: src/Subscriber/AuthenticationAdminPostSubscriber.php:113
 #, php-format
 msgid "Could not verify Google access token: %s. Is the date & time on your server set correctly?"
 msgstr ""
 
 #. translators: %s represents error message
-#: src/Subscriber/AuthenticationAdminPostSubscriber.php:111
+#: src/Subscriber/AuthenticationAdminPostSubscriber.php:116
 #, php-format
 msgid "Could not verify Google access token: %s"
 msgstr ""
 
-#: src/Subscriber/AuthenticationAdminPostSubscriber.php:130
-msgid "The request was cancelled"
+#: src/Subscriber/AuthenticationAdminPostSubscriber.php:135
+msgid "The request was canceled"
 msgstr ""
 
 #. translators: %s represents error message
-#: src/Subscriber/AuthenticationAdminPostSubscriber.php:134
+#: src/Subscriber/AuthenticationAdminPostSubscriber.php:139
 #, php-format
 msgid "The authorization failed: %s"
 msgstr ""
 
-#: src/Subscriber/CalendarFeedAjaxSubscriber.php:120
+#: src/Subscriber/CalendarFeedAjaxSubscriber.php:122
 msgid ""
 "Post contains errors and possibly hasn't been published to one or more locations.\n"
 "\n"
 "Most recent error:"
 msgstr ""
 
-#: src/Subscriber/CalendarFeedAjaxSubscriber.php:122
+#: src/Subscriber/CalendarFeedAjaxSubscriber.php:124
 msgid "To check errors per location, press \"List created posts\" below"
 msgstr ""
 
-#: src/Subscriber/CalendarFeedAjaxSubscriber.php:129
+#: src/Subscriber/CalendarFeedAjaxSubscriber.php:131
 msgid "Parent"
 msgstr ""
 
-#: src/Subscriber/CalendarFeedAjaxSubscriber.php:131
+#: src/Subscriber/CalendarFeedAjaxSubscriber.php:134
 msgid "Publication date"
 msgstr ""
 
-#: src/Subscriber/CalendarFeedAjaxSubscriber.php:140
+#: src/Subscriber/CalendarFeedAjaxSubscriber.php:143
 msgid "Scheduled deletion date"
 msgstr ""
 
-#: src/Subscriber/CalendarFeedAjaxSubscriber.php:154
+#: src/Subscriber/CalendarFeedAjaxSubscriber.php:150
+msgid "This post was created through an automatic re-post schedule. It will be automatically deleted when the post is next republished following the schedule."
+msgstr ""
+
+#: src/Subscriber/CalendarFeedAjaxSubscriber.php:157
 msgid "Content"
 msgstr ""
 
-#: src/Subscriber/CalendarFeedAjaxSubscriber.php:162
+#: src/Subscriber/CalendarFeedAjaxSubscriber.php:165
 msgid "Go to parent WordPress post"
 msgstr ""
 
@@ -1650,12 +1778,66 @@ msgstr ""
 msgid "7 posts!"
 msgstr ""
 
+#: src/Subscriber/ConditionalNotificationSubscriber.php:83
+#, php-format
+msgid ""
+"Hey %1$s,\n"
+"\n"
+"I noticed you've just created your 7th GMB post through my plugin, awesome!\n"
+"\n"
+"If you like the plugin and have a moment to leave a 5-star rating on the %2$s, that really helps spread the word and move the development forwards!\n"
+"\n"
+"%3$s\n"
+"\n"
+"%4$s\n"
+"%5$s\n"
+"%6$s"
+msgstr ""
+
 #: src/Subscriber/ConditionalNotificationSubscriber.php:99
 msgid "28 posts! Awesome"
 msgstr ""
 
+#: src/Subscriber/ConditionalNotificationSubscriber.php:101
+#, php-format
+msgid ""
+"Hi %1$s,\n"
+"\n"
+"I hope you find my GMB plugin useful! I noticed you've already created 28 GMB posts with it.\n"
+"\n"
+"If you like the plugin and have a moment to leave a 5-star rating on the %2$s, that really helps boost my motivation!\n"
+"\n"
+"Thanks!\n"
+"\n"
+"%3$s\n"
+"\n"
+"%4$s\n"
+"%5$s\n"
+"%6$s"
+msgstr ""
+
 #: src/Subscriber/ConditionalNotificationSubscriber.php:117
 msgid "Wow! 100 posts!"
+msgstr ""
+
+#: src/Subscriber/ConditionalNotificationSubscriber.php:119
+#, php-format
+msgid ""
+"Hi %1$s,\n"
+"\n"
+"You've just published your 100th GMB post through the Post to Google My Business plugin, awesome!\n"
+"\n"
+"If you find the plugin useful and have a moment to leave a 5-star rating on the %2$s, you'd do me a BIG favour and it really motivates me to continue adding awesome features!\n"
+"\n"
+"Don't worry, this will be the last time I bother you about it.\n"
+"\n"
+"Thanks!\n"
+"\n"
+"%3$s\n"
+"\n"
+"%4$s\n"
+"%5$s\n"
+"%6$s"
 msgstr ""
 
 #: src/Subscriber/ConditionalNotificationSubscriber.php:144
@@ -1667,11 +1849,23 @@ msgstr ""
 msgid "Getting started with Post to Google My Business"
 msgstr ""
 
+#: src/Subscriber/ConditionalNotificationSubscriber.php:152
+#, php-format
+msgid ""
+"Hi %1$s,\n"
+"\n"
+"Thanks for installing Post to Google My Business! To get started, connect the plugin to your Google account on the %4$s.\n"
+"\n"
+"Need help? Check out the %2$s\n"
+"\n"
+"%3$s"
+msgstr ""
+
 #: src/Subscriber/ConditionalNotificationSubscriber.php:157
 msgid "tutorial video"
 msgstr ""
 
-#: src/Subscriber/PostSubmitBoxSubscriber.php:110
+#: src/Subscriber/PostSubmitBoxSubscriber.php:111
 msgid "Auto-post to GMB on Publish/Update"
 msgstr ""
 
@@ -1698,6 +1892,18 @@ msgstr ""
 #: src/Upgrader/Upgrade_2_2_11.php:34
 #: src/Upgrader/Upgrade_3_0_0.php:301
 msgid "Thanks for updating Post to Google My Business!"
+msgstr ""
+
+#: src/Upgrader/Upgrade_2_2_11.php:36
+#, php-format
+msgid ""
+"Hi %1$s,\n"
+"\n"
+"Thanks for updating Post to Google My Business to the latest version. I've added this new dashboard section, check out the new features section below!\n"
+"\n"
+"If you're enjoying the plugin and have a moment to %2$s, that's really appreciated and really helps me move the plugin forward.\n"
+"\n"
+"%3$s"
 msgstr ""
 
 #: src/Upgrader/Upgrade_2_2_11.php:41
@@ -1739,6 +1945,10 @@ msgstr ""
 
 #: src/Upgrader/Upgrade_2_2_11.php:87
 msgid "COVID-19 alert/update post support"
+msgstr ""
+
+#: src/Upgrader/Upgrade_2_2_11.php:88
+msgid "A very effective way to keep your customers up-to-date on any changes to your business due to the corona virus (COVID-19)"
 msgstr ""
 
 #: src/Upgrader/Upgrade_3_0_0.php:71
@@ -1827,7 +2037,7 @@ msgid ""
 msgstr ""
 
 #: src/Upgrader/Upgrade_3_1_6.php:35
-#: templates/admin/posteditor.php:64
+#: templates/admin/posteditor.php:74
 msgid "Product Sync for GBP"
 msgstr ""
 
@@ -1896,216 +2106,224 @@ msgstr ""
 msgid "here"
 msgstr ""
 
-#: templates/admin/autopost_template.php:2
+#: src/Vendor/WeDevsSettingsAPI.php:372
+msgid "Choose File"
+msgstr ""
+
+#: templates/admin/autopost_template.php:4
 msgctxt "Link to settings page"
 msgid "the auto-post settings"
 msgstr ""
 
-#: templates/admin/autopost_template.php:7
+#: templates/admin/autopost_template.php:9
 msgid "Multiple auto-post templates are a Post to Google My Business \"Professional\" feature"
 msgstr ""
 
 #. translators: %s is link to the auto-post template settings page "the auto-post settings"
-#: templates/admin/autopost_template.php:12
+#: templates/admin/autopost_template.php:14
 #, php-format
 msgid "You can modify the default auto-post template in %s."
 msgstr ""
 
-#: templates/admin/autopost_template.php:16
-#: templates/admin/postcampaigns.php:3
+#: templates/admin/autopost_template.php:18
+#: templates/admin/postcampaigns.php:6
 msgid "Post campaigns screenshot"
 msgstr ""
 
-#: templates/admin/autopost_template.php:18
+#: templates/admin/autopost_template.php:20
 msgid "Post to Google my Business Professional lets you:"
 msgstr ""
 
-#: templates/admin/autopost_template.php:20
+#: templates/admin/autopost_template.php:22
 msgid "Create multiple auto-post templates for different types of content"
 msgstr ""
 
-#: templates/admin/autopost_template.php:21
+#: templates/admin/autopost_template.php:23
 msgid "Assign auto-post templates to specific post types"
 msgstr ""
 
-#: templates/admin/autopost_template.php:22
+#: templates/admin/autopost_template.php:24
 msgid "Pick an auto-post template before publishing"
 msgstr ""
 
-#: templates/admin/autopost_template.php:23
+#: templates/admin/autopost_template.php:25
 msgid "Publish posts to multiple locations at once"
 msgstr ""
 
-#: templates/admin/dashboard.php:7
+#: templates/admin/dashboard.php:11
 msgid "Post to Google My Business dashboard"
 msgstr ""
 
 #. translators: %s is the amount of notifications in a styled html component
-#: templates/admin/dashboard.php:15
+#: templates/admin/dashboard.php:19
 #, php-format
 msgid "Notifications (%s)"
 msgstr ""
 
 #. translators: %s is the amount of new features (count) in a styled html component
-#: templates/admin/dashboard.php:33
+#: templates/admin/dashboard.php:37
 #, php-format
 msgid "New features (%s)"
 msgstr ""
 
-#: templates/admin/dashboard.php:54
+#: templates/admin/dashboard.php:58
 msgid "Calendar"
 msgstr ""
 
-#: templates/admin/postcampaigns.php:2
+#: templates/admin/postcampaigns.php:5
 msgid "Post Campaigns are a Post to Google My Business \"Agency\" feature"
 msgstr ""
 
-#: templates/admin/postcampaigns.php:4
+#: templates/admin/postcampaigns.php:7
 msgid "Manage & schedule your own, or your clients' Google My Business posts from a single location, without being tied to a specific WordPress post or page."
 msgstr ""
 
-#: templates/admin/postcampaigns.php:6
+#: templates/admin/postcampaigns.php:9
 msgid "Post to Google my Business for Agencies lets you:"
 msgstr ""
 
-#: templates/admin/postcampaigns.php:8
-#: templates/admin/settings.php:22
-msgid "Connect <strong>multiple</strong> Google accounts to a single website"
+#. translators: %1$s opens bold text, %2$s closes it.
+#: templates/admin/postcampaigns.php:14
+#: templates/admin/settings.php:45
+#, php-format
+msgid "Connect %1$smultiple%2$s Google accounts to a single website"
 msgstr ""
 
-#: templates/admin/postcampaigns.php:9
-#: templates/admin/settings.php:23
+#: templates/admin/postcampaigns.php:19
+#: templates/admin/settings.php:50
 msgid "Assign accounts & GMB locations to specific WordPress users (and hide others)"
 msgstr ""
 
-#: templates/admin/postcampaigns.php:10
-#: templates/admin/settings.php:24
+#: templates/admin/postcampaigns.php:20
+#: templates/admin/settings.php:51
 msgid "Let your users add &amp; manage their own Google accounts"
 msgstr ""
 
-#: templates/admin/posteditor.php:50
+#: templates/admin/posteditor.php:53
 msgid "Products are a Post to Google My Business Premium feature"
 msgstr ""
 
-#: templates/admin/posteditor.php:52
-msgid "Because products require a proprietary authentication method, they are not available in the free version of the plugin. Upgrade to <strong>any</strong> of the Premium versions of Post to Google My Business to (automatically) publish your products to your Google Business Profile."
+#. translators: %1$s opens bold text, %2$s closes it.
+#: templates/admin/posteditor.php:58
+#, php-format
+msgid "Because products require a proprietary authentication method, they are not available in the free version of the plugin. Upgrade to %1$sany%2$s of the Premium versions of Post to Google My Business to (automatically) publish your products to your Google Business Profile."
 msgstr ""
 
 #. translators: %s is link to Product Sync for GBP plugin
-#: templates/admin/posteditor.php:66
+#: templates/admin/posteditor.php:76
 #, php-format
 msgid "Using WooCommerce? Check out my new plugin: %s. It makes it super easy to sync your entire WooCommerce product catalog directly to your Google Business Profile."
 msgstr ""
 
-#: templates/admin/posteditor.php:76
+#: templates/admin/posteditor.php:86
 msgid "the guide"
 msgstr ""
 
 #. translators: %s is link to configuration guide, anchor text: "the guide"
-#: templates/admin/posteditor.php:78
+#: templates/admin/posteditor.php:88
 #, php-format
 msgid "Additional configuration is required for publishing products. Please check %s."
 msgstr ""
 
-#: templates/admin/posteditor.php:87
+#: templates/admin/posteditor.php:97
 msgid "Post image/video"
 msgstr ""
 
-#: templates/admin/posteditor.php:96
+#: templates/admin/posteditor.php:106
 msgid "JPG or PNG, 720x540px minimum size"
 msgstr ""
 
-#: templates/admin/posteditor.php:102
+#: templates/admin/posteditor.php:112
 msgid "Post text"
 msgstr ""
 
-#: templates/admin/posteditor.php:111
-#: templates/admin/posteditor.php:290
+#: templates/admin/posteditor.php:121
+#: templates/admin/posteditor.php:300
 msgid "Characters:"
 msgstr ""
 
-#: templates/admin/posteditor.php:113
-#: templates/admin/posteditor.php:292
+#: templates/admin/posteditor.php:123
+#: templates/admin/posteditor.php:302
 msgid "Word count:"
 msgstr ""
 
-#: templates/admin/posteditor.php:116
-#: templates/admin/posteditor.php:295
+#: templates/admin/posteditor.php:126
+#: templates/admin/posteditor.php:305
 msgid "Insert dynamic data"
 msgstr ""
 
-#: templates/admin/posteditor.php:122
+#: templates/admin/posteditor.php:132
 msgid "Check out template guide"
 msgstr ""
 
 #. translators: %s gets replaced by the link to the support page with available dynamic tags that can be used
-#: templates/admin/posteditor.php:124
+#: templates/admin/posteditor.php:134
 #, php-format
 msgid "The text that should appear on your post. Recommended 150-300 characters. 80 characters show in the Google Search results. 1500 characters maximum. %s"
 msgstr ""
 
-#: templates/admin/posteditor.php:134
+#: templates/admin/posteditor.php:144
 msgid "Event title"
 msgstr ""
 
-#: templates/admin/posteditor.php:145
+#: templates/admin/posteditor.php:155
 msgid "All day event (time will be ignored)"
 msgstr ""
 
-#: templates/admin/posteditor.php:150
+#: templates/admin/posteditor.php:160
 msgid "Start date"
 msgstr ""
 
-#: templates/admin/posteditor.php:162
+#: templates/admin/posteditor.php:172
 msgid "End date"
 msgstr ""
 
-#: templates/admin/posteditor.php:177
+#: templates/admin/posteditor.php:187
 msgid "Offer title"
 msgstr ""
 
-#: templates/admin/posteditor.php:184
+#: templates/admin/posteditor.php:194
 msgid "Example: 20% off in store or online"
 msgstr ""
 
-#: templates/admin/posteditor.php:189
+#: templates/admin/posteditor.php:199
 msgid "Coupon code (optional)"
 msgstr ""
 
-#: templates/admin/posteditor.php:199
+#: templates/admin/posteditor.php:209
 msgid "Link to redeem offer (optional)"
 msgstr ""
 
-#: templates/admin/posteditor.php:209
+#: templates/admin/posteditor.php:219
 msgid "Terms and conditions (optional)"
 msgstr ""
 
-#: templates/admin/posteditor.php:239
+#: templates/admin/posteditor.php:249
 msgid "Product name"
 msgstr ""
 
-#: templates/admin/posteditor.php:241
+#: templates/admin/posteditor.php:251
 msgid "Product Name"
 msgstr ""
 
-#: templates/admin/posteditor.php:245
+#: templates/admin/posteditor.php:255
 msgid "Category"
 msgstr ""
 
-#: templates/admin/posteditor.php:248
+#: templates/admin/posteditor.php:258
 msgid "Custom"
 msgstr ""
 
-#: templates/admin/posteditor.php:249
+#: templates/admin/posteditor.php:259
 msgid "Use WordPress/WooCommerce parent category name"
 msgstr ""
 
-#: templates/admin/posteditor.php:253
+#: templates/admin/posteditor.php:263
 msgid "Custom category..."
 msgstr ""
 
-#: templates/admin/posteditor.php:258
-#: templates/admin/posteditor.php:262
+#: templates/admin/posteditor.php:268
+#: templates/admin/posteditor.php:272
 #: js/premium/aptemplate_metabox.js:5
 #: js/premium/metabox.js:5
 #: js/premium/settings.js:5
@@ -2113,35 +2331,35 @@ msgstr ""
 msgid "Price"
 msgstr ""
 
-#: templates/admin/posteditor.php:263
+#: templates/admin/posteditor.php:273
 msgid "Max"
 msgstr ""
 
-#: templates/admin/posteditor.php:266
+#: templates/admin/posteditor.php:276
 msgid "Range"
 msgstr ""
 
-#: templates/admin/posteditor.php:267
+#: templates/admin/posteditor.php:277
 msgid "Format: 123.45"
 msgstr ""
 
-#: templates/admin/posteditor.php:297
+#: templates/admin/posteditor.php:307
 msgid "Description for the product. 1000 characters maximum."
 msgstr ""
 
-#: templates/admin/posteditor.php:306
+#: templates/admin/posteditor.php:316
 msgid "Add a button (optional)"
 msgstr ""
 
-#: templates/admin/posteditor.php:314
+#: templates/admin/posteditor.php:324
 msgid "None"
 msgstr ""
 
-#: templates/admin/posteditor.php:317
+#: templates/admin/posteditor.php:327
 msgid "Visit site"
 msgstr ""
 
-#: templates/admin/posteditor.php:319
+#: templates/admin/posteditor.php:329
 #: js/metabox.js:1
 #: js/premium/aptemplate_metabox.js:1
 #: js/premium/metabox.js:1
@@ -2151,7 +2369,7 @@ msgstr ""
 msgid "Book"
 msgstr ""
 
-#: templates/admin/posteditor.php:320
+#: templates/admin/posteditor.php:330
 #: js/metabox.js:1
 #: js/premium/aptemplate_metabox.js:1
 #: js/premium/metabox.js:1
@@ -2161,7 +2379,7 @@ msgstr ""
 msgid "Order online"
 msgstr ""
 
-#: templates/admin/posteditor.php:321
+#: templates/admin/posteditor.php:331
 #: js/metabox.js:1
 #: js/premium/aptemplate_metabox.js:1
 #: js/premium/metabox.js:1
@@ -2171,7 +2389,7 @@ msgstr ""
 msgid "Buy"
 msgstr ""
 
-#: templates/admin/posteditor.php:323
+#: templates/admin/posteditor.php:333
 #: js/metabox.js:1
 #: js/premium/aptemplate_metabox.js:1
 #: js/premium/metabox.js:1
@@ -2181,137 +2399,145 @@ msgstr ""
 msgid "Sign up"
 msgstr ""
 
-#: templates/admin/posteditor.php:324
+#: templates/admin/posteditor.php:334
 msgid "Call now (uses primary phone number of business)"
 msgstr ""
 
-#: templates/admin/posteditor.php:369
+#: templates/admin/posteditor.php:379
 msgid "Optional. Where the user should go when clicking the button. Leave at default ({{post.url}}) to send them to your newly created WordPress post."
 msgstr ""
 
-#: templates/admin/posteditor.php:378
+#: templates/admin/posteditor.php:388
 msgid "Post to location(s)"
 msgstr ""
 
-#: templates/admin/posteditor.php:395
+#: templates/admin/posteditor.php:405
 msgid "Advanced post settings"
 msgstr ""
 
-#: templates/admin/posteditor.php:396
+#: templates/admin/posteditor.php:406
 msgid "Restore default template"
 msgstr ""
 
-#: templates/admin/posteditor.php:406
+#: templates/admin/posteditor.php:416
 msgid "Image settings"
 msgstr ""
 
-#: templates/admin/posteditor.php:412
+#: templates/admin/posteditor.php:422
 msgid "Fetch image from post content"
 msgstr ""
 
-#: templates/admin/posteditor.php:415
+#: templates/admin/posteditor.php:425
 msgid "Try to get an image from the post content (when no custom image is set). This takes priority over the featured image."
 msgstr ""
 
-#: templates/admin/posteditor.php:419
+#: templates/admin/posteditor.php:429
 msgid "Use Featured Image as GMB post image"
 msgstr ""
 
-#: templates/admin/posteditor.php:422
+#: templates/admin/posteditor.php:432
 msgid "Use the Featured Image as GMB Post image (when no custom image is set)"
 msgstr ""
 
-#: templates/admin/posteditor.php:427
+#: templates/admin/posteditor.php:437
 msgid "Links"
 msgstr ""
 
-#: templates/admin/posteditor.php:433
+#: templates/admin/posteditor.php:443
 msgid "Hide"
 msgstr ""
 
-#: templates/admin/posteditor.php:438
+#: templates/admin/posteditor.php:448
 msgid "Inline"
 msgstr ""
 
-#: templates/admin/posteditor.php:443
+#: templates/admin/posteditor.php:453
 msgid "Next line"
 msgstr ""
 
-#: templates/admin/posteditor.php:448
+#: templates/admin/posteditor.php:458
 msgid "Table of links (at the end of the post)"
 msgstr ""
 
-#: templates/admin/posteditor.php:451
+#: templates/admin/posteditor.php:461
 msgid "How the plugin should handle hyperlinks in the content"
 msgstr ""
 
-#: templates/admin/posteditor.php:462
+#: templates/admin/posteditor.php:469
+msgid "Schedule your Google My Business posts, automatically repost them at specified interval, and pick one or more locations to post to. And many more features!"
+msgstr ""
+
+#: templates/admin/posteditor.php:472
 msgid "Upgrade now!"
 msgstr ""
 
-#: templates/admin/posteditor.php:477
+#: templates/admin/posteditor.php:487
 #: js/premium/metabox.js:5
 #: js_src/premium/metabox-premium.js:37
 msgid "Schedule post"
 msgstr ""
 
-#: templates/admin/posteditor.php:487
+#: templates/admin/posteditor.php:497
 msgid "When the post should be first published"
 msgstr ""
 
-#: templates/admin/posteditor.php:499
+#: templates/admin/posteditor.php:509
 msgid "Automatic repost"
 msgstr ""
 
-#: templates/admin/posteditor.php:509
+#: templates/admin/posteditor.php:519
 msgid "Stop after"
 msgstr ""
 
-#: templates/admin/posteditor.php:513
+#: templates/admin/posteditor.php:523
 msgid "Never"
 msgstr ""
 
-#: templates/admin/posteditor.php:515
+#: templates/admin/posteditor.php:525
 msgid "Date"
 msgstr ""
 
-#: templates/admin/posteditor.php:517
+#: templates/admin/posteditor.php:527
 msgid "Executions"
 msgstr ""
 
-#: templates/admin/posteditor.php:530
+#: templates/admin/posteditor.php:540
 msgid "executions"
 msgstr ""
 
-#: templates/admin/posteditor.php:533
+#: templates/admin/posteditor.php:543
 msgid "Automatically re-publish the post and delete the previous one based on this schedule"
 msgstr ""
 
-#: templates/admin/posteditor.php:549
+#: templates/admin/posteditor.php:559
 msgid "Cancel"
 msgstr ""
 
-#: templates/admin/posteditor.php:551
+#: templates/admin/posteditor.php:561
 #: js/metabox.js:1
 #: js/premium/metabox.js:1
 #: js_src/admin/metabox.js:361
 msgid "Save draft"
 msgstr ""
 
-#: templates/admin/posteditor.php:555
+#: templates/admin/posteditor.php:565
 msgid "Publish Now"
 msgstr ""
 
-#: templates/admin/settings.php:7
+#: templates/admin/settings.php:11
 msgid "Thanks for choosing Post to Google My Business! The easiest and most versatile Google My Business plugin for WordPress."
 msgstr ""
 
-#: templates/admin/settings.php:8
-msgid "Need help getting started? Check out the <a target=\"_blank\" href=\"https://tycoonmedia.net/gmb-tutorial-video/\">tutorial video</a>"
+#. translators: %1$s opens the tutorial video link, %2$s closes it.
+#: templates/admin/settings.php:15
+#, php-format
+msgid "Need help getting started? Check out the %1$stutorial video%2$s"
 msgstr ""
 
-#: templates/admin/settings.php:19
-msgid "Upgrade to the <strong>Agency</strong> plan of <i>Post to Google My Business</i> to handle multiple Google accounts within a single installation of the plugin. With Post to Google My Business for Agencies, you can:"
+#. translators: %1$s and %2$s open and close bold text; %3$s and %4$s open and close italic text.
+#: templates/admin/settings.php:33
+#, php-format
+msgid "Upgrade to the %1$sAgency%2$s plan of %3$sPost to Google My Business%4$s to handle multiple Google accounts within a single installation of the plugin. With Post to Google My Business for Agencies, you can:"
 msgstr ""
 
 #: templates/admin/variablebrowser.php:11
@@ -2351,8 +2577,8 @@ msgstr ""
 msgid "Close"
 msgstr ""
 
-#: templates/metabox.php:10
-#: templates/metabox.php:13
+#: templates/metabox.php:14
+#: templates/metabox.php:17
 msgid "New GMB Post"
 msgstr ""
 
@@ -2374,7 +2600,7 @@ msgstr ""
 
 #: js/metabox.js:1
 #: js/premium/metabox.js:1
-#: js_src/admin/components/SubPostListTable.js:220
+#: js_src/admin/components/SubPostListTable.js:250
 msgid "Refreshing post statuses..."
 msgstr ""
 

@@ -71,12 +71,16 @@ class DashboardPage extends AbstractPage implements EnqueuesScriptsInterface, Aj
 	}
 
     public function ajax_delete_notification(){
-        if(!current_user_can('manage_options') || !wp_verify_nonce($_REQUEST['nonce'], 'dashboard_nonce')){
+        check_ajax_referer('dashboard_nonce', 'nonce');
+        if(
+                !current_user_can('manage_options') ||
+                !isset($_REQUEST['identifier'], $_REQUEST['section'])
+        ) {
             wp_send_json_error();
         }
 	    $identifier = sanitize_key($_REQUEST['identifier']);
 	    $section = sanitize_key($_REQUEST['section']);
-	    $ignore = isset($_REQUEST['ignore']) ? json_decode($_REQUEST['ignore']) : false;
+	    $ignore = isset($_REQUEST['ignore']) ? rest_sanitize_boolean(wp_unslash($_REQUEST['ignore'])) : false;
 	    $this->notification_manager->delete_notification($section, $identifier, $ignore);
 	    wp_send_json_success();
     }
@@ -87,11 +91,11 @@ class DashboardPage extends AbstractPage implements EnqueuesScriptsInterface, Aj
 		foreach($this->notification_manager->get_notifications(self::NOTIFICATION_SECTION) as $identifier => $data){
 			$notification = new \PGMB\Notifications\BasicNotification(self::NOTIFICATION_SECTION, $identifier, $data);
 			?>
-			<div class="pgmb-message pgmb-notification" data-section="<?php echo self::NOTIFICATION_SECTION; ?>" data-identifier="<?php echo $identifier; ?>">
-				<button type="button" class="notice-dismiss mbp-notice-dismiss"><span class="screen-reader-text"><?php _e("Dismiss this notice.", "post-to-google-my-business");?></span></button>
-				<img src="<?php echo $this->plugin_url.$notification->get_image(); ?>" alt="<?php echo $notification->get_alt(); ?>" />
-				<h3><?php echo $notification->get_title(); ?></h3>
-				<?php echo $notification->get_text(); ?>
+			<div class="pgmb-message pgmb-notification" data-section="<?php echo esc_attr(self::NOTIFICATION_SECTION); ?>" data-identifier="<?php echo esc_attr($identifier); ?>">
+				<button type="button" class="notice-dismiss mbp-notice-dismiss"><span class="screen-reader-text"><?php esc_html_e("Dismiss this notice.", "post-to-google-my-business");?></span></button>
+				<img src="<?php echo esc_url($this->plugin_url.$notification->get_image()); ?>" alt="<?php echo esc_attr($notification->get_alt()); ?>" />
+				<h3><?php echo esc_html($notification->get_title()); ?></h3>
+				<?php echo wp_kses_post($notification->get_text()); ?>
 				<div class="clear"></div>
 			</div>
 			<?php
@@ -102,11 +106,11 @@ class DashboardPage extends AbstractPage implements EnqueuesScriptsInterface, Aj
 		foreach($this->notification_manager->get_notifications(self::NEW_FEATURES_SECTION) as $identifier => $data){
 			$new_feature = new \PGMB\Notifications\FeatureNotification(self::NEW_FEATURES_SECTION, $identifier, $data);
 			?>
-			<div class="pgmb-message pgmb-new-feature" data-section="<?php echo self::NEW_FEATURES_SECTION; ?>" data-identifier="<?php echo $identifier; ?>">
-				<button type="button" class="notice-dismiss mbp-notice-dismiss"><span class="screen-reader-text"><?php _e("Dismiss this notice.", "post-to-google-my-business");?></span></button>
-				<h3><?php echo $new_feature->get_title(); ?></h3>
-				<img src="<?php echo $this->plugin_url.$new_feature->get_image(); ?>" alt="<?php echo $new_feature->get_alt(); ?>" />
-				<?php echo $new_feature->get_text(); ?>
+			<div class="pgmb-message pgmb-new-feature" data-section="<?php echo esc_attr(self::NEW_FEATURES_SECTION); ?>" data-identifier="<?php echo esc_attr($identifier); ?>">
+				<button type="button" class="notice-dismiss mbp-notice-dismiss"><span class="screen-reader-text"><?php esc_html_e("Dismiss this notice.", "post-to-google-my-business");?></span></button>
+				<h3><?php echo esc_html($new_feature->get_title()); ?></h3>
+				<img src="<?php echo esc_url($this->plugin_url.$new_feature->get_image()); ?>" alt="<?php echo esc_attr($new_feature->get_alt()); ?>" />
+				<?php echo wp_kses_post($new_feature->get_text()); ?>
 			</div>
 			<?php
 		}

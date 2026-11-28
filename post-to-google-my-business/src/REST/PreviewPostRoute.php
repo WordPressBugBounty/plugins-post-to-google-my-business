@@ -58,17 +58,18 @@ class PreviewPostRoute implements RouteInterface {
 		try{
 			$parsed_form_fields = $this->form_field_parser->sanitize_from_form($field_name);
 			if(empty($this->default_location) || !is_array($this->default_location)){
-				throw new Exception(__('Default location is not yet configured', 'post-to-google-google-my-business'));
+				throw new Exception(__('Default location is not yet configured', 'post-to-google-my-business'));
 			}
 			$location_name = reset($this->default_location);
 			$location = $this->location_cache_repository->get_location_by_google_id(NormalizeLocationName::from_with_account($location_name)->without_account_id());
 
 			if($parsed_form_fields->get_topic_type() === 'PRODUCT'){
-				throw new Exception(__('Previewing products is currently not supported', 'post-to-google-google-my-business'));
+				throw new Exception(__('Previewing products is currently not supported', 'post-to-google-my-business'));
 			}
 
 			$response = $parsed_form_fields->getLocalPost($location, $for_post_id);
 		}catch(\Exception $e){
+			/* translators: %s is error message */
 			$response = new \WP_Error('preview_error', sprintf(__('Could not generate preview: %s', 'post-to-google-my-business'), $e->getMessage()));
 		}
 

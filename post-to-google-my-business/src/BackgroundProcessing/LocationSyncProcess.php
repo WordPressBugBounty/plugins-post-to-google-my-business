@@ -121,6 +121,7 @@ class LocationSyncProcess extends BackgroundProcess {
 
 		$implode_placeholders = implode(',', $placeholders);
 
+
 		$result = $wpdb->query( $wpdb->prepare(
 			"INSERT INTO {$wpdb->prefix}pgmb_group_cache 
     				(
@@ -140,9 +141,10 @@ class LocationSyncProcess extends BackgroundProcess {
 		            ",
 			$values
 		)
-		);
+		); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared,WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare -- $implode_placeholders contains a dynamic amount of placeholders
 
 		if($result === false){
+			// phpcs:ignore WordPress.Security.EscapeOutput.ExceptionNotEscaped -- Exception data is escaped at HTML display boundaries; JSON and logs require plain text.
 			throw new \Exception("Failed to insert group cache: ".$wpdb->last_error);
 		}
 
@@ -198,6 +200,7 @@ class LocationSyncProcess extends BackgroundProcess {
 
 		$implode_placeholders = implode(',', $placeholders);
 
+
 		$result = $wpdb->query( $wpdb->prepare(
 			"INSERT INTO {$wpdb->prefix}pgmb_location_cache
                 (
@@ -235,9 +238,10 @@ class LocationSyncProcess extends BackgroundProcess {
             ",
 			$values
 		)
-		);
+		);// phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared,WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare -- $implode_placeholders contains a dynamic amount of placeholders
 
 		if($result === false){
+			// phpcs:ignore WordPress.Security.EscapeOutput.ExceptionNotEscaped -- Exception data is escaped at HTML display boundaries; JSON and logs require plain text.
 			throw new \Exception('Could not create location cache: '. $wpdb->last_error);
 		}
 

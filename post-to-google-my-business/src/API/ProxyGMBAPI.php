@@ -11,7 +11,7 @@ class ProxyGMBAPI extends GoogleMyBusiness {
 		$license = mbp_fs()->_get_license();
 		if(!$license){ return false; }
 
-		$nonce = date('Y-m-d');
+		$nonce = gmdate('Y-m-d');
 		$pk_hash = hash('sha512', $license->secret_key.'|'.$nonce);
 		return base64_encode($pk_hash.'|'.$nonce);
 	}

@@ -11,7 +11,7 @@ use PGMB\EventManagement\SubscriberInterface;
 use PGMB\PostTypes\GooglePostEntity;
 use PGMB\PostTypes\GooglePostEntityRepository;
 
-class PostEntityListAjaxSubscriber implements SubscriberInterface {
+class PostEntityListAjaxSubscriber extends AbstractListSubscriber {
 
 	/**
 	 * @var GooglePostEntityRepository
@@ -42,10 +42,11 @@ class PostEntityListAjaxSubscriber implements SubscriberInterface {
 		];
 	}
 
-	public function list_display(){
-		check_ajax_referer( 'pgmb_subpost_table_fetch', 'ajax_list_table_nonce', true );
 
-		$parent_post_id = (int)$_REQUEST['parent_id'];
+
+
+	public function list_display(){
+		$parent_post_id = $this->verify_request();
 
 		$wp_list_table = new GooglePostEntityListTable( $parent_post_id, $this->repository, $this->location_repository );
 		$wp_list_table->prepare_items();
@@ -53,31 +54,23 @@ class PostEntityListAjaxSubscriber implements SubscriberInterface {
 		ob_start();
 		$wp_list_table->display();
 		$display = ob_get_clean();
-
-		die(
-
-		json_encode(array(
-
+		wp_send_json_success([
 			"display" => $display
-
-		))
-
-		);
+		]);
 	}
 
 	public function list_update(){
-		$parent_post_id = (int)$_REQUEST['parent_id'];
+		$parent_post_id = $this->verify_request();
+
 		$entity_list_table = new GooglePostEntityListTable( $parent_post_id, $this->repository, $this->location_repository );
 		$entity_list_table->ajax_response();
 	}
 
 	public function handle_bulk_action(){
-		check_ajax_referer( 'pgmb_subpost_table_fetch', 'ajax_list_table_nonce', true );
+		$bulk_action = $this->verify_bulk_action();
 
-		$bulk_action = sanitize_text_field($_REQUEST['bulk_action']);
-
-		$ids = $_REQUEST['post_ids'];
-		if(!is_array($ids) || empty($ids)){
+		$ids = $this->verify_ids();
+		if(!$ids){
 			return;
 		}
 
@@ -106,8 +99,7 @@ class PostEntityListAjaxSubscriber implements SubscriberInterface {
 	}
 
 	public function check_status(){
-		check_ajax_referer( 'pgmb_subpost_table_fetch', 'ajax_list_table_nonce', true );
-
+		$this->verify_request();
 		wp_send_json(['busy' => $this->background_process->is_processing()]);
 	}
 }

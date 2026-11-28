@@ -17,6 +17,7 @@ class TimeOfDay extends AbstractGoogleJsonObject {
 
 	public function setHours($hours){
 		if(!is_numeric($hours) || $hours < 0 || $hours > 23){
+			// phpcs:ignore WordPress.Security.EscapeOutput.ExceptionNotEscaped -- Exception data is escaped at HTML display boundaries; JSON and logs require plain text.
 			throw new InvalidArgumentException(__('Hour should be from 0 to 23', 'post-to-google-my-business'));
 		}
 		$this->jsonOutput['hours'] = $this->hours = $hours;
@@ -24,6 +25,7 @@ class TimeOfDay extends AbstractGoogleJsonObject {
 
 	public function setMinutes($minutes){
 		if(!is_numeric($minutes) || $minutes < 0 || $minutes > 59){
+			// phpcs:ignore WordPress.Security.EscapeOutput.ExceptionNotEscaped -- Exception data is escaped at HTML display boundaries; JSON and logs require plain text.
 			throw new InvalidArgumentException(__('Minutes should be between 0 and 59', 'post-to-google-my-business'));
 		}
 		$this->jsonOutput['minutes'] = $this->minutes = $minutes;
@@ -31,6 +33,7 @@ class TimeOfDay extends AbstractGoogleJsonObject {
 
 	public function setSeconds($seconds){
 		if(!is_numeric($seconds) || $seconds < 0 || $seconds > 59){
+			// phpcs:ignore WordPress.Security.EscapeOutput.ExceptionNotEscaped -- Exception data is escaped at HTML display boundaries; JSON and logs require plain text.
 			throw new InvalidArgumentException(__('Seconds should be between 0 and 59', 'post-to-google-my-business'));
 		}
 		$this->jsonOutput['seconds'] = $this->seconds = $seconds;
@@ -38,6 +41,7 @@ class TimeOfDay extends AbstractGoogleJsonObject {
 
 	public function setNanos($nanos){
 		if(!is_numeric($nanos) || $nanos < 0 || $nanos > 999999999){
+			// phpcs:ignore WordPress.Security.EscapeOutput.ExceptionNotEscaped -- Exception data is escaped at HTML display boundaries; JSON and logs require plain text.
 			throw new InvalidArgumentException(__('Nanos should be between 0 and 999,999,999', 'post-to-google-my-business'));
 		}
 		$this->jsonOutput['nanos'] = $this->nanos = $nanos;

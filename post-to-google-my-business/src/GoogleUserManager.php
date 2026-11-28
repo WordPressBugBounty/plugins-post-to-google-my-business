@@ -41,14 +41,15 @@ class GoogleUserManager {
 
 		if (is_wp_error($response)) {
 			/* translators: %s represents error message */
-			throw new \Exception(sprintf(__('Unable to retrieve public keys from Google: %s', 'post-to-google-my-business'), esc_html($response->get_error_message())));
+			throw new \Exception(sprintf(__('Unable to retrieve public keys from Google: %s', 'post-to-google-my-business'), esc_html($response->get_error_message()))); // phpcs:ignore WordPress.Security.EscapeOutput.ExceptionNotEscaped -- Exception data is escaped at HTML display boundaries; JSON and logs require plain text.
 		}
 
 		$http_code = wp_remote_retrieve_response_code($response);
 		if ($http_code !== 200) {
 			throw new \Exception(sprintf(
 				/* translators: %1$d represents status code, %2$s is response body */
-				__('Unexpected HTTP response code (%1$d) from Google: %2$s', 'post-to-google-my-business'),
+				__('Unexpected HTTP response code (%1$d) from Google: %2$s', 'post-to-google-my-business'), // phpcs:ignore WordPress.Security.EscapeOutput.ExceptionNotEscaped -- Exception data is escaped at HTML display boundaries; JSON and logs require plain text.
+				// phpcs:ignore WordPress.Security.EscapeOutput.ExceptionNotEscaped -- Exception data is escaped at HTML display boundaries; JSON and logs require plain text.
 				$http_code,
 				'<pre>' . esc_html(print_r($response, true)) . '</pre>'
 			));
@@ -56,6 +57,7 @@ class GoogleUserManager {
 
 		$expires_header = wp_remote_retrieve_header($response, 'expires');
 		if (!$expires_header) {
+			// phpcs:ignore WordPress.Security.EscapeOutput.ExceptionNotEscaped -- Exception data is escaped at HTML display boundaries; JSON and logs require plain text.
 			throw new \Exception(__('Missing "expires" header in Google response.', 'post-to-google-my-business'));
 		}
 
@@ -64,6 +66,7 @@ class GoogleUserManager {
 			$now = new DateTime();
 			$expires_in_seconds = max(0, $expires->getTimestamp() - $now->getTimestamp() - 20); // Subtract 20s for safety
 		} catch (Exception $e) {
+			// phpcs:ignore WordPress.Security.EscapeOutput.ExceptionNotEscaped -- Exception data is escaped at HTML display boundaries; JSON and logs require plain text.
 			throw new \Exception(__('Invalid "expires" header format in Google response.', 'post-to-google-my-business'));
 		}
 
@@ -71,12 +74,13 @@ class GoogleUserManager {
 		if (json_last_error() !== JSON_ERROR_NONE) {
 			throw new \Exception(sprintf(
 				/* translators: %s represents error message */
-				__('Failed to parse public key JSON from Google response: %s', 'post-to-google-my-business'),
+				__('Failed to parse public key JSON from Google response: %s', 'post-to-google-my-business'), // phpcs:ignore WordPress.Security.EscapeOutput.ExceptionNotEscaped -- Exception data is escaped at HTML display boundaries; JSON and logs require plain text.
 				'<pre>' . esc_html(json_last_error_msg()) . '</pre>'
 			));
 		}
 
 		if (empty($keys['keys'])) {
+			// phpcs:ignore WordPress.Security.EscapeOutput.ExceptionNotEscaped -- Exception data is escaped at HTML display boundaries; JSON and logs require plain text.
 			throw new \Exception(__('Google response is missing expected "keys" data.', 'post-to-google-my-business'));
 		}
 
@@ -142,6 +146,7 @@ class GoogleUserManager {
 
 		$scopes = explode(" ", $tokens->scope);
 		if(!in_array('https://www.googleapis.com/auth/business.manage', $scopes)){
+			// phpcs:ignore WordPress.Security.EscapeOutput.ExceptionNotEscaped -- Exception data is escaped at HTML display boundaries; JSON and logs require plain text.
 			throw new Exception(__('You did not give the plugin permission to manage your Google Business Profile listings. The plugin will not work without this permission. Please retry the authentication and make sure you grant the plugin permission to manage your locations.', 'post-to-google-my-business'));
 		}
 		//$tokens->scope = https://www.googleapis.com/auth/userinfo.profile openid https://www.googleapis.com/auth/userinfo.email https://www.googleapis.com/auth/business.manage

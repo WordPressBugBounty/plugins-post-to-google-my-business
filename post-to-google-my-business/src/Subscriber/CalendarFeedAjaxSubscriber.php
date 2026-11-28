@@ -32,12 +32,13 @@ class CalendarFeedAjaxSubscriber implements SubscriberInterface {
     }
 
     public function generate() {
-        if ( !wp_verify_nonce( $_REQUEST['nonce'], self::NONCE_ACTION ) || !current_user_can( 'edit_posts' ) ) {
+        check_ajax_referer( self::NONCE_ACTION, 'nonce' );
+        if ( !isset( $_REQUEST['start'], $_REQUEST['end'] ) || !current_user_can( 'edit_posts' ) ) {
             wp_send_json_error();
         }
         try {
-            $start_date = new DateTime($_REQUEST['start'], DateTimeCompat::get_timezone());
-            $end_date = new DateTime($_REQUEST['end'], DateTimeCompat::get_timezone());
+            $start_date = new DateTime(sanitize_text_field( wp_unslash( $_REQUEST['start'] ) ), DateTimeCompat::get_timezone());
+            $end_date = new DateTime(sanitize_text_field( wp_unslash( $_REQUEST['end'] ) ), DateTimeCompat::get_timezone());
             $posts = $this->sub_post_repository->between()->start_date( $start_date->getTimestamp() )->end_date( $end_date->getTimestamp() )->limit( -1 )->find();
             $events = $this->prepare_events( $posts );
             wp_send_json( $events );
@@ -84,7 +85,8 @@ class CalendarFeedAjaxSubscriber implements SubscriberInterface {
     }
 
     public function calendar_post_data() {
-        if ( !wp_verify_nonce( $_REQUEST['nonce'], self::NONCE_ACTION ) || !current_user_can( 'edit_posts' ) ) {
+        check_ajax_referer( self::NONCE_ACTION, 'nonce' );
+        if ( !isset( $_REQUEST['post_id'] ) || !current_user_can( 'edit_posts' ) ) {
             wp_send_json_error();
         }
         $post_id = (int) $_REQUEST['post_id'];
@@ -103,7 +105,7 @@ class CalendarFeedAjaxSubscriber implements SubscriberInterface {
             echo nl2br( esc_html__( "Post contains errors and possibly hasn't been published to one or more locations.\n\nMost recent error:", 'post-to-google-my-business' ) );
             ?>
             <strong><?php 
-            echo $last_error;
+            echo esc_html( $last_error );
             ?></strong><br /><br/>
             <?php 
             esc_html_e( 'To check errors per location, press "List created posts" below', 'post-to-google-my-business' );
@@ -116,19 +118,21 @@ class CalendarFeedAjaxSubscriber implements SubscriberInterface {
                 <tr><th><?php 
         esc_html_e( 'Parent', 'post-to-google-my-business' );
         ?></th><td><a href="<?php 
-        echo $parent_post_link;
+        echo esc_url( $parent_post_link );
         ?>"><?php 
         echo esc_html( get_the_title( $sub_post->get_parent() ) );
         ?></a></td></tr>
                 <tr><th><?php 
         esc_html_e( 'Post type', 'post-to-google-my-business' );
         ?></th><td class="pgmb-calendar-post-type"><?php 
-        echo $topic_types[$parsed_form_fields->get_topic_type()]['svg'] . $topic_types[$parsed_form_fields->get_topic_type()]['name'];
+        echo $topic_types[$parsed_form_fields->get_topic_type()]['svg'];
+        // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Static SVG from Plugin::gbp_topic_types().
+        echo esc_html( $topic_types[$parsed_form_fields->get_topic_type()]['name'] );
         ?></td></tr>
                 <tr><th><?php 
         esc_html_e( 'Publication date', 'post-to-google-my-business' );
         ?></th><td><?php 
-        echo DateTimeCompat::format_date( $publish_DateTime ) . ' ' . DateTimeCompat::format_time( $publish_DateTime );
+        echo esc_html( DateTimeCompat::format_date( $publish_DateTime ) . ' ' . DateTimeCompat::format_time( $publish_DateTime ) );
         ?></td></tr>
 
 	            <?php 
@@ -140,7 +144,7 @@ class CalendarFeedAjaxSubscriber implements SubscriberInterface {
                 </tr>
                 <tr>
                     <td colspan="2"><i><?php 
-        esc_html_e( MbString::strimwidth(
+        esc_html( MbString::strimwidth(
             $parsed_form_fields->get_summary(),
             0,
             100,
@@ -152,7 +156,7 @@ class CalendarFeedAjaxSubscriber implements SubscriberInterface {
 
             <hr />
 			<a href="<?php 
-        echo $parent_post_link;
+        echo esc_url( $parent_post_link );
         ?>"><?php 
         esc_html_e( 'Go to parent WordPress post', 'post-to-google-my-business' );
         ?></a> |
@@ -173,7 +177,7 @@ class CalendarFeedAjaxSubscriber implements SubscriberInterface {
         esc_html_e( 'List created posts', 'post-to-google-my-business' );
         ?></a> |
             <a href="#" class="pgmb-delete-post" data-post_id="<?php 
-        echo $post_id;
+        echo esc_attr( $post_id );
         ?>"><?php 
         esc_html_e( 'Delete', 'post-to-google-my-business' );
         ?></a>

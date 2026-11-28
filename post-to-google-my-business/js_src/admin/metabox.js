@@ -137,8 +137,8 @@ function load_autopost_template(){
 		'mbp_post_id': parent_wp_post
 	};
 	$.post(ajaxurl, data, function(response) {
-		if (response.error) {
-			AdminNotice(response.error, 'notice-error');
+		if (response.success === false) {
+			AdminNotice(response.data.error, 'notice-error');
 			return;
 		}
 		if(response.success){

@@ -1,4 +1,8 @@
-<?php if($this instanceof \PGMB\Metabox\PostCreationMetabox) : ?>
+<?php
+
+if ( ! defined( 'ABSPATH' ) ) exit;
+
+if($this instanceof \PGMB\Metabox\PostCreationMetabox) : ?>
     <div class='mbp-error-notice'>
 
     </div>
@@ -14,16 +18,16 @@
         <?php endif; ?>
     </div>
 
-    <?php echo $this->get_post_editor()->generate(); ?>
+    <?php echo $this->get_post_editor()->generate(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- PostEditor templates escape values in their output contexts. ?>
 
 <?php /**
 <!--    <table class="widefat fixed striped mbp-existing-posts" cellspacing="0">-->
 <!--        <thead>-->
 <!--            <tr>-->
 <!--                <!--<th id="cb" class="manage-column column-cb check-column" scope="col"></th>-->-->
-<!--                <th class="manage-column column-posttype" scope="col">--><?php //_e('Post type', 'post-to-google-my-business'); ?><!--</th>-->
-<!--                <th class="manage-column column-postdate" scope="col">--><?php //_e('Publish date', 'post-to-google-my-business'); ?><!--</th>-->
-<!--                <th class="manage-column column-postcreated" scope="col">--><?php //_e('Created', 'post-to-google-my-business'); ?><!--</th>-->
+<!--                <th class="manage-column column-posttype" scope="col">--><?php //esc_html_e('Post type', 'post-to-google-my-business'); ?><!--</th>-->
+<!--                <th class="manage-column column-postdate" scope="col">--><?php //esc_html_e('Publish date', 'post-to-google-my-business'); ?><!--</th>-->
+<!--                <th class="manage-column column-postcreated" scope="col">--><?php //esc_html_e('Created', 'post-to-google-my-business'); ?><!--</th>-->
 <!--            </tr>-->
 <!--        </thead>-->
 <!--        <tbody>-->

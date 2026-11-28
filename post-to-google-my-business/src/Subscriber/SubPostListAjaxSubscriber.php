@@ -7,7 +7,7 @@ use PGMB\EventManagement\SubscriberInterface;
 use PGMB\FormFieldParser;
 use PGMB\PostTypes\SubPostRepository;
 
-class SubPostListAjaxSubscriber implements SubscriberInterface {
+class SubPostListAjaxSubscriber extends AbstractListSubscriber {
 
 	/**
 	 * @var SubPostRepository
@@ -29,13 +29,11 @@ class SubPostListAjaxSubscriber implements SubscriberInterface {
 		$this->form_field_parser = $form_field_parser;
 	}
 
+
 	public function process_bulk_action(){
-		check_ajax_referer( 'pgmb_subpost_table_fetch', 'ajax_list_table_nonce', true );
-
-		$bulk_action = sanitize_text_field($_REQUEST['bulk_action']);
-
-		$ids = $_REQUEST['post_ids'];
-		if(!is_array($ids) || empty($ids)){
+		$bulk_action = $this->verify_bulk_action();
+		$ids = $this->verify_ids();
+		if(!$ids){
 			return;
 		}
 
@@ -51,10 +49,7 @@ class SubPostListAjaxSubscriber implements SubscriberInterface {
 	}
 
 	public function display_list() {
-
-		check_ajax_referer( 'pgmb_subpost_table_fetch', 'ajax_list_table_nonce', true );
-
-		$parent_post_id = (int)$_REQUEST['parent_id'];
+		$parent_post_id = $this->verify_request();
 
 		$wp_list_table = new SubPostListTable($parent_post_id, $this->repository, $this->form_field_parser);
 		$wp_list_table->prepare_items();
@@ -63,21 +58,18 @@ class SubPostListAjaxSubscriber implements SubscriberInterface {
 		$wp_list_table->display();
 		$display = ob_get_clean();
 
-		die(
-
-		json_encode(array(
-
-			"display" => $display
-
-		))
-
+		wp_send_json_success(
+			[
+				"display" => $display
+			]
 		);
+
 	}
 
 	public function sync_status(){
-		check_ajax_referer( 'pgmb_subpost_table_fetch', 'ajax_list_table_nonce', true );
-		$ids = $_REQUEST['post_ids'];
-		if(!is_array($ids) || empty($ids)){
+		$this->verify_request();
+		$ids = $this->verify_ids();
+		if(!$ids){
 			return;
 		}
 
@@ -87,7 +79,9 @@ class SubPostListAjaxSubscriber implements SubscriberInterface {
 			if(!$subpost){
 				continue;
 			}
-			$queued_items[(int)$id] = $subpost->get_queued_items();
+			$count = (int)$subpost->get_queued_items();
+
+			$queued_items[(int)$id] = $count;
 		}
 
 		wp_send_json_success($queued_items);
@@ -95,8 +89,7 @@ class SubPostListAjaxSubscriber implements SubscriberInterface {
 	}
 
 	public function update_list() {
-
-		$parent_post_id = (int)$_REQUEST['parent_id'];
+		$parent_post_id = $this->verify_request();
 
 		$wp_list_table = new SubPostListTable($parent_post_id, $this->repository, $this->form_field_parser);
 		$wp_list_table->ajax_response();

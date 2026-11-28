@@ -112,8 +112,8 @@ class GooglePostEntityListTable extends PrefixedListTable {
             'total_items' => $total_items,
             'per_page'    => $per_page,
             'total_pages' => ceil( $total_items / $per_page ),
-            'orderby'     => ( !empty( $_REQUEST['orderby'] ) && '' != $_REQUEST['orderby'] ? $_REQUEST['orderby'] : 'pgmb_location' ),
-            'order'       => ( !empty( $_REQUEST['order'] ) && '' != $_REQUEST['order'] ? $_REQUEST['order'] : 'desc' ),
+            'orderby'     => ( !empty( $_REQUEST['orderby'] ) && '' != $_REQUEST['orderby'] ? sanitize_key( wp_unslash( $_REQUEST['orderby'] ) ) : 'pgmb_location' ),
+            'order'       => ( !empty( $_REQUEST['order'] ) && '' != $_REQUEST['order'] ? sanitize_key( wp_unslash( $_REQUEST['order'] ) ) : 'desc' ),
         ) );
     }
 
@@ -147,7 +147,7 @@ class GooglePostEntityListTable extends PrefixedListTable {
         $this->screen->render_screen_reader_content( 'heading_list' );
         ?>
 		<table class="wp-list-table pgmb-post-entities <?php 
-        echo implode( ' ', $this->get_table_classes() );
+        echo esc_attr( implode( ' ', $this->get_table_classes() ) );
         ?>">
 			<thead>
 			<tr>
@@ -160,7 +160,7 @@ class GooglePostEntityListTable extends PrefixedListTable {
 			<tbody id="pgmb-entity-list"
 				<?php 
         if ( $singular ) {
-            echo " data-wp-lists='list:{$singular}'";
+            echo " data-wp-lists='" . esc_attr( "list:{$singular}" ) . "'";
         }
         ?>
 			>

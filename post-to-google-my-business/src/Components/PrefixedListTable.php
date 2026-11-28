@@ -2,6 +2,8 @@
 
 namespace PGMB\Components;
 
+if ( ! defined( 'ABSPATH' ) ) exit;
+
 if ( ! class_exists( 'WP_List_Table' ) )
 	require_once( ABSPATH . 'wp-admin/includes/class-wp-list-table.php' );
 
@@ -17,15 +19,17 @@ abstract class PrefixedListTable extends \WP_List_Table {
 		ob_start();
 		parent::bulk_actions( $which );
 		$bulk_actions = ob_get_clean();
+		$html_prefix = esc_attr($this->html_prefix);
 
+		// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Core renders the table HTML; replacement IDs are attribute-escaped.
 		echo str_replace(
 			[
 				'doaction',
 				'"action'
 			],
 			[
-				"{$this->html_prefix}-do-bulk-action",
-				"\"{$this->html_prefix}-bulk-action"
+				"{$html_prefix}-do-bulk-action",
+				"\"{$html_prefix}-bulk-action"
 			],
 			$bulk_actions);
 	}
@@ -34,7 +38,9 @@ abstract class PrefixedListTable extends \WP_List_Table {
 		ob_start();
 		parent::print_column_headers( $with_id );
 		$column_headers = ob_get_clean();
-		echo str_replace(['cb-select-all-', "id='cb'"], ["{$this->html_prefix}-cb-select-all-", "id='{$this->html_prefix}-cb'"], $column_headers);
+		$html_prefix = esc_attr($this->html_prefix);
+		// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Core renders the table HTML; replacement IDs are attribute-escaped.
+		echo str_replace(['cb-select-all-', "id='cb'"], ["{$html_prefix}-cb-select-all-", "id='{$html_prefix}-cb'"], $column_headers);
 	}
 
 	function ajax_response() {
@@ -71,7 +77,8 @@ abstract class PrefixedListTable extends \WP_List_Table {
 		$response['column_headers'] = $headers;
 
 		if ( isset( $total_items ) )
-			$response['total_items_i18n'] = sprintf( _n( '1 item', '%s items', $total_items ), number_format_i18n( $total_items ) );
+			/* translators: %s is amount of Google posts */
+			$response['total_items_i18n'] = sprintf( _n( '%s item', '%s items', $total_items, 'post-to-google-my-business' ), number_format_i18n( $total_items ) );
 
 		if ( isset( $total_pages ) ) {
 			$response['total_pages'] = $total_pages;

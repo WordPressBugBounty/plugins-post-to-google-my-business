@@ -1224,6 +1224,16 @@ namespace PGMB\Vendor {
       0 => 'PGMB\\Vendor\\Firebase\\JWT\\JWTExceptionWithPayloadInterface',
     ),
   ),
+  'FS_I_Garbage_Collector' => 
+  array (
+    'type' => 'interface',
+    'interfacename' => 'FS_I_Garbage_Collector',
+    'namespace' => '\\',
+    'extends' => 
+    array (
+      0 => 'PGMB_Vendor_FS_I_Garbage_Collector',
+    ),
+  ),
   'Koen12344\\GbpProductApi\\CookieStorageInterface' => 
   array (
     'type' => 'interface',

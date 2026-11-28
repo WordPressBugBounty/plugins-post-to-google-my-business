@@ -77,15 +77,15 @@ let PostEditor = function(ajax, ajax_prefix, default_fields, nonce, timepicker_d
         }
         const data = {
             'action': ajax_prefix + '_check_date',
-            'mbp_post_nonce': nonce,
+            'nonce': nonce,
             'timestring': $(event.currentTarget).val()
         };
         $.post(ajaxurl, data, function (response) {
             if (response.success) {
-                $(closestDateDisplay).html(response.data);
+                $(closestDateDisplay).text(response.data);
                 return true;
             } else {
-                $(closestDateDisplay).html('Invalid date');
+                $(closestDateDisplay).text(response.data ?? 'Could not parse date, unknown error');
                 return false;
             }
         });

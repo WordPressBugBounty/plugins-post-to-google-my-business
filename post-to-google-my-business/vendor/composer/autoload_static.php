@@ -4,8 +4,12 @@
 
 namespace Composer\Autoload;
 
-class ComposerStaticInit3183c2bfe5d79df2166786ab0ae6886a
+class ComposerStaticInit0c14fdeba70c6389c5b3de103c77a50f
 {
+    public static $files = array (
+        '8d50dc88e56bace65e1e72f6017983ed' => __DIR__ . '/..' . '/freemius/wordpress-sdk/start.php',
+    );
+
     public static $prefixLengthsPsr4 = array (
         'P' => 
         array (
@@ -21,7 +25,7 @@ class ComposerStaticInit3183c2bfe5d79df2166786ab0ae6886a
     );
 
     public static $classMap = array (
-        'ComposerAutoloaderInitf5cdb402f46a0f492181ea184bb2cd6b' => __DIR__ . '/../..' . '/vendor-prefixed/composer/autoload_real.php',
+        'ComposerAutoloaderInitf7a2eee5af5255b2332f082c8f4a89f4' => __DIR__ . '/../..' . '/vendor-prefixed/composer/autoload_real.php',
         'Composer\\InstalledVersions' => __DIR__ . '/..' . '/composer/InstalledVersions.php',
         'PGMB\\API\\APIInterface' => __DIR__ . '/../..' . '/src/API/APIInterface.php',
         'PGMB\\API\\CachedGoogleMyBusiness' => __DIR__ . '/../..' . '/src/API/CachedGoogleMyBusiness.php',
@@ -152,6 +156,7 @@ class ComposerStaticInit3183c2bfe5d79df2166786ab0ae6886a
         'PGMB\\REST\\PreviewPostRoute' => __DIR__ . '/../..' . '/src/REST/PreviewPostRoute.php',
         'PGMB\\REST\\RouteInterface' => __DIR__ . '/../..' . '/src/REST/RouteInterface.php',
         'PGMB\\RateLimiter\\RateLimiter' => __DIR__ . '/../..' . '/src/RateLimiter/RateLimiter.php',
+        'PGMB\\Subscriber\\AbstractListSubscriber' => __DIR__ . '/../..' . '/src/Subscriber/AbstractListSubscriber.php',
         'PGMB\\Subscriber\\AdminPageSubscriber' => __DIR__ . '/../..' . '/src/Subscriber/AdminPageSubscriber.php',
         'PGMB\\Subscriber\\AdminStyleSubscriber' => __DIR__ . '/../..' . '/src/Subscriber/AdminStyleSubscriber.php',
         'PGMB\\Subscriber\\AuthenticationAdminPostSubscriber' => __DIR__ . '/../..' . '/src/Subscriber/AuthenticationAdminPostSubscriber.php',
@@ -182,7 +187,7 @@ class ComposerStaticInit3183c2bfe5d79df2166786ab0ae6886a
         'PGMB\\Util\\MbString' => __DIR__ . '/../..' . '/src/Util/MbString.php',
         'PGMB\\Util\\UTF16CodeUnitsUtil' => __DIR__ . '/../..' . '/src/Util/UTF16CodeUnitsUtil.php',
         'PGMB\\Vendor\\Composer\\Autoload\\ClassLoader' => __DIR__ . '/../..' . '/vendor-prefixed/composer/ClassLoader.php',
-        'PGMB\\Vendor\\Composer\\Autoload\\ComposerStaticInitf5cdb402f46a0f492181ea184bb2cd6b' => __DIR__ . '/../..' . '/vendor-prefixed/composer/autoload_static.php',
+        'PGMB\\Vendor\\Composer\\Autoload\\ComposerStaticInitf7a2eee5af5255b2332f082c8f4a89f4' => __DIR__ . '/../..' . '/vendor-prefixed/composer/autoload_static.php',
         'PGMB\\Vendor\\Composer\\InstalledVersions' => __DIR__ . '/../..' . '/vendor-prefixed/composer/InstalledVersions.php',
         'PGMB\\Vendor\\Cron\\AbstractField' => __DIR__ . '/../..' . '/vendor-prefixed/dragonmantank/cron-expression/src/Cron/AbstractField.php',
         'PGMB\\Vendor\\Cron\\CronExpression' => __DIR__ . '/../..' . '/vendor-prefixed/dragonmantank/cron-expression/src/Cron/CronExpression.php',
@@ -309,9 +314,9 @@ class ComposerStaticInit3183c2bfe5d79df2166786ab0ae6886a
     public static function getInitializer(ClassLoader $loader)
     {
         return \Closure::bind(function () use ($loader) {
-            $loader->prefixLengthsPsr4 = ComposerStaticInit3183c2bfe5d79df2166786ab0ae6886a::$prefixLengthsPsr4;
-            $loader->prefixDirsPsr4 = ComposerStaticInit3183c2bfe5d79df2166786ab0ae6886a::$prefixDirsPsr4;
-            $loader->classMap = ComposerStaticInit3183c2bfe5d79df2166786ab0ae6886a::$classMap;
+            $loader->prefixLengthsPsr4 = ComposerStaticInit0c14fdeba70c6389c5b3de103c77a50f::$prefixLengthsPsr4;
+            $loader->prefixDirsPsr4 = ComposerStaticInit0c14fdeba70c6389c5b3de103c77a50f::$prefixDirsPsr4;
+            $loader->classMap = ComposerStaticInit0c14fdeba70c6389c5b3de103c77a50f::$classMap;
 
         }, null, ClassLoader::class);
     }

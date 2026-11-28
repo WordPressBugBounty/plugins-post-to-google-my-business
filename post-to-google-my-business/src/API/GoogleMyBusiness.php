@@ -38,19 +38,23 @@ class GoogleMyBusiness {
 
 	protected function handle_response($response){
 		if ($response instanceof WP_Error) {
+			// phpcs:ignore WordPress.Security.EscapeOutput.ExceptionNotEscaped -- Exception data is escaped at HTML display boundaries; JSON and logs require plain text.
 			throw new UnexpectedValueException($response->get_error_message());
 		}
 
 		$data = json_decode($response['body']);
 		if(!$data){
+			// phpcs:ignore WordPress.Security.EscapeOutput.ExceptionNotEscaped -- Exception data is escaped at HTML display boundaries; JSON and logs require plain text.
 			throw new UnexpectedValueException(__('Could not parse JSON response from Google API.', 'post-to-google-my-business'));
 		}
 
 		if(!isset($data->error)){
 			return $data;
 		}elseif(is_object($data->error)) {
+			// phpcs:ignore WordPress.Security.EscapeOutput.ExceptionNotEscaped -- Exception data is escaped at HTML display boundaries; JSON and logs require plain text.
 			throw new GoogleAPIError( $data );
 		}else{
+			// phpcs:ignore WordPress.Security.EscapeOutput.ExceptionNotEscaped -- Exception data is escaped at HTML display boundaries; JSON and logs require plain text.
 			throw new UnexpectedValueException((string)$data->error);
 		}
 	}

@@ -33,7 +33,7 @@ class Upgrade_2_2_11 implements Upgrade {
 			'2_2_11_upgrade_notification',
 			esc_html__('Thanks for updating Post to Google My Business!', 'post-to-google-my-business'),
 			nl2br(sprintf(
-				esc_html__("Hi %1\$s,\n\nThanks for updating Post to Google My Business to the latest version. I've added this new dashboard section, check out the new features section below!\n\nIf you're enjoying the plugin and have a moment to %2\$s, that's really appreciated and really helps me move the plugin forward.\n\n%3\$s"),
+				esc_html__("Hi %1\$s,\n\nThanks for updating Post to Google My Business to the latest version. I've added this new dashboard section, check out the new features section below!\n\nIf you're enjoying the plugin and have a moment to %2\$s, that's really appreciated and really helps me move the plugin forward.\n\n%3\$s", 'post-to-google-my-business'),
 				esc_html($current_user->display_name),
 				sprintf(
 					'<a target="_blank" href="%s">%s</a>',
@@ -85,7 +85,7 @@ class Upgrade_2_2_11 implements Upgrade {
 			DashboardPage::NEW_FEATURES_SECTION,
 			'2_2_11_COVID_post',
 			esc_html__('COVID-19 alert/update post support', 'post-to-google-my-business'),
-			esc_html__("A very effective way to keep your customers up-to-date on any changes to your business due to the corona virus (COVID-19)"),
+			esc_html__("A very effective way to keep your customers up-to-date on any changes to your business due to the corona virus (COVID-19)", 'post-to-google-my-business'),
 			'img/features/covid19.png',
 			esc_html__('Screenshot', 'post-to-google-my-business')
 		);

@@ -46,7 +46,8 @@ class BusinessSelector {
 		if(!$this->selected){
 			$this->selected = $this->default_location;
 		}
-		return "<input type='hidden' name='{$this->field_name}' value='' /><div class=\"mbp-business-selector\" data-field_name=\"{$this->field_name}\"></div>";
+		$field_name = esc_attr($this->field_name);
+		return "<input type='hidden' name='{$field_name}' value='' /><div class=\"mbp-business-selector\" data-field_name=\"{$field_name}\"></div>";
 	}
 
 	protected function load_accounts(){
@@ -106,7 +107,7 @@ class BusinessSelector {
 	 * @return string
 	 */
 	protected function notice_row($message){
-		return sprintf( "<tr><td colspan=\"2\">%s</td></tr>", $message );
+		return sprintf( "<tr><td colspan=\"2\">%s</td></tr>", esc_html($message) );
 	}
 
 	/**
@@ -298,16 +299,16 @@ class BusinessSelector {
 				<a href=\"https://posttogmb.com/localpostapiblocked\" target=\"_blank\">%s</a>
 			</div>
 		",
-			__('Location grayed out?', 'post-to-google-my-business'),
-			__('It means the location is blocked from using the LocalPostAPI, and can\'t be posted to using the plugin.', 'post-to-google-my-business'),
-			__('Learn more...', 'post-to-google-my-business')
+			esc_html__('Location grayed out?', 'post-to-google-my-business'),
+			esc_html__('It means the location is blocked from using the LocalPostAPI, and can\'t be posted to using the plugin.', 'post-to-google-my-business'),
+			esc_html__('Learn more...', 'post-to-google-my-business')
 		);
 	}
 
 	public function business_selector_controls(){
 		return '<div class="mbp-business-options">
-				<input type="text" class="mbp-filter-locations" placeholder="' . __('Search/Filter locations...', 'post-to-google-my-business') . '" />
-				<button class="button mbp-refresh-locations refresh-api-cache" style="float:right;">' . __('Refresh locations', 'post-to-google-my-business') . '</button>
+				<input type="text" class="mbp-filter-locations" placeholder="' . esc_attr__('Search/Filter locations...', 'post-to-google-my-business') . '" />
+				<button class="button mbp-refresh-locations refresh-api-cache" style="float:right;">' . esc_html__('Refresh locations', 'post-to-google-my-business') . '</button>
 			</div>';
 	}
 
@@ -316,18 +317,19 @@ class BusinessSelector {
 		return $flush_cache;
 	}
 
-	public function ajax_refresh(){
-		$refresh = isset($_POST['refresh']) && $_POST['refresh'] == "true";
-
-		$selected = isset($_POST['selected']) ? (array)$_POST['selected'] : [];
-		$selected = array_map('sanitize_text_field', $selected);
-
-		$this->set_selected_locations($selected);
-
-		$this->flush_cache($refresh);
-		echo $this->generate();
-		wp_die();
-	}
+//	public function ajax_refresh(){
+//
+//		$refresh = isset($_POST['refresh']) && $_POST['refresh'] == "true";
+//
+//		$selected = isset($_POST['selected']) ? (array)$_POST['selected'] : [];
+//		$selected = array_map('sanitize_text_field', $selected);
+//
+//		$this->set_selected_locations($selected);
+//
+//		$this->flush_cache($refresh);
+//		echo $this->generate(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- BusinessSelector escapes dynamic values while building form markup.
+//		wp_die();
+//	}
 
 	public function set_field_name($field_name){
 		$this->field_name = $field_name;
@@ -341,18 +343,34 @@ class BusinessSelector {
 		$this->default_location = $default_location;
 	}
 
+	private function verify_request(){
+		check_ajax_referer('pgmb-nonce', 'nonce');
 
-	public function ajax_get_accounts(){
-		if(!wp_verify_nonce($_REQUEST['nonce'],'pgmb-nonce')){
-			wp_send_json_error(__('Invalid nonce', 'post-to-google-my-business'));
+		if(!current_user_can('pgmb_manage_google_accounts')){
+			wp_send_json_error(__('You do not have permission to manage Google accounts', 'post-to-google-my-business'));
 		}
+
+		$raw_data = isset($_REQUEST['data']) && is_string($_REQUEST['data'])
+			? wp_unslash($_REQUEST['data']) // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- individual components of the JSON are sanitized/checked later
+			: '';
+
+		$data = json_decode($raw_data);
+
+		if (JSON_ERROR_NONE !== json_last_error() || !is_object($data)) {
+			wp_send_json_error(__('Invalid request data', 'post-to-google-my-business'), 400);
+		}
+		return $data;
+	}
+	public function ajax_get_accounts(){
+		$data = $this->verify_request();
+
 		$accounts = $this->load_accounts();
 
-		$data = json_decode(stripslashes($_REQUEST['data']));
+		if (isset($data->refresh) && !is_bool($data->refresh)) {
+			wp_send_json_error(__('Invalid refresh value', 'post-to-google-my-business'), 400);
+		}
 
-		$refresh = isset($data->refresh) && $data->refresh;
-
-		if($refresh){
+		if($data->refresh){
 			foreach($accounts as $id => $account){
 				$this->location_sync_process->push_to_queue(new AccountSyncQueueItem($id));
 			}
@@ -371,11 +389,11 @@ class BusinessSelector {
 	}
 
 	public function ajax_get_groups(){
-		if(!wp_verify_nonce($_REQUEST['nonce'],'pgmb-nonce')){
-			wp_send_json_error(__('Invalid nonce', 'post-to-google-my-business'));
-		}
+		$data = $this->verify_request();
 
-		$data = json_decode(stripslashes($_REQUEST['data']));
+		if(!isset($data->account_id) || !is_string($data->account_id)){
+			wp_send_json_error(__('Invalid account ID', 'post-to-google-my-business'), 400);
+		}
 
 		$account_key = sanitize_key($data->account_id);
 
@@ -402,11 +420,11 @@ class BusinessSelector {
 	}
 
 	public function ajax_get_group_locations(){
-		if(!wp_verify_nonce($_REQUEST['nonce'],'pgmb-nonce')){
-			wp_send_json_error(__('Invalid nonce', 'post-to-google-my-business'));
-		}
+		$data = $this->verify_request();
 
-		$data = json_decode(stripslashes($_REQUEST['data']));
+		if(!isset($data->account_id, $data->group_id) || !is_string($data->account_id) || !is_string($data->group_id)){
+			wp_send_json_error(__('Invalid account or group ID', 'post-to-google-my-business'), 400);
+		}
 
 		$account_key = sanitize_key($data->account_id);
 		$account_name = sanitize_text_field($data->group_id);
@@ -438,7 +456,7 @@ class BusinessSelector {
 	}
 
 	public function register_ajax_callbacks($prefix) {
-		add_action("wp_ajax_{$prefix}_refresh_locations", [$this, 'ajax_refresh']);
+//		add_action("wp_ajax_{$prefix}_refresh_locations", [$this, 'ajax_refresh']);
 		add_action("wp_ajax_{$prefix}_get_accounts", [$this, 'ajax_get_accounts']);
 		add_action("wp_ajax_{$prefix}_get_groups", [$this, 'ajax_get_groups']);
 		add_action("wp_ajax_{$prefix}_get_group_locations", [$this, 'ajax_get_group_locations']);

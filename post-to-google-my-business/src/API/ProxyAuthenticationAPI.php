@@ -38,6 +38,7 @@ class ProxyAuthenticationAPI {
 		]);
 
 		if ($response instanceof \WP_Error) {
+			// phpcs:ignore WordPress.Security.EscapeOutput.ExceptionNotEscaped -- Exception data is escaped at HTML display boundaries; JSON and logs require plain text.
 			throw new \Exception($response->get_error_message());
 		}
 
@@ -48,14 +49,17 @@ class ProxyAuthenticationAPI {
 
 		// If the response is not JSON or is empty, throw an exception
 		if (json_last_error() !== JSON_ERROR_NONE) {
+			// phpcs:ignore WordPress.Security.EscapeOutput.ExceptionNotEscaped -- Exception data is escaped at HTML display boundaries; JSON and logs require plain text.
 			throw new UnexpectedValueException(__('Invalid JSON response from authentication server.', 'post-to-google-my-business'));
 		}
 
 		// Check if there's an error object in the JSON response
 		if (isset($data->error)) {
 			if (is_object($data->error)) {
+				// phpcs:ignore WordPress.Security.EscapeOutput.ExceptionNotEscaped -- Exception data is escaped at HTML display boundaries; JSON and logs require plain text.
 				throw new GoogleAPIError($data);
 			} else {
+				// phpcs:ignore WordPress.Security.EscapeOutput.ExceptionNotEscaped -- Exception data is escaped at HTML display boundaries; JSON and logs require plain text.
 				throw new UnexpectedValueException((string)$data->error);
 			}
 		}
@@ -63,7 +67,7 @@ class ProxyAuthenticationAPI {
 		// Allow non-200/201 responses if they contain valid JSON without an error object
 		if ($response_code !== 200 && $response_code !== 201) {
 			/* translators: %1$d represents the HTTP status code, %2$s is the error response body */
-			throw new \Exception(sprintf(__('Unexpected response code %1$d: %2$s', 'post-to-google-my-business'), $response_code, $response_body));
+			throw new \Exception(sprintf(__('Unexpected response code %1$d: %2$s', 'post-to-google-my-business'), $response_code, $response_body)); // phpcs:ignore WordPress.Security.EscapeOutput.ExceptionNotEscaped -- Exception data is escaped at HTML display boundaries; JSON and logs require plain text.
 		}
 
 		return $data;

@@ -39,6 +39,7 @@ class Date extends AbstractGoogleJsonObject {
 	 */
 	public function setYear($year){
 		if(!is_numeric($year) || $year < 0 || $year > 9999){
+			// phpcs:ignore WordPress.Security.EscapeOutput.ExceptionNotEscaped -- Exception data is escaped at HTML display boundaries; JSON and logs require plain text.
 			throw new InvalidArgumentException(__('Year must be from 1 to 9999, or 0 if specifying a date without a year.', 'post-to-google-my-business'));
 		}
 		$this->jsonOutput['year'] = $this->year = $year;
@@ -49,6 +50,7 @@ class Date extends AbstractGoogleJsonObject {
 	 */
 	public function setMonth($month){
 		if(!is_numeric($month) || $month < 0 || $month > 12){
+			// phpcs:ignore WordPress.Security.EscapeOutput.ExceptionNotEscaped -- Exception data is escaped at HTML display boundaries; JSON and logs require plain text.
 			throw new InvalidArgumentException(__('Month must be from 1 to 12, or 0 if specifying a year without a month and day. ', 'post-to-google-my-business'));
 		}
 		$this->jsonOutput['month'] = $this->month = $month;
@@ -59,6 +61,7 @@ class Date extends AbstractGoogleJsonObject {
 	 */
 	public function setDay($day){
 		if(!is_numeric($day) || $day < 0 || $day > 31){
+			// phpcs:ignore WordPress.Security.EscapeOutput.ExceptionNotEscaped -- Exception data is escaped at HTML display boundaries; JSON and logs require plain text.
 			throw new InvalidArgumentException(__('Day must be from 1 to 31 and valid for the year and month, or 0 if specifying a year by itself or a year and month where the day is not significant. ', 'post-to-google-my-business'));
 		}
 		$this->jsonOutput['day'] = $this->day = $day;

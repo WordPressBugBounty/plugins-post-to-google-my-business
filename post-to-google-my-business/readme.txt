@@ -1,10 +1,10 @@
 === Post to Google My Business (Google Business Profile) ===
 Contributors: koen12344, valdemirmaran, freemius
-Donate link: https://digitaldistortion.dev/?utm_source=repository&utm_medium=link&utm_campaign=donate
+Donate link: https://digitaldistortion.dev/post-to-gmb/?utm_source=repository&utm_medium=link&utm_campaign=donate
 Tags: google my business, google business profile, gmb, local seo, google places
-Requires at least: 4.9.0
-Tested up to: 7.1
-Stable tag: 3.5.8
+Requires at least: 5.3.0
+Tested up to: 7.2
+Stable tag: 3.6.0
 Requires PHP: 7.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -114,6 +114,14 @@ with image accessibility. To further debug the issue, you can use a service like
 6. Auto-post template settings
 
 == Changelog ==
+
+= 3.6.0 =
+* Tested on WordPress 7.2
+* Bump minimum WordPress version to 5.3
+* Fix: "Queued items" not disappearing when there are no items left
+* Improved: Various small improvements to pass Plugin Check
+* Security: Improved permission checks when creating GBP posts through AJAX
+* Security: Improved permission checks for location data AJAX calls
 
 = 3.5.8 =
 * Improved: handling of REST posts created through custom endpoints

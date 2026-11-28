@@ -70,6 +70,7 @@ class LocalPost extends AbstractGoogleJsonObject {
 	 */
 	public function setTopicType($topicType){
 		if(!in_array($topicType, $this->localPostTopicTypes)){
+			// phpcs:ignore WordPress.Security.EscapeOutput.ExceptionNotEscaped -- Exception data is escaped at HTML display boundaries; JSON and logs require plain text.
 			throw new OutOfBoundsException(__('Invalid Topic type', 'post-to-google-my-business'));
 		}
 		$this->jsonOutput['topicType'] = $topicType;
@@ -95,6 +96,7 @@ class LocalPost extends AbstractGoogleJsonObject {
 	 */
 	public function setAlertType($alertType){
 		if(!in_array($alertType, $this->alertTypes)){
+			// phpcs:ignore WordPress.Security.EscapeOutput.ExceptionNotEscaped -- Exception data is escaped at HTML display boundaries; JSON and logs require plain text.
 			throw new OutOfBoundsException(__('Invalid Alert type', 'post-to-google-my-business'));
 		}
 		$this->jsonOutput['alertType'] = $alertType;
@@ -139,6 +141,7 @@ class LocalPost extends AbstractGoogleJsonObject {
 	public function setSummary($summary){
 		$length = UTF16CodeUnitsUtil::strwidth($summary);
 		if($length < 1 || $length > 1500){
+			// phpcs:ignore WordPress.Security.EscapeOutput.ExceptionNotEscaped -- Exception data is escaped at HTML display boundaries; JSON and logs require plain text.
 			throw new LengthException(__('Post text should be between 1 and 1500 characters', 'post-to-google-my-business'));
 		}
 		$this->jsonOutput['summary'] = $summary;
@@ -203,6 +206,7 @@ class LocalPost extends AbstractGoogleJsonObject {
 	public function addMediaItem(MediaItem $mediaItem){
 		$this->jsonOutput['media'][] = $mediaItem->getArray();
 		if(count($this->jsonOutput['media']) > 1){
+			// phpcs:ignore WordPress.Security.EscapeOutput.ExceptionNotEscaped -- Exception data is escaped at HTML display boundaries; JSON and logs require plain text.
 			throw new OverflowException(__('Posts can only have 1 image', 'post-to-google-my-business'));
 		}
 	}

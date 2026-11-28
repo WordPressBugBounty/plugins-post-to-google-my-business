@@ -67,6 +67,7 @@ class AdminPage extends AbstractPage implements ConfigurablePageInterface, Enque
             'FIELD_PREFIX'                     => self::FIELD_PREFIX,
             'locale'                           => get_locale(),
             'nonce'                            => wp_create_nonce( 'pgmb-nonce' ),
+            'post_editor_nonce'                => wp_create_nonce( 'mbp_post_nonce' ),
             'disable_event_dateselector'       => $this->settings_api->get_option( 'disable_event_dateselector', 'mbp_misc' ) === 'on',
             'setting_selected_location'        => $this->settings_api->get_option( 'google_location', 'mbp_google_settings', (object) [] ),
             'localize_post_editor'             => $this->autopost_editor->localize_vars(),
@@ -204,8 +205,8 @@ class AdminPage extends AbstractPage implements ConfigurablePageInterface, Enque
     }
 
     public function google_form_top() {
-        echo $this->is_configured();
-        echo $this->auth_urls();
+        echo wp_kses_post( $this->is_configured() );
+        $this->auth_urls();
         echo '<br /><br />';
     }
 
@@ -219,6 +220,7 @@ class AdminPage extends AbstractPage implements ConfigurablePageInterface, Enque
         $this->autopost_editor->set_field_name( $name );
         $this->autopost_editor->set_values( $values );
         echo $this->autopost_editor->generate();
+        // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- PostEditor templates escape values in their output contexts.
     }
 
     public function settings_field_post_types() {
@@ -243,13 +245,16 @@ class AdminPage extends AbstractPage implements ConfigurablePageInterface, Enque
         $this->business_selector->set_field_name( $name );
         $this->business_selector->set_selected_locations( $value );
         echo $this->business_selector->location_blocked_info();
+        // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- BusinessSelector escapes dynamic values while building form markup.
         echo $this->business_selector->generate();
+        // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- BusinessSelector escapes dynamic values while building form markup.
         echo $this->business_selector->business_selector_controls();
+        // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- BusinessSelector escapes dynamic values while building form markup.
         ?>
 		</div>
 		<br /><br />
 		<?php 
-        echo $this->message_of_the_day();
+        echo wp_kses_post( $this->message_of_the_day() );
     }
 
     public function message_of_the_day() {
@@ -310,7 +315,7 @@ class AdminPage extends AbstractPage implements ConfigurablePageInterface, Enque
                 )
             ];
             //mt_srand(date('dmY'));
-            $motd = mt_rand( 0, count( $messages ) - 1 );
+            $motd = wp_rand( 0, count( $messages ) - 1 );
             return '<span class="description">' . $messages[$motd] . '</span><br />';
         }
         return false;
@@ -347,7 +352,7 @@ class AdminPage extends AbstractPage implements ConfigurablePageInterface, Enque
         //$value['load_success'] = "no" means the business selector failed to load fully.
         $original = $this->settings_api->get_option( 'google_location', 'mbp_google_settings', (object) [] );
         if ( !empty( $value['load_success'] ) && $value['load_success'] === 'no' ) {
-            add_settings_error( 'mbp_google_settings[google_location]', 'locations_load_fail', __( 'Google locations could not be loaded at the time of saving. Location settings were not updated. Please reload locations and save again.' ) );
+            add_settings_error( 'mbp_google_settings[google_location]', 'locations_load_fail', __( 'Google locations could not be loaded at the time of saving. Location settings were not updated. Please reload locations and save again.', 'post-to-google-my-business' ) );
             $value = $original;
         }
         return $value;
@@ -385,8 +390,8 @@ class AdminPage extends AbstractPage implements ConfigurablePageInterface, Enque
         esc_html_e( 'Evergreen content is a Post to Google My Business Pro feature', 'post-to-google-my-business' );
         ?></h4>
         <img src="<?php 
-        echo $this->plugin_url;
-        ?>/img/promotional/evergreen_demo.gif" style="float:right;" alt="<?php 
+        echo esc_url( $this->plugin_url . '/img/promotional/evergreen_demo.gif' );
+        ?>" style="float:right;" alt="<?php 
         esc_attr_e( 'Evergreen content screenshot', 'post-to-google-my-business' );
         ?>" />
         <p><?php 
@@ -411,9 +416,9 @@ class AdminPage extends AbstractPage implements ConfigurablePageInterface, Enque
         </ul>
         <br />
         <a class="button button-primary" href="<?php 
-        echo mbp_fs()->get_upgrade_url();
+        echo esc_url( mbp_fs()->get_upgrade_url() );
         ?>"><?php 
-        _e( 'View pricing &amp; buy now &raquo;', 'post-to-google-my-business' );
+        esc_html_e( 'View pricing &amp; buy now &raquo;', 'post-to-google-my-business' );
         ?></a>
 
         <?php 
