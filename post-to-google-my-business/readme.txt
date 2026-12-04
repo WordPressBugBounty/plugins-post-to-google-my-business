@@ -4,7 +4,7 @@ Donate link: https://digitaldistortion.dev/post-to-gmb/?utm_source=repository&ut
 Tags: google my business, google business profile, gmb, local seo, google places
 Requires at least: 5.3.0
 Tested up to: 7.2
-Stable tag: 3.6.0
+Stable tag: 3.6.1
 Requires PHP: 7.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html

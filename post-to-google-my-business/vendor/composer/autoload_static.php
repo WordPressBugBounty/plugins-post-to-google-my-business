@@ -4,7 +4,7 @@
 
 namespace Composer\Autoload;
 
-class ComposerStaticInit0c14fdeba70c6389c5b3de103c77a50f
+class ComposerStaticInitcd351ea55ede4ad92ab4af750e34800f
 {
     public static $files = array (
         '8d50dc88e56bace65e1e72f6017983ed' => __DIR__ . '/..' . '/freemius/wordpress-sdk/start.php',
@@ -25,7 +25,7 @@ class ComposerStaticInit0c14fdeba70c6389c5b3de103c77a50f
     );
 
     public static $classMap = array (
-        'ComposerAutoloaderInitf7a2eee5af5255b2332f082c8f4a89f4' => __DIR__ . '/../..' . '/vendor-prefixed/composer/autoload_real.php',
+        'ComposerAutoloaderInit5b3240a180a803434a6f69ab814f0314' => __DIR__ . '/../..' . '/vendor-prefixed/composer/autoload_real.php',
         'Composer\\InstalledVersions' => __DIR__ . '/..' . '/composer/InstalledVersions.php',
         'PGMB\\API\\APIInterface' => __DIR__ . '/../..' . '/src/API/APIInterface.php',
         'PGMB\\API\\CachedGoogleMyBusiness' => __DIR__ . '/../..' . '/src/API/CachedGoogleMyBusiness.php',
@@ -187,7 +187,7 @@ class ComposerStaticInit0c14fdeba70c6389c5b3de103c77a50f
         'PGMB\\Util\\MbString' => __DIR__ . '/../..' . '/src/Util/MbString.php',
         'PGMB\\Util\\UTF16CodeUnitsUtil' => __DIR__ . '/../..' . '/src/Util/UTF16CodeUnitsUtil.php',
         'PGMB\\Vendor\\Composer\\Autoload\\ClassLoader' => __DIR__ . '/../..' . '/vendor-prefixed/composer/ClassLoader.php',
-        'PGMB\\Vendor\\Composer\\Autoload\\ComposerStaticInitf7a2eee5af5255b2332f082c8f4a89f4' => __DIR__ . '/../..' . '/vendor-prefixed/composer/autoload_static.php',
+        'PGMB\\Vendor\\Composer\\Autoload\\ComposerStaticInit5b3240a180a803434a6f69ab814f0314' => __DIR__ . '/../..' . '/vendor-prefixed/composer/autoload_static.php',
         'PGMB\\Vendor\\Composer\\InstalledVersions' => __DIR__ . '/../..' . '/vendor-prefixed/composer/InstalledVersions.php',
         'PGMB\\Vendor\\Cron\\AbstractField' => __DIR__ . '/../..' . '/vendor-prefixed/dragonmantank/cron-expression/src/Cron/AbstractField.php',
         'PGMB\\Vendor\\Cron\\CronExpression' => __DIR__ . '/../..' . '/vendor-prefixed/dragonmantank/cron-expression/src/Cron/CronExpression.php',
@@ -314,9 +314,9 @@ class ComposerStaticInit0c14fdeba70c6389c5b3de103c77a50f
     public static function getInitializer(ClassLoader $loader)
     {
         return \Closure::bind(function () use ($loader) {
-            $loader->prefixLengthsPsr4 = ComposerStaticInit0c14fdeba70c6389c5b3de103c77a50f::$prefixLengthsPsr4;
-            $loader->prefixDirsPsr4 = ComposerStaticInit0c14fdeba70c6389c5b3de103c77a50f::$prefixDirsPsr4;
-            $loader->classMap = ComposerStaticInit0c14fdeba70c6389c5b3de103c77a50f::$classMap;
+            $loader->prefixLengthsPsr4 = ComposerStaticInitcd351ea55ede4ad92ab4af750e34800f::$prefixLengthsPsr4;
+            $loader->prefixDirsPsr4 = ComposerStaticInitcd351ea55ede4ad92ab4af750e34800f::$prefixDirsPsr4;
+            $loader->classMap = ComposerStaticInitcd351ea55ede4ad92ab4af750e34800f::$classMap;
 
         }, null, ClassLoader::class);
     }

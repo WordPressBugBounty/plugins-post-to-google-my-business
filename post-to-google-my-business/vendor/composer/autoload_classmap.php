@@ -6,7 +6,7 @@ $vendorDir = dirname(dirname(__FILE__));
 $baseDir = dirname($vendorDir);
 
 return array(
-    'ComposerAutoloaderInitf7a2eee5af5255b2332f082c8f4a89f4' => $baseDir . '/vendor-prefixed/composer/autoload_real.php',
+    'ComposerAutoloaderInit5b3240a180a803434a6f69ab814f0314' => $baseDir . '/vendor-prefixed/composer/autoload_real.php',
     'Composer\\InstalledVersions' => $vendorDir . '/composer/InstalledVersions.php',
     'PGMB\\API\\APIInterface' => $baseDir . '/src/API/APIInterface.php',
     'PGMB\\API\\CachedGoogleMyBusiness' => $baseDir . '/src/API/CachedGoogleMyBusiness.php',
@@ -168,7 +168,7 @@ return array(
     'PGMB\\Util\\MbString' => $baseDir . '/src/Util/MbString.php',
     'PGMB\\Util\\UTF16CodeUnitsUtil' => $baseDir . '/src/Util/UTF16CodeUnitsUtil.php',
     'PGMB\\Vendor\\Composer\\Autoload\\ClassLoader' => $baseDir . '/vendor-prefixed/composer/ClassLoader.php',
-    'PGMB\\Vendor\\Composer\\Autoload\\ComposerStaticInitf7a2eee5af5255b2332f082c8f4a89f4' => $baseDir . '/vendor-prefixed/composer/autoload_static.php',
+    'PGMB\\Vendor\\Composer\\Autoload\\ComposerStaticInit5b3240a180a803434a6f69ab814f0314' => $baseDir . '/vendor-prefixed/composer/autoload_static.php',
     'PGMB\\Vendor\\Composer\\InstalledVersions' => $baseDir . '/vendor-prefixed/composer/InstalledVersions.php',
     'PGMB\\Vendor\\Cron\\AbstractField' => $baseDir . '/vendor-prefixed/dragonmantank/cron-expression/src/Cron/AbstractField.php',
     'PGMB\\Vendor\\Cron\\CronExpression' => $baseDir . '/vendor-prefixed/dragonmantank/cron-expression/src/Cron/CronExpression.php',

@@ -9,7 +9,7 @@ use WP_Site;
 class Plugin {
     const DOMAIN = 'post-to-google-my-business';
 
-    const VERSION = '3.6.0';
+    const VERSION = '3.6.1';
 
     const REST_NAMESPACE = 'pgmb/v1';
 

@@ -5,7 +5,7 @@ Plugin Name: Post to Google My Business (Google Business Profile)
 Plugin URI: https://digitaldistortion.dev/post-to-gmb/
 Description: (Auto-)post and manage Google Business Profile posts from the WordPress dashboard
 Author: Koen Reus
-Version: 3.6.0
+Version: 3.6.1
 Author URI: https://koenreus.com
 Text Domain: post-to-google-my-business
 License: GPL v2 or later
@@ -21,12 +21,12 @@ global $wp_version;
 if ( version_compare( $wp_version, '5.3.0', '<' ) ) {
     exit( esc_html( sprintf( 'Post to Google My Business requires WordPress 5.3.0 or higher. Your WordPress version is %s.', $wp_version ) ) );
 }
-require_once __DIR__ . '/vendor/autoload.php';
 if ( function_exists( 'mbp_fs' ) ) {
     // Create a helper function for easy SDK access.
     mbp_fs()->set_basename( false, __FILE__ );
 } else {
     if ( !function_exists( 'mbp_fs' ) ) {
+        require_once __DIR__ . '/vendor/autoload.php';
         // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedFunctionFound -- "mbp" is legacy prefix
         function mbp_fs() {
             global $mbp_fs;
